@@ -58,7 +58,7 @@ const CHAINS = {
   avax: { name: 'Avalanche', finality: 'partial', fin: 'interval', mode: 'count', target_s: 2, halt_after_s: 120,
           sources: ['evm|https://avalanche-c-chain-rpc.publicnode.com', 'evm|https://api.avax.network/ext/bc/C/rpc', 'evm|https://avalanche.drpc.org'] },
   mon:  { name: 'Monad', finality: 'pass', fin: 'lag', mode: 'count', target_s: 0.4, halt_after_s: 60,
-          sources: ['evm|https://rpc.monad.xyz', 'evm|https://rpc3.monad.xyz', 'evm|https://rpc2.monad.xyz'] },
+          sources: ['evm|https://rpc.monad.xyz', 'evm|https://rpc3.monad.xyz', 'evm|https://rpc2.monad.xyz', 'evm|https://monad-mainnet.drpc.org'] },
   tron: { name: 'TRON', finality: 'partial', fin: 'lag', mode: 'count', target_s: 3, halt_after_s: 60,
           sources: ['tron|https://api.trongrid.io', 'tron|https://tron-rpc.publicnode.com', 'evm|https://api.trongrid.io/jsonrpc'] },
   ada:  { name: 'Cardano', finality: 'fail', fin: 'conf', mode: 'ticks', target_s: 20, halt_after_s: 300,
