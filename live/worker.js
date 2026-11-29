@@ -48,7 +48,7 @@ const CHAINS = {
   sol:  { name: 'Solana', finality: 'pass', fin: 'lag', mode: 'samples', target_s: 0.2, halt_after_s: 60,
           sources: ['sol|https://solana-rpc.publicnode.com', 'sol|https://solana.drpc.org', 'sol|https://api.mainnet-beta.solana.com'] },
   xrp:  { name: 'XRP Ledger', finality: 'partial', fin: 'interval', mode: 'count', poll_time: true, target_s: 3.9, halt_after_s: 60,
-          sources: ['xrp|https://s1.ripple.com:51234/', 'xrp|https://s2.ripple.com:51234/', 'xrp|https://xrplcluster.com/'] },
+          sources: ['xrp|https://s1.ripple.com:51234/', 'xrpscan|https://api.xrpscan.com/api/v1/ledger', 'xrp|https://s2.ripple.com:51234/', 'xrp|https://xrplcluster.com/'] },
   sui:  { name: 'Sui', finality: 'pass', fin: 'interval', mode: 'count', target_s: 0.25, halt_after_s: 60,
           sources: ['suigql|https://graphql.mainnet.sui.io/graphql'] },
   bnb:  { name: 'BNB Chain', finality: 'partial', fin: 'lag', mode: 'count', target_s: 0.45, halt_after_s: 60,
@@ -190,6 +190,14 @@ const READERS = {
     if (!L) throw new Error('bad ledger response');
     // close_time is rounded to ~10 s by design, so it is only good for "last ledger" age.
     return tip(res.result.ledger_index ?? L.ledger_index, Number(L.close_time) + RIPPLE_EPOCH);
+  },
+
+  async xrpscan(io, url) {
+    const res = await getJSON(io, url);
+    const top = (res.ledgers || []).reduce((m, x) => (!m || x.ledger_index > m.ledger_index ? x : m), null);
+    if (!top) throw new Error('no ledgers');
+    const ct = Number(top.close_time);
+    return tip(top.ledger_index, ct < 1.2e9 ? ct + RIPPLE_EPOCH : ct);
   },
 
   async eth(io, url, prev) {
@@ -339,7 +347,7 @@ async function probeLag(io, id, firstUrl) {
 }
 
 // Try sources in order; stop at the first healthy, complete answer.
-// A possible halt is only declared when two sources answered and both look stalled.
+// A possible halt is only declared when two operators answered and both look stalled.
 async function observe(io, id, prev, tryAll) {
   const c = CHAINS[id];
   const t = nowS();
@@ -370,6 +378,9 @@ async function pool(items, n, fn) {
 
 // ---------- state update (cron) ----------
 
+// Servers run by one operator (s1/s2.ripple.com) can stall together, so a halt needs two operators.
+const operatorOf = (url) => new URL(url).hostname.split('.').slice(-2).join('.');
+
 function merge(id, prev, o) {
   const c = CHAINS[id];
   const s = prev || { history: [] };
@@ -382,7 +393,7 @@ function merge(id, prev, o) {
   s.source = b.source;
   s.head = b.head;
   s.lag_s = Math.max(0, o.at - b.head.time);
-  const answered = o.attempts.filter((a) => a.ok).length;
+  const answered = new Set(o.attempts.filter((a) => a.ok).map((a) => operatorOf(a.url))).size;
   s.status = s.lag_s > c.halt_after_s ? (answered >= 2 ? 'possible_halt' : 'checking') : 'ok';
   if (s.status !== s.prev_status) { s.status_since = o.at; s.prev_status = s.status; }
 
