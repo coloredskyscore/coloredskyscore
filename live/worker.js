@@ -331,8 +331,9 @@ async function probeLag(io, id, firstUrl) {
   for (const [kind, url] of srcs) {
     try {
       const r = await FIN_PROBES[kind](io, url);
-      if (r.head >= r.fin && r.head - r.fin < 100000) return { blocks: r.head - r.fin, source: url };
-    } catch (e) { /* next source */ }
+      // A load-balanced node can report finalized a slot or two past 'newest'; treat as zero gap.
+      if (r.head - r.fin > -5 && r.head - r.fin < 100000) return { blocks: Math.max(0, r.head - r.fin), source: url };
+    } catch (e) { io.err = String(e.message || e); }
   }
   return null;
 }
@@ -533,7 +534,7 @@ export default {
       const lags = await pool(ids, PARALLEL, (id, i) => CHAINS[id].fin === 'lag' && res[i].best ? probeLag(io, id, res[i].best.source)
         : CHAINS[id].fin === 'core' ? probeHyperCore(io).catch((e) => ({ error: String(e.message || e) })) : null);
       return json(Object.fromEntries(ids.map((id, i) => [id, {
-        attempts: res[i].attempts, head: res[i].best ? res[i].best.head : null, finality_lag: lags[i] }])), { 'cache-control': 'no-store' });
+        attempts: res[i].attempts, head: res[i].best ? res[i].best.head : null, finality_lag: lags[i] || { error: io.err || 'gap out of range' } }])), { 'cache-control': 'no-store' });
     }
 
     return new Response('coloredsky Live collector. Data: /live.json  ·  Source check: /debug?chains=btc,eth&all=1\n',
