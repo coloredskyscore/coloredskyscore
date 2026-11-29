@@ -3,10 +3,11 @@
 //
 // This file is the master copy of the code deployed to the Cloudflare Worker
 // `coloredsky-live` (pasted into Cloudflare's editor, which reformats it). It is not
-// run by GitHub Pages. Deployed version as of November 28, 2026: 5ed13019.
+// run by GitHub Pages. Phase 3 (typical finality, Workers Paid plan, one-minute cron)
+// deployed November 29, 2026; version ids are logged in claude/Live_Monitor.md.
 // Full record: claude/Live_Monitor.md in the project.
 //
-// Bindings: LIVE (KV namespace). Cron: */3 * * * * (one KV write per run, 480 a day of the free 1,000).
+// Bindings: LIVE (KV namespace). Cron: * * * * * (every minute; Workers Paid plan, one KV write per run).
 // Routes:
 //   /live.json  the data the Live page reads (?window=600 or 3600 seconds)
 //   /debug      reads sources right now, no writes (?chains=bnb,mon  &all=1 tries every source)
@@ -16,8 +17,12 @@ const WINDOW_DEFAULT_S = 600;
 const KEEP_S = 3600;            // history kept for the 1-hour view
 const STALE_S = 420;            // no good read for 7 minutes => "data unavailable"
 const TIMEOUT_MS = 9000;
-const BUDGET = 44;              // outside requests per run (free plan allows 50)
-const PARALLEL = 6;             // free plan allows 6 open connections at once
+const BUDGET = 300;             // outside requests per run (Workers Paid allows 10,000)
+const PARALLEL = 6;             // Cloudflare allows 6 open connections at once
+const FIN_KEEP_S = 86400;       // typical finality = median over the last 24 hours
+const FIN_STEP_S = 300;         // keep one finality reading per chain every 5 minutes
+const FIN_READY_S = 23.5 * 3600; // show a number once readings span this long
+const CONF = 6;                 // confirmations used for probabilistic chains
 const UA = 'coloredsky-live/0.2 (+https://coloredskyscore.com)';
 const RIPPLE_EPOCH = 946684800; // XRPL times count from 2000-01-01
 const BATCH_LIMIT = { 'https://eth.drpc.org': 3, 'https://solana.drpc.org': 3 };
@@ -27,41 +32,48 @@ const BATCH_LIMIT = { 'https://eth.drpc.org': 3, 'https://solana.drpc.org': 3 };
 // halt_after_s: proof-of-work and Cardano use the Poisson rule. Bitcoin and Bitcoin Cash
 // use 2 hours (a 96-minute Bitcoin gap on November 28, 2026 tripped the old 69-minute limit).
 // Ticks-mode history keeps at least the last 12 blocks so slow chains get a real rhythm.
+// fin: how typical finality is measured (claude/Live_Finality_Method.md).
+//   lag      = the chain reports a finalized point behind its newest block: gap in blocks x rhythm
+//   interval = each block is final when made: the block rhythm itself
+//   conf     = probabilistic: CONF confirmations x rhythm (shown as a convention, never a guarantee)
+//   core     = Hyperliquid: HyperCore block interval read from the public explorer feed
+//              (the heartbeat's HyperEVM blocks run on a slower, separate cadence)
+//   pending  = no trustworthy source yet; the page shows no number
 // Each source is "reader|url". every_s: read less often (Blockchair's free tier is small).
 const CHAINS = {
-  btc:  { name: 'Bitcoin', finality: 'fail', mode: 'ticks', target_s: 600, halt_after_s: 7200,
+  btc:  { name: 'Bitcoin', finality: 'fail', fin: 'conf', mode: 'ticks', target_s: 600, halt_after_s: 7200,
           sources: ['esplora|https://mempool.space/api/v1/blocks', 'esplora|https://blockstream.info/api/blocks'] },
-  eth:  { name: 'Ethereum', finality: 'partial', mode: 'ticks', target_s: 12, halt_after_s: 240,
+  eth:  { name: 'Ethereum', finality: 'partial', fin: 'lag', mode: 'ticks', target_s: 12, halt_after_s: 240,
           sources: ['eth|https://ethereum-rpc.publicnode.com', 'eth|https://eth.drpc.org', 'eth|https://ethereum.publicnode.com'] },
-  sol:  { name: 'Solana', finality: 'pass', mode: 'samples', target_s: 0.2, halt_after_s: 60,
+  sol:  { name: 'Solana', finality: 'pass', fin: 'lag', mode: 'samples', target_s: 0.2, halt_after_s: 60,
           sources: ['sol|https://solana-rpc.publicnode.com', 'sol|https://solana.drpc.org', 'sol|https://api.mainnet-beta.solana.com'] },
-  xrp:  { name: 'XRP Ledger', finality: 'partial', mode: 'count', poll_time: true, target_s: 3.9, halt_after_s: 60,
+  xrp:  { name: 'XRP Ledger', finality: 'partial', fin: 'interval', mode: 'count', poll_time: true, target_s: 3.9, halt_after_s: 60,
           sources: ['xrp|https://s1.ripple.com:51234/', 'xrp|https://s2.ripple.com:51234/', 'xrp|https://xrplcluster.com/'] },
-  sui:  { name: 'Sui', finality: 'pass', mode: 'count', target_s: 0.25, halt_after_s: 60,
+  sui:  { name: 'Sui', finality: 'pass', fin: 'interval', mode: 'count', target_s: 0.25, halt_after_s: 60,
           sources: ['suigql|https://graphql.mainnet.sui.io/graphql'] },
-  bnb:  { name: 'BNB Chain', finality: 'partial', mode: 'count', target_s: 0.45, halt_after_s: 60,
+  bnb:  { name: 'BNB Chain', finality: 'partial', fin: 'lag', mode: 'count', target_s: 0.45, halt_after_s: 60,
           sources: ['evm|https://bsc-rpc.publicnode.com', 'evm|https://bsc-dataseed.bnbchain.org', 'evm|https://bsc.drpc.org'] },
-  hype: { name: 'Hyperliquid', finality: 'pass', mode: 'count', target_s: 1, halt_after_s: 120,
+  hype: { name: 'Hyperliquid', finality: 'pass', fin: 'core', mode: 'count', target_s: 1, halt_after_s: 120,
           sources: ['evm|https://rpc.hyperliquid.xyz/evm', 'evm|https://hyperliquid.drpc.org'] },
-  avax: { name: 'Avalanche', finality: 'partial', mode: 'count', target_s: 2, halt_after_s: 120,
+  avax: { name: 'Avalanche', finality: 'partial', fin: 'interval', mode: 'count', target_s: 2, halt_after_s: 120,
           sources: ['evm|https://avalanche-c-chain-rpc.publicnode.com', 'evm|https://api.avax.network/ext/bc/C/rpc', 'evm|https://avalanche.drpc.org'] },
-  mon:  { name: 'Monad', finality: 'pass', mode: 'count', target_s: 0.4, halt_after_s: 60,
+  mon:  { name: 'Monad', finality: 'pass', fin: 'lag', mode: 'count', target_s: 0.4, halt_after_s: 60,
           sources: ['evm|https://rpc.monad.xyz', 'evm|https://rpc3.monad.xyz', 'evm|https://rpc2.monad.xyz'] },
-  tron: { name: 'TRON', finality: 'partial', mode: 'count', target_s: 3, halt_after_s: 60,
+  tron: { name: 'TRON', finality: 'partial', fin: 'lag', mode: 'count', target_s: 3, halt_after_s: 60,
           sources: ['tron|https://api.trongrid.io', 'tron|https://tron-rpc.publicnode.com', 'evm|https://api.trongrid.io/jsonrpc'] },
-  ada:  { name: 'Cardano', finality: 'fail', mode: 'ticks', target_s: 20, halt_after_s: 300,
+  ada:  { name: 'Cardano', finality: 'fail', fin: 'conf', mode: 'ticks', target_s: 20, halt_after_s: 300,
           sources: ['koios|https://api.koios.rest/api/v1', 'bcstats|https://api.blockchair.com/cardano/stats'] },
-  doge: { name: 'Dogecoin', finality: 'fail', mode: 'ticks', target_s: 60, halt_after_s: 720, every_s: 360,
+  doge: { name: 'Dogecoin', finality: 'fail', fin: 'conf', mode: 'ticks', target_s: 60, halt_after_s: 720, every_s: 360,
           sources: ['blockchair|https://api.blockchair.com/dogecoin/blocks?limit=10'] },
-  zec:  { name: 'Zcash', finality: 'fail', mode: 'ticks', target_s: 75, halt_after_s: 900, every_s: 360,
+  zec:  { name: 'Zcash', finality: 'fail', fin: 'conf', mode: 'ticks', target_s: 75, halt_after_s: 900, every_s: 360,
           sources: ['blockchair|https://api.blockchair.com/zcash/blocks?limit=10'] },
-  xlm:  { name: 'Stellar', finality: 'partial', mode: 'count', target_s: 5.5, halt_after_s: 60,
+  xlm:  { name: 'Stellar', finality: 'partial', fin: 'interval', mode: 'count', target_s: 5.5, halt_after_s: 60,
           sources: ['horizon|https://horizon.stellar.org/', 'horizon|https://horizon.stellar.lobstr.co/'] },
-  bch:  { name: 'Bitcoin Cash', finality: 'fail', mode: 'ticks', target_s: 600, halt_after_s: 7200, every_s: 360,
+  bch:  { name: 'Bitcoin Cash', finality: 'fail', fin: 'conf', mode: 'ticks', target_s: 600, halt_after_s: 7200, every_s: 360,
           sources: ['blockchair|https://api.blockchair.com/bitcoin-cash/blocks?limit=10'] },
-  arc:  { name: 'Arc', finality: 'pass', mode: 'count', target_s: 0.5, halt_after_s: 60,
+  arc:  { name: 'Arc', finality: 'pass', fin: 'interval', mode: 'count', target_s: 0.5, halt_after_s: 60,
           sources: ['evm|https://rpc.mainnet.arc.io', 'evm|https://rpc.drpc.mainnet.arc.io', 'evm|https://arc.drpc.org'] },
-  ltc:  { name: 'Litecoin', finality: 'fail', mode: 'ticks', target_s: 150, halt_after_s: 1800,
+  ltc:  { name: 'Litecoin', finality: 'fail', fin: 'conf', mode: 'ticks', target_s: 150, halt_after_s: 1800,
           sources: ['esplora|https://litecoinspace.org/api/v1/blocks', 'blockchair|https://api.blockchair.com/litecoin/blocks?limit=10'] },
 };
 
@@ -234,6 +246,97 @@ const READERS = {
   },
 };
 
+// ---------- typical finality ----------
+
+// Block rhythm (seconds per block) from stored history: whole history, not the view window.
+function cadenceOf(c, h) {
+  if (!h || h.length < 2) return null;
+  if (c.mode === 'ticks') {
+    const a = h[0], b = h[h.length - 1];
+    return b.h > a.h ? (b.t - a.t) / (b.h - a.h) : null;
+  }
+  if (c.mode === 'samples') {
+    const n = h.reduce((x, y) => x + y.count, 0), d = h.reduce((x, y) => x + y.period, 0);
+    return n ? d / n : null;
+  }
+  const a = h[0], b = h[h.length - 1];
+  return b.n > a.n ? (b.t - a.t) / (b.n - a.n) : null;
+}
+
+// Newest and newest-finalized heights, read from one source in the same moment.
+const FIN_PROBES = {
+  async evm(io, url) {
+    const head = parseInt((await post(io, url, rpc1('eth_blockNumber'))).result, 16);
+    const f = (await post(io, url, rpc1('eth_getBlockByNumber', ['finalized', false]))).result;
+    if (!f || !Number.isFinite(head)) throw new Error('no finalized block');
+    return { head, fin: parseInt(f.number, 16) };
+  },
+  async tron(io, url) {
+    const a = await post(io, url + '/wallet/getnowblock', {});
+    const b = await post(io, url + '/walletsolidity/getnowblock', {});
+    const h = (x) => x && x.block_header && x.block_header.raw_data && x.block_header.raw_data.number;
+    if (!Number.isFinite(h(a)) || !Number.isFinite(h(b))) throw new Error('no solidified block');
+    return { head: h(a), fin: h(b) };
+  },
+  async sol(io, url) {
+    const res = await post(io, url, [
+      { jsonrpc: '2.0', id: 1, method: 'getSlot', params: [{ commitment: 'processed' }] },
+      { jsonrpc: '2.0', id: 2, method: 'getSlot', params: [{ commitment: 'finalized' }] },
+    ]);
+    if (!Array.isArray(res)) throw new Error('batch not supported');
+    const g = (id) => (res.find((x) => x.id === id) || {}).result;
+    if (!Number.isFinite(g(1)) || !Number.isFinite(g(2))) throw new Error('bad getSlot');
+    return { head: g(1), fin: g(2) };
+  },
+};
+FIN_PROBES.eth = FIN_PROBES.evm;
+
+// HyperCore: subscribe to the public explorer feed for a few seconds, take the median
+// gap between consecutive block times. Returns seconds per block, or throws.
+const HL_WS = 'https://rpc.hyperliquid.xyz/ws';
+async function probeHyperCore(io) {
+  spend(io);
+  const resp = await fetch(HL_WS, { headers: { Upgrade: 'websocket', 'user-agent': UA } });
+  const ws = resp.webSocket;
+  if (!ws) throw new Error('no websocket (HTTP ' + resp.status + ')');
+  ws.accept();
+  const byH = new Map();
+  await new Promise((resolve) => {
+    const done = setTimeout(resolve, 6000);
+    ws.addEventListener('message', (ev) => {
+      try {
+        const m = JSON.parse(typeof ev.data === 'string' ? ev.data : new TextDecoder().decode(ev.data));
+        const list = Array.isArray(m) ? m : Array.isArray(m.data) ? m.data : (m.data && m.data.blocks) || [];
+        for (const b of list) if (Number.isFinite(b.height) && Number.isFinite(b.blockTime)) byH.set(b.height, b.blockTime);
+        if (byH.size >= 40) { clearTimeout(done); resolve(); }
+      } catch (e) { /* ignore non-block messages */ }
+    });
+    ws.addEventListener('close', () => { clearTimeout(done); resolve(); });
+    ws.send(JSON.stringify({ method: 'subscribe', subscription: { type: 'explorerBlock' } }));
+  });
+  try { ws.close(1000, 'done'); } catch (e) { /* already closed */ }
+  const hs = [...byH.keys()].sort((a, b) => a - b);
+  const gaps = [];
+  for (let i = 1; i < hs.length; i++) if (hs[i] === hs[i - 1] + 1) gaps.push((byH.get(hs[i]) - byH.get(hs[i - 1])) / 1000);
+  const m = median(gaps.filter((g) => g > 0 && g < 60));
+  if (m == null || gaps.length < 5) throw new Error('too few consecutive blocks: ' + gaps.length);
+  return { seconds: m, blocks: hs.length };
+}
+
+// Gap in blocks between newest and finalized. Tries the source that answered the
+// heartbeat first, then the others. Returns null (never a guess) if none works.
+async function probeLag(io, id, firstUrl) {
+  const srcs = CHAINS[id].sources.map((x) => x.split('|')).filter(([k]) => FIN_PROBES[k]);
+  srcs.sort((a, b) => (b[1] === firstUrl) - (a[1] === firstUrl));
+  for (const [kind, url] of srcs) {
+    try {
+      const r = await FIN_PROBES[kind](io, url);
+      if (r.head >= r.fin && r.head - r.fin < 100000) return { blocks: r.head - r.fin, source: url };
+    } catch (e) { /* next source */ }
+  }
+  return null;
+}
+
 // Try sources in order; stop at the first healthy, complete answer.
 // A possible halt is only declared when two sources answered and both look stalled.
 async function observe(io, id, prev, tryAll) {
@@ -300,7 +403,24 @@ function merge(id, prev, o) {
     if (!last || !(b.head.height <= last.n)) h.push({ t, n: b.head.height });
   }
   s.history = h;
+  addFinality(id, s, o.at, o.lag);
   return s;
+}
+
+function addFinality(id, s, at, lag) {
+  const c = CHAINS[id];
+  if (c.fin === 'pending') return;
+  const cad = cadenceOf(c, s.history);
+  let v = null;
+  if (c.fin === 'interval' && cad) v = cad;
+  else if (c.fin === 'conf' && cad) v = CONF * cad;
+  else if (c.fin === 'lag' && cad && lag) v = Math.max(1, lag.blocks) * cad;
+  else if (c.fin === 'core' && lag) v = lag.seconds;
+  const f = (s.fin || []).filter((x) => x[0] >= at - FIN_KEEP_S);
+  if (v != null && Number.isFinite(v) && v > 0 && (!f.length || at - f[f.length - 1][0] >= FIN_STEP_S - 30)) {
+    f.push([at, Math.round(v * 1000) / 1000]);
+  }
+  s.fin = f;
 }
 
 async function collect(env) {
@@ -312,6 +432,13 @@ async function collect(env) {
     const prev = state.chains[id], every = CHAINS[id].every_s;
     if (every && prev && prev.last_ok && nowS() - prev.last_ok < every - 30) return { at: nowS(), best: null, attempts: prev.attempts || [] };
     return observe(io, id, prev);
+  });
+  // Finality probes only when a reading is due (one every FIN_STEP_S per chain).
+  await pool(ids, PARALLEL, async (id, i) => {
+    const prev = state.chains[id], f = prev && prev.fin;
+    const due = !f || !f.length || nowS() - f[f.length - 1][0] >= FIN_STEP_S - 30;
+    if (CHAINS[id].fin === 'lag' && obs[i].best && due) obs[i].lag = await probeLag(io, id, obs[i].best.source);
+    if (CHAINS[id].fin === 'core' && obs[i].best && due) obs[i].lag = await probeHyperCore(io).catch(() => null);
   });
   ids.forEach((id, i) => { state.chains[id] = merge(id, state.chains[id], obs[i]); });
   for (const id of Object.keys(state.chains)) if (!CHAINS[id]) delete state.chains[id];
@@ -364,6 +491,14 @@ function view(state, windowS) {
       const n = seg.reduce((a, x) => a + x.count, 0), d = seg.reduce((a, x) => a + (x.to - x.from), 0);
       row.cadence_s = n ? d / n : null;
     }
+    const f = s.fin || [];
+    const span = f.length ? t - f[0][0] : 0;
+    row.finality_method = c.fin;
+    row.finality_conf = c.fin === 'conf' ? CONF : null;
+    row.finality_hours = Math.round(span / 360) / 10;
+    row.finality_s = c.fin !== 'pending' && span >= FIN_READY_S ? median(f.map((x) => x[1])) : null;
+    row.finality_status = c.fin === 'pending' ? 'pending' : row.finality_s != null ? 'ok' : 'measuring';
+    row.finality_1h_s = median(f.filter((x) => x[0] >= t - 3600).map((x) => x[1])); // for checking, not shown
     out.chains.push(row);
   }
   return out;
@@ -395,8 +530,10 @@ export default {
       const ids = pick.length ? pick : Object.keys(CHAINS);
       const io = { left: BUDGET };
       const res = await pool(ids, PARALLEL, (id) => observe(io, id, null, url.searchParams.get('all') === '1'));
+      const lags = await pool(ids, PARALLEL, (id, i) => CHAINS[id].fin === 'lag' && res[i].best ? probeLag(io, id, res[i].best.source)
+        : CHAINS[id].fin === 'core' ? probeHyperCore(io).catch((e) => ({ error: String(e.message || e) })) : null);
       return json(Object.fromEntries(ids.map((id, i) => [id, {
-        attempts: res[i].attempts, head: res[i].best ? res[i].best.head : null }])), { 'cache-control': 'no-store' });
+        attempts: res[i].attempts, head: res[i].best ? res[i].best.head : null, finality_lag: lags[i] }])), { 'cache-control': 'no-store' });
     }
 
     return new Response('coloredsky Live collector. Data: /live.json  ·  Source check: /debug?chains=btc,eth&all=1\n',
@@ -405,4 +542,4 @@ export default {
 };
 
 // Exported for local tests only.
-export { CHAINS, READERS, observe, merge, collect, view, NOT_MEASURABLE };
+export { CHAINS, READERS, observe, merge, collect, view, NOT_MEASURABLE, cadenceOf, probeLag, addFinality };
