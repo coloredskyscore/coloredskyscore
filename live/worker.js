@@ -39,15 +39,16 @@ const BATCH_LIMIT = { 'https://eth.drpc.org': 3, 'https://solana.drpc.org': 3 };
 //   core     = Hyperliquid: HyperCore block interval read from the public explorer feed
 //              (the heartbeat's HyperEVM blocks run on a slower, separate cadence)
 //   pending  = no trustworthy source yet; the page shows no number
-// Each source is "reader|url". every_s: read less often (Blockchair's free tier is small;
-// Solana's one public node returned 429s at one-minute reads on November 30, 2026).
+// Each source is "reader|url". every_s: read less often (Blockchair's free tier is small).
+// Solana reads Helius first (free plan, key in the Worker secret HELIUS_KEY, November 30, 2026):
+// its one keyless public node started returning 429s at one-minute reads.
 const CHAINS = {
   btc:  { name: 'Bitcoin', finality: 'fail', fin: 'conf', mode: 'ticks', target_s: 600, halt_after_s: 7200,
           sources: ['esplora|https://mempool.space/api/v1/blocks', 'esplora|https://blockstream.info/api/blocks'] },
   eth:  { name: 'Ethereum', finality: 'partial', fin: 'lag', mode: 'ticks', target_s: 12, halt_after_s: 240,
           sources: ['eth|https://ethereum-rpc.publicnode.com', 'eth|https://eth.drpc.org', 'eth|https://ethereum.publicnode.com'] },
-  sol:  { name: 'Solana', finality: 'pass', fin: 'lag', mode: 'samples', target_s: 0.2, halt_after_s: 60, every_s: 180,
-          sources: ['sol|https://solana-rpc.publicnode.com', 'sol|https://solana.drpc.org', 'sol|https://api.mainnet-beta.solana.com'] },
+  sol:  { name: 'Solana', finality: 'pass', fin: 'lag', mode: 'samples', target_s: 0.2, halt_after_s: 60,
+          sources: ['sol|https://mainnet.helius-rpc.com/?api-key={HELIUS_KEY}', 'sol|https://solana-rpc.publicnode.com', 'sol|https://solana.drpc.org', 'sol|https://api.mainnet-beta.solana.com'] },
   xrp:  { name: 'XRP Ledger', finality: 'partial', fin: 'interval', mode: 'count', poll_time: true, target_s: 3.9, halt_after_s: 60,
           sources: ['xrp|https://s1.ripple.com:51234/', 'xrpscan|https://api.xrpscan.com/api/v1/ledger', 'xrp|https://s2.ripple.com:51234/', 'xrp|https://xrplcluster.com/'] },
   sui:  { name: 'Sui', finality: 'pass', fin: 'interval', mode: 'count', target_s: 0.25, halt_after_s: 60,
@@ -95,19 +96,22 @@ function spend(io) {
 
 async function getJSON(io, url) {
   spend(io);
-  const r = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const r = await fetch(subKey(io, url), { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return r.json();
 }
 
 async function post(io, url, body) {
   spend(io);
-  const r = await fetch(url, { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/json', accept: 'application/json' },
+  const r = await fetch(subKey(io, url), { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/json', accept: 'application/json' },
     body: JSON.stringify(body), signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return r.json();
 }
 
+// Secrets (Worker settings) are filled into source URLs only at request time, so a key never
+// appears in state, live.json or /debug, which all show the {HELIUS_KEY} placeholder.
+const subKey = (io, url) => url.replace('{HELIUS_KEY}', (io && io.keys && io.keys.HELIUS_KEY) || '');
 const rpc1 = (method, params = []) => ({ jsonrpc: '2.0', id: 1, method, params });
 const hex = (n) => '0x' + n.toString(16);
 const toS = (iso) => Math.floor(Date.parse(iso) / 1000);
@@ -439,7 +443,7 @@ function addFinality(id, s, at, lag) {
 async function collect(env) {
   const raw = await env.LIVE.get('state');
   const state = raw ? JSON.parse(raw) : { chains: {} };
-  const io = { left: BUDGET };
+  const io = { left: BUDGET, keys: { HELIUS_KEY: env.HELIUS_KEY } };
   const ids = Object.keys(CHAINS);
   const obs = await pool(ids, PARALLEL, (id) => {
     const prev = state.chains[id], every = CHAINS[id].every_s;
@@ -541,7 +545,7 @@ export default {
     if (url.pathname === '/debug') {
       const pick = (url.searchParams.get('chains') || '').split(',').filter((x) => CHAINS[x]);
       const ids = pick.length ? pick : Object.keys(CHAINS);
-      const io = { left: BUDGET };
+      const io = { left: BUDGET, keys: { HELIUS_KEY: env.HELIUS_KEY } };
       const res = await pool(ids, PARALLEL, (id) => observe(io, id, null, url.searchParams.get('all') === '1'));
       const lags = await pool(ids, PARALLEL, (id, i) => CHAINS[id].fin === 'lag' && res[i].best ? probeLag(io, id, res[i].best.source)
         : CHAINS[id].fin === 'core' ? probeHyperCore(io).catch((e) => ({ error: String(e.message || e) })) : null);
