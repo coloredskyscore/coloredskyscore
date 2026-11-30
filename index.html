@@ -348,7 +348,9 @@
   .ch-live .lv { font-family: var(--mono); font-size: 13px; text-align: right; flex: none; white-space: nowrap; }
   .ch-live .lv small { display: block; font-size: 11px; color: var(--fg3); margin-top: 3px; }
   .ch-live .ls { flex: none; display: flex; align-items: center; gap: 8px; font-size: 14px; white-space: nowrap; }
-  .ch-live .ls i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .ch-live .ls i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+  .ch-live .ls small { display: block; font-size: 12px; color: var(--fg3); margin-top: 3px; }
+  .ch-live .ls small a { color: inherit; text-decoration: none; }
   .ch-live .lnote { flex: 1; font-size: 14px; color: var(--fg3); }
   .ch-live .lm { font-family: var(--mono); font-size: 12px; flex: none; white-space: nowrap; }
   .ch-title blockquote { margin: 0; max-width: 520px; display: flex; flex-direction: column; gap: 10px; }
@@ -1096,6 +1098,14 @@ function liveTrack(c, win) {
   else h += '<div class="nw"></div>';
   return h;
 }
+function liveFin(c) {
+  let label = { pass: 'Deterministic', partial: 'Partially deterministic', fail: 'Probabilistic' }[c.finality];
+  if (!label) return '';
+  label += ' finality';
+  if (c.finality_status === 'ok' && c.finality_s != null) return label + ' · ' + (c.finality_conf ? '~' : '') + liveFmt(c.finality_s) + (c.finality_conf ? ` (${c.finality_conf} conf)` : '');
+  if (c.finality_status === 'measuring') return label + ' · measuring';
+  return label;
+}
 async function loadChainLive(slug) {
   try {
     if (!LIVE_CACHE.d || Date.now() - LIVE_CACHE.t > 55000) {
@@ -1115,7 +1125,7 @@ async function loadChainLive(slug) {
     const lag = c.lag_s == null ? '—' : (c.lag_s < 1 ? '< 1 s ago' : (slug === 'xrp' ? '≈ ' : '') + liveFmt(c.lag_s) + ' ago');
     el.innerHTML = `<span class="lk">LIVE · 10 MIN</span><div class="lt" role="img" aria-label="Blocks over the last 10 minutes">${liveTrack(c, 600)}</div>` +
       `<span class="lv">${lag}<small>${c.cadence_s ? 'rhythm ~' + liveFmt(c.cadence_s) : '&nbsp;'}</small></span>` +
-      `<span class="ls"><i style="background:${st[0]}"></i>${st[1]}</span><a class="lm" href="live/">All chains live →</a>`;
+      `<span class="ls"><i style="background:${st[0]}"></i><span>${st[1]}<small><a href="live/#finality">${esc(liveFin(c))}</a></small></span></span><a class="lm" href="live/">All chains live →</a>`;
   } else if (nm) {
     el.innerHTML = `<span class="lk">LIVE</span><span class="lnote">No live heartbeat for this chain: ${esc(nm.reason.toLowerCase())}.</span><a class="lm" href="live/">All chains live →</a>`;
   } else return;
