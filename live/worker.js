@@ -39,13 +39,14 @@ const BATCH_LIMIT = { 'https://eth.drpc.org': 3, 'https://solana.drpc.org': 3 };
 //   core     = Hyperliquid: HyperCore block interval read from the public explorer feed
 //              (the heartbeat's HyperEVM blocks run on a slower, separate cadence)
 //   pending  = no trustworthy source yet; the page shows no number
-// Each source is "reader|url". every_s: read less often (Blockchair's free tier is small).
+// Each source is "reader|url". every_s: read less often (Blockchair's free tier is small;
+// Solana's one public node returned 429s at one-minute reads on November 30, 2026).
 const CHAINS = {
   btc:  { name: 'Bitcoin', finality: 'fail', fin: 'conf', mode: 'ticks', target_s: 600, halt_after_s: 7200,
           sources: ['esplora|https://mempool.space/api/v1/blocks', 'esplora|https://blockstream.info/api/blocks'] },
   eth:  { name: 'Ethereum', finality: 'partial', fin: 'lag', mode: 'ticks', target_s: 12, halt_after_s: 240,
           sources: ['eth|https://ethereum-rpc.publicnode.com', 'eth|https://eth.drpc.org', 'eth|https://ethereum.publicnode.com'] },
-  sol:  { name: 'Solana', finality: 'pass', fin: 'lag', mode: 'samples', target_s: 0.2, halt_after_s: 60,
+  sol:  { name: 'Solana', finality: 'pass', fin: 'lag', mode: 'samples', target_s: 0.2, halt_after_s: 60, every_s: 180,
           sources: ['sol|https://solana-rpc.publicnode.com', 'sol|https://solana.drpc.org', 'sol|https://api.mainnet-beta.solana.com'] },
   xrp:  { name: 'XRP Ledger', finality: 'partial', fin: 'interval', mode: 'count', poll_time: true, target_s: 3.9, halt_after_s: 60,
           sources: ['xrp|https://s1.ripple.com:51234/', 'xrpscan|https://api.xrpscan.com/api/v1/ledger', 'xrp|https://s2.ripple.com:51234/', 'xrp|https://xrplcluster.com/'] },
