@@ -1124,7 +1124,7 @@ async function loadChainLive(slug) {
     const st = ST[c.status] || ST.data_unavailable;
     const lag = c.lag_s == null ? '—' : (c.lag_s < 1 ? '< 1 s ago' : (slug === 'xrp' ? '≈ ' : '') + liveFmt(c.lag_s) + ' ago');
     el.innerHTML = `<span class="lk">LIVE · 10 MIN</span><div class="lt" role="img" aria-label="Blocks over the last 10 minutes">${liveTrack(c, 600)}</div>` +
-      `<span class="lv">${lag}<small>${c.cadence_s ? 'rhythm ~' + liveFmt(c.cadence_s) : '&nbsp;'}</small></span>` +
+      `<span class="lv">${lag}<small>${c.cadence_s ? (c.layer ? esc(c.layer) + ' ' : '') + 'rhythm ~' + liveFmt(c.cadence_s) : '&nbsp;'}</small></span>` +
       `<span class="ls"><i style="background:${st[0]}"></i><span>${st[1]}<small><a href="live/#finality">${esc(liveFin(c))}</a></small></span></span><a class="lm" href="live/">All chains live →</a>`;
   } else if (nm) {
     el.innerHTML = `<span class="lk">LIVE</span><span class="lnote">No live heartbeat for this chain: ${esc(nm.reason.toLowerCase())}.</span><a class="lm" href="live/">All chains live →</a>`;
