@@ -244,7 +244,7 @@
     <div><span class="k">HOW IT'S READ</span>
       <p>A small collector reads each chain from public node endpoints every minute (Dogecoin, Zcash and Bitcoin Cash every six), with a backup endpoint where one exists. Each track ends at the last successful read, not at "now".</p></div>
     <div><span class="k">FAST AND SLOW CHAINS</span>
-      <p>Slower chains show every block. Chains with blocks under a few seconds are drawn from block counts between readings, as is the XRP Ledger, which rounds its close times. Sui is read by checkpoint and Hyperliquid by its HyperEVM blocks (its finality time comes from HyperCore blocks). Where a source reports only the newest block, the blocks in between are spaced evenly.</p></div>
+      <p>Slower chains show every block. Chains with blocks under a few seconds are drawn from block counts between readings, as is the XRP Ledger, which rounds its close times. Sui is read by checkpoint and Hyperliquid by its HyperCore blocks, the base layer where its consensus runs (HyperEVM smart-contract blocks are bundled into these, about one a second). Where a source reports only the newest block, the blocks in between are spaced evenly.</p></div>
     <div><span class="k">POSSIBLE HALT</span>
       <p>Flagged only when two separate endpoints both show no new block for longer than the chain's limit, from one minute on the fastest chains to two hours on Bitcoin, set so a healthy network almost never goes that long. Proof-of-work chains can go well over an hour between blocks by chance alone. A chain with a single source can only show "Checking a gap". Every flag is checked by hand before it touches a rating.</p></div>
     <div><span class="k">DATA UNAVAILABLE</span>
@@ -397,7 +397,7 @@
         : '<div class="c-chain"><div class="ticker">' + esc(tk) + '</div><div class="name">' + esc(nm) + '</div></div>';
       return '<div class="row">' + chainCell +
         '<div class="c-track"><div class="track" role="img" aria-label="' + esc(nm) + ' blocks over the selected window">' + trackHTML(c, windowS) + '</div></div>' +
-        '<div class="c-last"><div class="big">' + lag + '</div><div class="small">' + (c.cadence_s ? 'rhythm ~' + fmt(c.cadence_s) : '&nbsp;') + '</div></div>' +
+        '<div class="c-last"><div class="big">' + lag + '</div><div class="small">' + (c.cadence_s ? (c.layer ? c.layer + ' ' : '') + 'rhythm ~' + fmt(c.cadence_s) : '&nbsp;') + '</div></div>' +
         '<div class="c-status"><div class="status"><span class="dot" style="background:' + st.color + '"></span>' + st.label + '</div><div class="why">' + (c.status === 'ok' ? '<a href="#finality" style="color:inherit">' + esc(why) + '</a>' : esc(why)) + '</div></div>' +
         '</div>';
     }).join('');
