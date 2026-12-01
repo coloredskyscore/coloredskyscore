@@ -35,7 +35,8 @@
       "Developer & Ecosystem scores 73, down from 75. Mysten Labs co-founder and CTO Sam Blackshear, who created the Move language, left in August 2026 (he remains an advisor), and the Phantom and Suiet wallets dropped Sui support in September and November. Mysten's in-house tooling -- DeepBook, Walrus, zkLogin -- is unchanged and keeps the score in the 70s.",
       "Decentralization scores 45. Entry to the validator set is open, 125 validators are active, and roughly 17 independent entities would need to collude to control a meaningful share of stake. The binding factor is jurisdiction: the latest available breakdown puts 24.8% of validators in the United States, though that tracker still counts 108 validators against 125 live, so the figure may not be current. All production validators still run the same client software.",
       "Privacy & Confidentiality scores 68. Seal (encrypted data with on-chain access rules) and Nautilus (verified secure-hardware computation) are live on mainnet. Neither shields the SUI token or hides a transaction's value; confidential transfers, which would hide amounts, are still on devnet and earn no credit.",
-      "Sui's TradFi score of 72 sits 0.65 above the line where it would publish 71 and is not near a tier boundary."
+      "Sui's TradFi score of 72 sits 0.70 above the line where it would publish 71 and is not near a tier boundary.",
+      "Security & Future-Proofing scores 77. Sui accounts can replace their signing key without changing address, through address aliases live on mainnet, so a switch to post-quantum keys would not need a network upgrade once a post-quantum key type ships; the ML-DSA-65 accounts Sui has planned are not on a test network yet."
     ]
   },
   "ai": {
