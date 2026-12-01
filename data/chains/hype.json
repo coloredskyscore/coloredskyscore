@@ -4,11 +4,11 @@
   "name": "Hyperliquid",
   "cashtag": "$HYPE",
   "scored_date": "2026-07",
-  "last_updated": "2026-11-19",
+  "last_updated": "2026-11-30",
   "executive_summary": "Hyperliquid's own blockchain and HYPE token launched in November 2024, not yet two years old at the time of this scoring, built as an on-chain exchange for trading perpetual futures rather than as general-purpose infrastructure. That focus shows in an On-Chain Health score of 88, built on roughly $493 billion in trading volume in a single quarter. The TradFi score of 58 is held down by two of Hyperliquid's weakest categories: Privacy & Confidentiality at 15, since every account's open positions and exact liquidation price are published by default for anyone to see, and Decentralization at 1, since a foundation-controlled group of validators sits close to outright majority control of staked HYPE and nearly all active validators run inside a single cloud region. The AI score of 64, while stronger, shows the same young, single-purpose network is still thin everywhere outside its core product.",
   "tradfi": {
     "score": 58,
-    "raw_score": 58.15,
+    "raw_score": 58.25,
     "tier_code": "RG",
     "gate_capped": false,
     "binding_cap": null,
@@ -26,7 +26,7 @@
       "regulatory_risk": 45,
       "privacy_confidentiality": 15,
       "decentralization": 1,
-      "security_future_proofing": 55
+      "security_future_proofing": 57
     },
     "categories_verified": true,
     "key_findings": [

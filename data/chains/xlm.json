@@ -4,11 +4,11 @@
   "name": "Stellar",
   "cashtag": "$XLM",
   "scored_date": "2026-08",
-  "last_updated": "2026-11-25",
+  "last_updated": "2026-11-30",
   "executive_summary": "Stellar has run for eleven years as a payments network and, since 2024, has carried a modern Rust/WASM smart contract layer alongside it. The published TradFi score would improve if a dedicated spot trading vehicle existed; that single missing piece is what holds it to 65 against fundamentals that earn 68.58. The institutions that would use such a vehicle are already building here, with Franklin Templeton running a validator and using Stellar as primary tokenization infrastructure and DTCC targeting H1 2027 for DTC-custodied assets. On the agent axis the score is uncapped and lands at 65 on its own merits, with near-zero fees, no public mempool and protocol-native delegation on one side, and five-second settlement, no confidentiality in production and an agent toolset with no visible users on the other.",
   "tradfi": {
     "score": 65,
-    "raw_score": 68.58,
+    "raw_score": 68.68,
     "tier_code": "EI",
     "gate_capped": true,
     "binding_cap": {
@@ -31,7 +31,7 @@
       "regulatory_risk": 84,
       "privacy_confidentiality": 38,
       "decentralization": 18,
-      "security_future_proofing": 75
+      "security_future_proofing": 77
     },
     "categories_verified": true,
     "key_findings": [

@@ -4,11 +4,11 @@
   "name": "Bitcoin Cash",
   "cashtag": "$BCH",
   "scored_date": "2026-09",
-  "last_updated": "2026-11-21",
+  "last_updated": "2026-11-30",
   "executive_summary": "Bitcoin Cash launched in August 2017 as a hard fork of Bitcoin, built around the idea that Bitcoin should prioritize cheap, everyday on-chain payments rather than only acting as a store of value. It's a proof-of-work blockchain using Bitcoin's original UTXO transaction model, and a May 2026 network upgrade added real, if bounded, smart-contract capability on top of that base. Its clear strength is monetary policy: a fixed 21 million coin supply with roughly 96% already issued, built the same way Bitcoin's is. Its clear weakness is thin on-chain activity, with modest transaction counts and network fee revenue relative to its size, and that gap between elite tokenomics and light usage is the main story behind both of today's scores.",
   "tradfi": {
     "score": 44,
-    "raw_score": 43.65,
+    "raw_score": 43.75,
     "tier_code": "RG",
     "gate_capped": false,
     "binding_cap": null,
@@ -26,7 +26,7 @@
       "regulatory_risk": 67,
       "privacy_confidentiality": 44,
       "decentralization": 38,
-      "security_future_proofing": 55
+      "security_future_proofing": 57
     },
     "categories_verified": true,
     "key_findings": [

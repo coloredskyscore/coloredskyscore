@@ -4,11 +4,11 @@
   "name": "Avalanche",
   "cashtag": "$AVAX",
   "scored_date": "2026-08",
-  "last_updated": "2026-11-19",
+  "last_updated": "2026-11-30",
   "executive_summary": "Avalanche launched in September 2020 as a general-purpose smart-contract platform built around a fast, probabilistic consensus design rather than a single-purpose chain. That breadth shows up as real but not exceptional activity: several hundred thousand daily active addresses and multiple millions of daily transactions on the main smart-contract chain, alongside a broad institutional footprint -- six distinct named managers, including BlackRock, Franklin Templeton, and Janus Henderson, hold roughly $1 billion here. The TradFi score of 60 crosses into Emerging Institutional on the strength of that institutional access and two confirmed real-world-utility verticals, offset by a Decentralization score held down by a single validator software implementation despite a large, well-documented validator count. The AI score of 60 is anchored by a genuinely strong, currently-confirmed fee and throughput picture, offset by thin agent-specific tooling and no protocol-native way to verify an AI agent's identity.",
   "tradfi": {
     "score": 60,
-    "raw_score": 59.7,
+    "raw_score": 59.8,
     "tier_code": "EI",
     "gate_capped": false,
     "binding_cap": null,
@@ -26,7 +26,7 @@
       "regulatory_risk": 80,
       "privacy_confidentiality": 32,
       "decentralization": 45,
-      "security_future_proofing": 62
+      "security_future_proofing": 64
     },
     "categories_verified": true,
     "key_findings": [

@@ -4,11 +4,11 @@
   "name": "TRON",
   "cashtag": "$TRX",
   "scored_date": "2026-08",
-  "last_updated": "2026-11-20",
+  "last_updated": "2026-11-30",
   "executive_summary": "TRON's mainnet has been running since 2018, originally built around content and payments, and eight years later at the time of this scoring it functions mainly as a settlement rail for stablecoins, moving roughly $2 trillion in USDT in a single quarter. That volume drives an On-Chain Health score of 88, its strongest category, while a TradFi score of 64 reflects governance and concentration questions that haven't fully resolved, even as regulated US access has arrived. The AI score of 67 reflects a network with real but still-unproven agent infrastructure, including a shielded, privacy-preserving transfer option that technically works but that almost nobody appears to use.",
   "tradfi": {
     "score": 64,
-    "raw_score": 63.66,
+    "raw_score": 63.61,
     "tier_code": "EI",
     "gate_capped": false,
     "binding_cap": null,
@@ -26,7 +26,7 @@
       "regulatory_risk": 46,
       "privacy_confidentiality": 40,
       "decentralization": 30,
-      "security_future_proofing": 68
+      "security_future_proofing": 67
     },
     "categories_verified": true,
     "key_findings": [

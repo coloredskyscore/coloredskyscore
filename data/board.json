@@ -2,7 +2,7 @@
   "_schema_notes": "Loaded on every page visit. last_updated = date the rating last changed (drives Recent rating actions); last_reviewed = date the chain was last reviewed, rating changed or not. Keep this file NUMBERS AND SHORT STRINGS ONLY -- no reasoning prose, no long findings lists. That content lives in /data/chains/<slug>.json and is fetched only when a chain's panel is opened. detail_url uses the stable slug, not the ticker -- tickers can change (rebrands, symbol reuse) but the slug and its file never do.",
   "meta": {
     "site": "coloredskyscore.com",
-    "last_updated": "2026-11-25",
+    "last_updated": "2026-11-30",
     "chains_scored": 19,
     "tradfi_framework_version": "v2.0",
     "ai_framework_version": "v1.1"
@@ -63,8 +63,8 @@
       "ai_capped": true,
       "divergence": -2,
       "scored_date": "2026-06",
-      "last_updated": "2026-11-19",
-      "last_reviewed": "2026-11-19"
+      "last_updated": "2026-11-30",
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "eth",
@@ -80,8 +80,8 @@
       "ai_capped": false,
       "divergence": 6,
       "scored_date": "2026-06",
-      "last_updated": "2026-11-20",
-      "last_reviewed": "2026-11-20"
+      "last_updated": "2026-11-30",
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "sol",
@@ -98,7 +98,7 @@
       "divergence": -2,
       "scored_date": "2026-06",
       "last_updated": "2026-11-19",
-      "last_reviewed": "2026-11-19"
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "btc",
@@ -114,8 +114,8 @@
       "ai_capped": true,
       "divergence": 26,
       "scored_date": "2026-05 / 2026-07",
-      "last_updated": "2026-08-28",
-      "last_reviewed": "2026-11-21"
+      "last_updated": "2026-11-30",
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "cc",
@@ -132,7 +132,7 @@
       "divergence": -5,
       "scored_date": "2026-05",
       "last_updated": "2026-11-24",
-      "last_reviewed": "2026-11-24"
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "xrp",
@@ -149,7 +149,7 @@
       "divergence": 6,
       "scored_date": "2026-06",
       "last_updated": "2026-11-21",
-      "last_reviewed": "2026-11-21"
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "bnb",
@@ -165,8 +165,8 @@
       "ai_capped": false,
       "divergence": 1,
       "scored_date": "2026-07",
-      "last_updated": "2026-11-21",
-      "last_reviewed": "2026-11-21"
+      "last_updated": "2026-11-30",
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "hype",
@@ -182,8 +182,8 @@
       "ai_capped": false,
       "divergence": -6,
       "scored_date": "2026-07",
-      "last_updated": "2026-11-19",
-      "last_reviewed": "2026-11-19"
+      "last_updated": "2026-11-30",
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "avax",
@@ -199,8 +199,8 @@
       "ai_capped": false,
       "divergence": 0,
       "scored_date": "2026-08",
-      "last_updated": "2026-11-19",
-      "last_reviewed": "2026-11-19"
+      "last_updated": "2026-11-30",
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "mon",
@@ -216,8 +216,8 @@
       "ai_capped": false,
       "divergence": -22,
       "scored_date": "2026-07",
-      "last_updated": "2026-11-20",
-      "last_reviewed": "2026-11-20"
+      "last_updated": "2026-11-30",
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "tron",
@@ -233,8 +233,8 @@
       "ai_capped": false,
       "divergence": -3,
       "scored_date": "2026-08",
-      "last_updated": "2026-11-20",
-      "last_reviewed": "2026-11-20"
+      "last_updated": "2026-11-30",
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "ada",
@@ -251,7 +251,7 @@
       "divergence": 1,
       "scored_date": "2026-08",
       "last_updated": "2026-11-25",
-      "last_reviewed": "2026-11-25"
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "doge",
@@ -268,7 +268,7 @@
       "divergence": 3,
       "scored_date": "2026-07",
       "last_updated": "2026-11-21",
-      "last_reviewed": "2026-11-21"
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "zec",
@@ -285,7 +285,7 @@
       "divergence": 12,
       "scored_date": "2026-08",
       "last_updated": "2026-11-19",
-      "last_reviewed": "2026-11-19"
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "xlm",
@@ -301,8 +301,8 @@
       "ai_capped": false,
       "divergence": 0,
       "scored_date": "2026-08",
-      "last_updated": "2026-11-25",
-      "last_reviewed": "2026-11-25"
+      "last_updated": "2026-11-30",
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "bch",
@@ -318,8 +318,8 @@
       "ai_capped": false,
       "divergence": 3,
       "scored_date": "2026-09",
-      "last_updated": "2026-11-21",
-      "last_reviewed": "2026-11-21"
+      "last_updated": "2026-11-30",
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "arc",
@@ -335,8 +335,8 @@
       "ai_capped": false,
       "divergence": -6,
       "scored_date": "2026-09",
-      "last_updated": "2026-10-18",
-      "last_reviewed": "2026-11-25"
+      "last_updated": "2026-11-30",
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "ltc",
@@ -353,7 +353,7 @@
       "divergence": 14,
       "scored_date": "2026-09",
       "last_updated": "2026-09-18",
-      "last_reviewed": "2026-11-21"
+      "last_reviewed": "2026-11-30"
     },
     {
       "slug": "night",
@@ -370,7 +370,7 @@
       "divergence": -9,
       "scored_date": "2026-11",
       "last_updated": "2026-11-25",
-      "last_reviewed": "2026-11-25"
+      "last_reviewed": "2026-11-30"
     }
   ]
 }

@@ -4,11 +4,11 @@
   "name": "Arc",
   "cashtag": "$ARC",
   "scored_date": "2026-09",
-  "last_updated": "2026-10-18",
+  "last_updated": "2026-11-30",
   "executive_summary": "Arc launched its public mainnet on September 16, 2026, built by Circle as an institutional layer-1 running on Malachite, a Byzantine fault-tolerant consensus engine originally built for Tendermint and CometBFT. It's an EVM-compatible chain that runs entirely on USDC as its gas token, secured by permissioned validator institutions including BlackRock, DTCC, Visa, and Mastercard. First scored September 17, 2026 at one to two days old, the chain was reassessed at one month on October 18, 2026. Two categories moved: Real-World Utility rose from 32 to 36 and KYA from 28 to 34, lifting the TradFi score from 38 to 39 and the AI score from 44 to 45, with both tiers unchanged. TradFi Approved holds at 74 on the validator roster, while On-Chain Health stays at 13 and Tokenomics & Supply at 20, since the ARC token is still minted but not tradeable, staked, or governing anything, and on-chain research shows much of the early activity is concentrated in a few wallets. A November 2026 review changed no score: stablecoins on the chain grew to about $1.7 billion, but usage remains concentrated, the ARC token is still unlaunched, and the core protocol is still unaudited. The result is an extraordinary institutional foundation with a still-thin, partly non-organic usage record, and no independent audit of the core protocol yet.",
   "tradfi": {
     "score": 39,
-    "raw_score": 38.82,
+    "raw_score": 39.02,
     "tier_code": "SP",
     "gate_capped": false,
     "binding_cap": null,
@@ -26,7 +26,7 @@
       "regulatory_risk": 68,
       "privacy_confidentiality": 22,
       "decentralization": 47,
-      "security_future_proofing": 22
+      "security_future_proofing": 26
     },
     "categories_verified": true,
     "key_findings": [

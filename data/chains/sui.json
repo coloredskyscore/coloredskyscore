@@ -4,11 +4,11 @@
   "name": "Sui",
   "cashtag": "$SUI",
   "scored_date": "2026-06",
-  "last_updated": "2026-11-19",
+  "last_updated": "2026-11-30",
   "executive_summary": "Sui's mainnet launched in May 2023, built around a design that lets many transactions process in parallel rather than one at a time. Its TradFi score of 72 is carried by strong regulatory standing, real-world stablecoin usage and an open validator base, and held back by thin fee revenue, falling daily users and a smaller developer and wallet ecosystem than earlier in 2026. The AI score of 74 sits well below the network's underlying strength, which scores an 86, because a May 2026 network halt triggered a reliability cool-down that eases by one point for each clean month.",
   "tradfi": {
     "score": 72,
-    "raw_score": 72.15,
+    "raw_score": 72.2,
     "tier_code": "EI",
     "gate_capped": false,
     "binding_cap": null,
@@ -26,7 +26,7 @@
       "regulatory_risk": 84,
       "privacy_confidentiality": 68,
       "decentralization": 45,
-      "security_future_proofing": 76
+      "security_future_proofing": 77
     },
     "categories_verified": true,
     "key_findings": [
