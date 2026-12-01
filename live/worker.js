@@ -2,7 +2,7 @@
 // Cloudflare Worker. Presentation data only: nothing here feeds a score.
 //
 // This file is the master copy of the code deployed to the Cloudflare Worker
-// `coloredsky-live` (pasted into Cloudflare's editor, which reformats it). It is not
+// `coloredsky-live` (edited in Cloudflare's dashboard editor, which reformats it). It is not
 // run by GitHub Pages. Phase 3 (typical finality, Workers Paid plan, one-minute cron)
 // deployed November 29, 2026; version ids are logged in claude/Live_Monitor.md.
 // Full record: claude/Live_Monitor.md in the project.
@@ -37,8 +37,10 @@ const BATCH_LIMIT = { 'https://eth.drpc.org': 3, 'https://solana.drpc.org': 3 };
 //   interval = each block is final when made: the block rhythm itself
 //   conf     = probabilistic: CONF confirmations x rhythm (shown as a convention, never a guarantee)
 //   core     = Hyperliquid: HyperCore block interval read from the public explorer feed
-//              (the heartbeat's HyperEVM blocks run on a slower, separate cadence)
 //   pending  = no trustworthy source yet; the page shows no number
+// layer: the chain layer the row measures, shown on the page. Hyperliquid's heartbeat reads
+// HyperCore blocks (December 1, 2026; it read HyperEVM's ~1 s blocks before). HyperEVM
+// endpoints stay as fallbacks so a possible halt can still be checked by a second operator.
 // Each source is "reader|url". every_s: read less often (Blockchair's free tier is small).
 // Solana reads Helius first (free plan, key in the Worker secret HELIUS_KEY, November 30, 2026):
 // its one keyless public node started returning 429s at one-minute reads.
@@ -55,8 +57,8 @@ const CHAINS = {
           sources: ['suigql|https://graphql.mainnet.sui.io/graphql'] },
   bnb:  { name: 'BNB Chain', finality: 'partial', fin: 'lag', mode: 'count', target_s: 0.45, halt_after_s: 60,
           sources: ['evm|https://bsc-rpc.publicnode.com', 'evm|https://bsc-dataseed.bnbchain.org', 'evm|https://bsc.drpc.org'] },
-  hype: { name: 'Hyperliquid', finality: 'pass', fin: 'core', mode: 'count', target_s: 1, halt_after_s: 120,
-          sources: ['evm|https://rpc.hyperliquid.xyz/evm', 'evm|https://hyperliquid.drpc.org'] },
+  hype: { name: 'Hyperliquid', finality: 'pass', fin: 'core', mode: 'count', layer: 'HyperCore', target_s: 0.07, halt_after_s: 120,
+          sources: ['hlcore|https://rpc.hyperliquid.xyz/ws', 'evm|https://rpc.hyperliquid.xyz/evm', 'evm|https://hyperliquid.drpc.org'] },
   avax: { name: 'Avalanche', finality: 'partial', fin: 'interval', mode: 'count', target_s: 2, halt_after_s: 120,
           sources: ['evm|https://avalanche-c-chain-rpc.publicnode.com', 'evm|https://api.avax.network/ext/bc/C/rpc', 'evm|https://avalanche.drpc.org'] },
   mon:  { name: 'Monad', finality: 'pass', fin: 'lag', mode: 'count', target_s: 0.4, halt_after_s: 60,
@@ -232,6 +234,13 @@ const READERS = {
     return out;
   },
 
+  async hlcore(io, url) {
+    const byH = await hlBlocks(io, url, 1, 4000);
+    if (!byH.size) throw new Error('no HyperCore blocks');
+    const top = Math.max(...byH.keys());
+    return tip(top, Math.floor(byH.get(top) / 1000));
+  },
+
   async sol(io, url) {
     const res = await post(io, url, [
       { jsonrpc: '2.0', id: 1, method: 'getSlot', params: [{ commitment: 'confirmed' }] },
@@ -307,27 +316,31 @@ FIN_PROBES.eth = FIN_PROBES.evm;
 // HyperCore: subscribe to the public explorer feed for a few seconds, take the median
 // gap between consecutive block times. Returns seconds per block, or throws.
 const HL_WS = 'https://rpc.hyperliquid.xyz/ws';
-async function probeHyperCore(io) {
+async function hlBlocks(io, url, want, waitMs) {
   spend(io);
-  const resp = await fetch(HL_WS, { headers: { Upgrade: 'websocket', 'user-agent': UA } });
+  const resp = await fetch(url, { headers: { Upgrade: 'websocket', 'user-agent': UA } });
   const ws = resp.webSocket;
   if (!ws) throw new Error('no websocket (HTTP ' + resp.status + ')');
   ws.accept();
   const byH = new Map();
   await new Promise((resolve) => {
-    const done = setTimeout(resolve, 6000);
+    const done = setTimeout(resolve, waitMs);
     ws.addEventListener('message', (ev) => {
       try {
         const m = JSON.parse(typeof ev.data === 'string' ? ev.data : new TextDecoder().decode(ev.data));
         const list = Array.isArray(m) ? m : Array.isArray(m.data) ? m.data : (m.data && m.data.blocks) || [];
         for (const b of list) if (Number.isFinite(b.height) && Number.isFinite(b.blockTime)) byH.set(b.height, b.blockTime);
-        if (byH.size >= 40) { clearTimeout(done); resolve(); }
+        if (byH.size >= want) { clearTimeout(done); resolve(); }
       } catch (e) { /* ignore non-block messages */ }
     });
     ws.addEventListener('close', () => { clearTimeout(done); resolve(); });
     ws.send(JSON.stringify({ method: 'subscribe', subscription: { type: 'explorerBlock' } }));
   });
   try { ws.close(1000, 'done'); } catch (e) { /* already closed */ }
+  return byH;
+}
+async function probeHyperCore(io) {
+  const byH = await hlBlocks(io, HL_WS, 40, 6000);
   const hs = [...byH.keys()].sort((a, b) => a - b);
   const gaps = [];
   for (let i = 1; i < hs.length; i++) if (hs[i] === hs[i - 1] + 1) gaps.push((byH.get(hs[i]) - byH.get(hs[i - 1])) / 1000);
@@ -403,7 +416,7 @@ function merge(id, prev, o) {
   if (s.status !== s.prev_status) { s.status_since = o.at; s.prev_status = s.status; }
 
   const cutoff = o.at - KEEP_S;
-  let h = s.history || [];
+  let h = (s.layer || null) === (c.layer || null) ? s.history || [] : []; // new layer: start over
   if (c.mode === 'ticks') {
     const byH = new Map(h.map((x) => [x.h, x]));
     for (const x of b.blocks || [{ h: b.head.height, t: b.head.time }]) byH.set(x.h, x);
@@ -417,9 +430,11 @@ function merge(id, prev, o) {
     const t = c.poll_time ? o.at : b.head.time;
     const last = h[h.length - 1];
     h = h.filter((x) => x.t >= cutoff && x.n != null); // drops entries in an older format
-    if (!last || !(b.head.height <= last.n)) h.push({ t, n: b.head.height });
+    const otherLayer = c.layer && !b.source.endsWith('/ws'); // a HyperEVM fallback: heartbeat only
+    if (!otherLayer && (!last || !(b.head.height <= last.n))) h.push({ t, n: b.head.height });
   }
   s.history = h;
+  s.layer = c.layer || null;
   addFinality(id, s, o.at, o.lag);
   return s;
 }
@@ -478,7 +493,7 @@ function view(state, windowS) {
     let status = s.status || 'data_unavailable';
     if (!asOf || t - asOf > STALE_S) status = 'data_unavailable';
     const from = (asOf || t) - windowS;
-    const row = { id, name: c.name, finality: c.finality, target_s: c.target_s, halt_after_s: c.halt_after_s, status,
+    const row = { id, name: c.name, layer: c.layer || null, finality: c.finality, target_s: c.target_s, halt_after_s: c.halt_after_s, status,
       status_since: s.status_since || null, as_of: asOf, lag_s: s.lag_s ?? null,
       height: s.head ? s.head.height : null, source: s.source || null };
     const h = s.history || [];
