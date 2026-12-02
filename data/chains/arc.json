@@ -4,8 +4,8 @@
   "name": "Arc",
   "cashtag": "$ARC",
   "scored_date": "2026-09",
-  "last_updated": "2026-11-30",
-  "executive_summary": "Arc launched its public mainnet on September 16, 2026, built by Circle as an institutional layer-1 running on Malachite, a Byzantine fault-tolerant consensus engine originally built for Tendermint and CometBFT. It's an EVM-compatible chain that runs entirely on USDC as its gas token, secured by permissioned validator institutions including BlackRock, DTCC, Visa, and Mastercard. First scored September 17, 2026 at one to two days old, the chain was reassessed at one month on October 18, 2026. Two categories moved: Real-World Utility rose from 32 to 36 and KYA from 28 to 34, lifting the TradFi score from 38 to 39 and the AI score from 44 to 45, with both tiers unchanged. TradFi Approved holds at 74 on the validator roster, while On-Chain Health stays at 13 and Tokenomics & Supply at 20, since the ARC token is still minted but not tradeable, staked, or governing anything, and on-chain research shows much of the early activity is concentrated in a few wallets. A November 2026 review changed no score: stablecoins on the chain grew to about $1.7 billion, but usage remains concentrated, the ARC token is still unlaunched, and the core protocol is still unaudited. The result is an extraordinary institutional foundation with a still-thin, partly non-organic usage record, and no independent audit of the core protocol yet.",
+  "last_updated": "2026-12-02",
+  "executive_summary": "Arc launched its public mainnet on September 16, 2026, built by Circle as an institutional layer-1 running on Malachite, a Byzantine fault-tolerant consensus engine originally built for Tendermint and CometBFT. It's an EVM-compatible chain that runs entirely on USDC as its gas token, secured by permissioned validator institutions including BlackRock, DTCC, Visa, and Mastercard. First scored September 17, 2026 at one to two days old, the chain was reassessed at one month on October 18, 2026. Two categories moved: Real-World Utility rose from 32 to 36 and KYA from 28 to 34, lifting the TradFi score from 38 to 39 and the AI score from 44 to 45, with both tiers unchanged. TradFi Approved holds at 74 on the validator roster, while On-Chain Health stays at 13 and Tokenomics & Supply at 20, since the ARC token is still minted but not tradeable, staked, or governing anything, and on-chain research shows much of the early activity is concentrated in a few wallets. A November 2026 review changed no score: stablecoins on the chain grew to about $1.7 billion, but usage remains concentrated, the ARC token is still unlaunched, and the core protocol is still unaudited. The result is an extraordinary institutional foundation with a still-thin, partly non-organic usage record, and no independent audit of the core protocol yet. A December 2026 review raised the AI score from 45 to 46, tier unchanged: the standard smart-account entry-point contract, live on mainnet with about 1.2 million transactions, is now credited despite still missing from Arc's own contract list, and a live post-quantum signature verifier earns crypto-agility credit.",
   "tradfi": {
     "score": 39,
     "raw_score": 39.02,
@@ -40,8 +40,8 @@
     ]
   },
   "ai": {
-    "score": 45,
-    "raw_score": 44.67,
+    "score": 46,
+    "raw_score": 45.75,
     "tier_code": "PO",
     "gate_capped": false,
     "binding_cap": null,
@@ -52,27 +52,27 @@
     },
     "categories": {
       "execution_layer": 62,
-      "composability_atomicity": 68,
-      "security_posture": 15,
+      "composability_atomicity": 70,
+      "security_posture": 19,
       "state_api_quality": 38,
       "privacy_confidentiality": 20,
       "economic_predictability": 35,
       "agent_tooling": 45,
-      "standards_interoperability": 58,
+      "standards_interoperability": 62,
       "kya": 34
     },
     "categories_verified": true,
     "key_findings": [
       "Execution Layer scores 62. Transactions finalize in under a second with no reported congestion, and deterministic finality means the chain has no fork-choice reorgs by design. Fees are priced in USD-pegged USDC rather than a volatile native token, which matters for automated systems that need predictable costs. The open question is real load: day-one throughput was roughly 90 transactions per second against a stated design target above 3,000, so performance well beyond that remains untested.",
-      "Composability & Atomicity scores 68. Standard batching and permit tools (Multicall3, Permit2, a CREATE2 factory) are confirmed live at their expected addresses, and the chain shipped its own precompiles that let a batched call preserve the original caller's identity, solving an attribution problem most general-purpose EVM chains leave unsolved. The one gap: a smart-account factory address is still not listed in the chain's own official documentation, even though custody providers claim support.",
-      "Security Posture scores 15. No independent audit of the core protocol exists, and an outside technical review flagged that both the execution client and the consensus client run as a single implementation each, a double point of failure. Layered on top is validator concentration (15 validators at first scoring, the largest holding 7.69%) and an operating record of about ten weeks. An active bug bounty that already caught one real vulnerability before launch, and about ten weeks with no reported halt or consensus incident, are the things working in this category's favor.",
+      "Composability & Atomicity scores 70. Standard batching and permit tools (Multicall3, Permit2, a CREATE2 factory) are confirmed live at their expected addresses, and the chain shipped its own precompiles that let a batched call preserve the original caller's identity, solving an attribution problem most general-purpose EVM chains leave unsolved. Circle's own wallet documentation now confirms smart accounts on Arc mainnet, though Arc's official contract list still does not include a smart-account factory.",
+      "Security Posture scores 19. No independent audit of the core protocol exists, and an outside technical review flagged that both the execution client and the consensus client run as a single implementation each, a double point of failure. Layered on top is validator concentration (15 validators at first scoring, the largest holding 7.69%) and an operating record of about ten weeks. An active bug bounty that already caught one real vulnerability before launch, and about ten weeks with no reported halt or consensus incident, are the things working in this category's favor. It rose four points in December 2026 for crypto agility: an agent's account can already change signature scheme without a network upgrade, because ERC-4337 smart accounts are live and a verifier for SLH-DSA, a hash-based post-quantum signature, runs on mainnet, though post-quantum signing for ordinary wallets is not available yet.",
       "Economic Predictability scores 35. Gas priced in USD-pegged USDC is a genuine plus for an automated system that can't tolerate volatile costs. Working against it: block production is entirely permissioned, and the chain has a live, enforced protocol-level mechanism that can block specific addresses from moving USDC, with no published commitment from any validator not to use it. No documented production use of that mechanism against an external address has been found.",
       "Agent Tooling scores 45. Real, chain-specific infrastructure for autonomous agents exists rather than borrowed generic EVM tooling: agent wallets with policy limits, a small-payments mechanism, an agent marketplace, and a payment-facilitator service. Measured agent payments remain tiny: public trackers attribute only a few hundred x402 agent-payment settlements to Arc as of late November 2026, and the agent-commerce standard Arc helped develop (ERC-8183) is deployed only on testnet in Arc's own reference list.",
-      "Standards & Interoperability scores 58. Account abstraction is more than a compatibility claim here: the chain operator's own production wallet is built as a smart-contract account with real operational monitoring, and a native token-bridging mechanism avoids the custody risk of a typical lock-and-mint bridge. Held back because Arc's own documentation still does not list the canonical account-abstraction entry-point address, although the standard ERC-4337 entry-point contract is in fact deployed on mainnet with verified source and about 1.2 million transactions.",
+      "Standards & Interoperability scores 62. Account abstraction is real here: the standard ERC-4337 entry-point contract is live on mainnet with about 1.2 million transactions, Circle's own wallet documentation lists smart accounts on Arc mainnet, and Arc's documentation names 13 account-abstraction providers. A native token-bridging mechanism avoids the custody risk of a typical lock-and-mint bridge. Arc's own contract list still does not publish the entry-point or a smart-account factory address.",
       "KYA scores 34. All three ERC-8004 agent registries (Identity, Reputation, and Validation) are deployed on mainnet. Registrations climbed to roughly 490,000 by late November 2026, but they are not matched by activity: only six validations have been recorded and only a few hundred agent payments have settled, and public airdrop guides have encouraged registering agents to accumulate points. The score credits a live identity pathway, not the registration count."
     ]
   },
-  "divergence": -6,
+  "divergence": -7,
   "watch_items": [
     "The ARC token is the single biggest swing factor. It remains unlaunched (Circle's whitepaper page states 'ARC is not launched'): no trading, staking, governance or fee burn, with a move to proof-of-stake described for 2027. Any of those becoming live would be a direct re-credit candidate for Tokenomics & Supply.",
     "No independent audit of the core protocol or the Malachite consensus software has been published. A published, scoped audit covering the running code would be a direct re-credit candidate on the security check and on both axes' security categories.",

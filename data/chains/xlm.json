@@ -46,7 +46,7 @@
   },
   "ai": {
     "score": 65,
-    "raw_score": 64.86,
+    "raw_score": 65.1,
     "tier_code": "EX",
     "gate_capped": false,
     "binding_cap": null,
@@ -58,7 +58,7 @@
     "categories": {
       "execution_layer": 72,
       "composability_atomicity": 72,
-      "security_posture": 58,
+      "security_posture": 60,
       "state_api_quality": 60,
       "privacy_confidentiality": 40,
       "economic_predictability": 78,
@@ -74,7 +74,7 @@
       "Composability & Atomicity (72) is a split result. Stellar's original payment layer is excellent at this: up to 100 steps can be bundled into a single transaction that either fully succeeds or fully fails, with nothing left half-done and no helper contract needed. The newer smart contract layer does not join up with it the same way -- a contract call cannot be bundled with those payment steps in one transaction. Developers work around it by routing everything through a contract, which works and is the standard pattern here, but it is extra work that some networks do not ask for.",
       "Agent Tooling (63) is capability without evidence of demand. Stellar has built a genuinely complete set of tools for AI agents: a server that lets an agent query the network directly, an official library of agent instructions covering most of the stack, and two separate standards for machine-to-machine payments. Building that before the demand arrives is a defensible bet. What is missing is anyone visibly using it -- no published usage figures, no named projects running in production, and no record of agent payments actually settling here. Scored as readiness rather than adoption, and it will move up quickly if real traffic appears.",
       "Agent Identity & Compliance scores 58, splitting into a real strength and a real gap. The strength: Stellar has genuine tools for controlling what an agent can do, including signers that can enforce spending limits, address allow-lists, and time windows, plus newer protocol features (CAP-71 and CAP-72) purpose-built for this kind of delegation. The gap: there's no registry for identifying which agent is which, no standard way to formally link an agent back to the human or organization that controls it, and no system for issuing verifiable credentials to agents.",
-      "Security Posture scores 58. The most recent published independent audit of Stellar's core software covers version 25, while mainnet now runs version 30 after five upgrades, including a new account-freeze mechanism and post-quantum signature checks built on a library with no published independent review. Versions 28 and 29 fixed fourteen vulnerabilities, none exploited, with published security notes."
+      "Security Posture scores 60. The most recent published independent audit of Stellar's core software covers version 25, while mainnet now runs version 30 after five upgrades, including a new account-freeze mechanism and post-quantum signature checks built on a library with no published independent review. Versions 28 and 29 fixed fourteen vulnerabilities, none exploited, with published security notes. It rose two points in December 2026 for crypto agility: Stellar's smart-contract accounts can approve spending through a post-quantum check with no classical key, using the ML-DSA scheme at all three security levels, though standard accounts cannot do this yet and no production wallet uses it."
     ]
   },
   "divergence": 0,

@@ -4,8 +4,8 @@
   "name": "Monad",
   "cashtag": "$MON",
   "scored_date": "2026-07",
-  "last_updated": "2026-11-30",
-  "executive_summary": "Monad's mainnet launched on November 24, 2025, under a year old at the time of this scoring, built specifically for high-throughput, parallelized transaction execution. That focus shows up in an Execution Layer score of 86 and an AI score of 72, fast and reliable enough to settle transactions in about 600 milliseconds. The TradFi score of 50 tells a different story: insiders hold roughly half the token supply behind a single cliff that unlocks about 1.4 times the current circulating supply in a single day on November 24, 2026, and that concentration is the single biggest drag on the score -- offset partly by a validator set that is open to anyone, though concentrated enough in a single jurisdiction that Decentralization no longer counts as a standout strength.",
+  "last_updated": "2026-12-02",
+  "executive_summary": "Monad's mainnet launched on November 24, 2025, under a year old at the time of this scoring, built specifically for high-throughput, parallelized transaction execution. That focus shows up in an Execution Layer score of 86 and an AI score of 73, fast and reliable enough to settle transactions in about 600 milliseconds. The TradFi score of 50 tells a different story: insiders hold roughly half the token supply behind a single cliff that unlocks about 1.4 times the current circulating supply in a single day on November 24, 2026, and that concentration is the single biggest drag on the score -- offset partly by a validator set that is open to anyone, though concentrated enough in a single jurisdiction that Decentralization no longer counts as a standout strength.",
   "tradfi": {
     "score": 50,
     "raw_score": 49.79,
@@ -40,8 +40,8 @@
     ]
   },
   "ai": {
-    "score": 72,
-    "raw_score": 72.3,
+    "score": 73,
+    "raw_score": 72.54,
     "tier_code": "IR",
     "gate_capped": false,
     "binding_cap": null,
@@ -53,7 +53,7 @@
     "categories": {
       "execution_layer": 86,
       "composability_atomicity": 78,
-      "security_posture": 66,
+      "security_posture": 68,
       "state_api_quality": 84,
       "privacy_confidentiality": 34,
       "economic_predictability": 70,
@@ -65,10 +65,11 @@
     "key_findings": [
       "Monad earns a full pass on our fast, guaranteed-finality check -- transactions become fully and irreversibly final in about 600 milliseconds following a network upgrade (MIP-12), with new blocks produced roughly every 300 milliseconds. It also runs the same smart-contract environment as Ethereum, so existing agent tooling built for Ethereum generally works here too.",
       "Execution Layer is Monad's strongest category on the AI framework at 86, driven by its fast block times and a built-in feature that streams transaction events in real time -- useful for an agent that needs to react to on-chain activity immediately.",
-      "Because Monad's mainnet has been live under a year, it's scored on the actual track record it does have rather than penalized for a longer history it simply hasn't had time to build."
+      "Because Monad's mainnet has been live under a year, it's scored on the actual track record it does have rather than penalized for a longer history it simply hasn't had time to build.",
+      "Security Posture scores 68, up two points in December 2026 for crypto agility. Smart-contract wallets using the ERC-4337 standard are live, so an agent's account can replace a leaked key or move to a different signature scheme without moving funds or waiting for a network upgrade."
     ]
   },
-  "divergence": -22,
+  "divergence": -23,
   "watch_items": [
     "On November 24, 2026, the team's tokens begin releasing (about 10.7 billion MON, per the Monad Foundation), and trackers estimate roughly 16.6 billion MON in total including the first investor and treasury tranches -- about 1.4 times the current circulating supply. No lockup extensions were announced. Tokenomics & Supply and On-Chain Health are worth re-assessing once the actual release is visible on-chain.",
     "Major incentive programs on Monad wound down around September 2026, and deposits held at about $817 million rather than falling sharply. Daily active addresses fell by about 40% over the same period; a recovery in organic users would support On-Chain Health, while further declines would weigh on it.",

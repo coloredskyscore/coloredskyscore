@@ -41,7 +41,7 @@
   },
   "ai": {
     "score": 74,
-    "raw_score": 86,
+    "raw_score": 86.12,
     "tier_code": "IR",
     "gate_capped": true,
     "binding_cap": {
@@ -58,7 +58,7 @@
     "categories": {
       "execution_layer": 92,
       "composability_atomicity": 93,
-      "security_posture": 84,
+      "security_posture": 85,
       "state_api_quality": 80,
       "privacy_confidentiality": 88,
       "economic_predictability": 88,
@@ -70,7 +70,8 @@
     "key_findings": [
       "Based purely on its category-by-category performance, Sui's AI score would be 86 -- genuinely excellent fundamentals, with execution speed, the ability to bundle multiple actions into one transaction, and privacy tooling all scoring in the high 80s to 90s.",
       "The published score of 74 is held down entirely by a reliability penalty tied to a past network outage, not by any weakness in the underlying technology -- without that outage in its recent history, this would be an 86.",
-      "Sui's AI score moved from Experimental into Integration Ready on July 1, 2026, as part of a scheduled recovery: the reliability penalty from the May 2026 outage eases by one point for every clean month without another incident. It has climbed every month since, reaching 74 on November 1, 2026."
+      "Sui's AI score moved from Experimental into Integration Ready on July 1, 2026, as part of a scheduled recovery: the reliability penalty from the May 2026 outage eases by one point for every clean month without another incident. It has climbed every month since, reaching 74 on November 1, 2026.",
+      "Security Posture scores 85, up one point in December 2026 for crypto agility. Sui accounts can replace their signing key without changing address, through address aliases live on mainnet, so an agent can recover from a leaked key without moving funds. The post-quantum account type Sui has planned is not on a test network yet."
     ]
   },
   "divergence": -2,

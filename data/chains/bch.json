@@ -42,7 +42,7 @@
   },
   "ai": {
     "score": 41,
-    "raw_score": 41.08,
+    "raw_score": 41.32,
     "tier_code": "PO",
     "gate_capped": false,
     "binding_cap": null,
@@ -54,7 +54,7 @@
     "categories": {
       "execution_layer": 44,
       "composability_atomicity": 38,
-      "security_posture": 52,
+      "security_posture": 54,
       "state_api_quality": 52,
       "privacy_confidentiality": 52,
       "economic_predictability": 60,
@@ -65,6 +65,7 @@
     "categories_verified": true,
     "key_findings": [
       "Execution Layer scores 44. A May 2026 network upgrade added real new capabilities, including bounded loops, reusable functions, and expanded math operations, but the chain's underlying transaction model still can't hold ongoing contract state the way general-purpose smart contract platforms can. That structural limit, not a lack of real capability, is why this doesn't score as full programmability despite some marketing describing the upgrade in stronger terms. A separate upgrade cutting the block time from 10 minutes to 1 minute locked in on November 15, 2026 for activation on May 15, 2027; it earns no credit until it is live on mainnet.",
+      "Security Posture scores 54, up two points in December 2026 for crypto agility. Quantumroot vaults, live on mainnet since May 2026, let a holder or an agent protect coins with a hash-based one-time signature through ordinary transactions. The design is unaudited and wallet support is early.",
       "Agent Tooling scores 30. Real tools already exist for AI agents to transact on Bitcoin Cash, including a payment toolkit built for AI coding assistants and a marketplace for agent-callable services, but no measurable usage of either has been published. In November 2026 the wallet company behind the payment toolkit disclosed two attacks on its own servers that created fake orders and payment requests; it reported no user fund losses and no effect on its agent tools.",
       "KYA (agent identity and compliance) scores just 12. There's currently no way to cryptographically bind an AI agent's on-chain identity to a real-world responsible party on Bitcoin Cash, which is the main gap holding this category down."
     ]

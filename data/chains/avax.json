@@ -42,7 +42,7 @@
   },
   "ai": {
     "score": 60,
-    "raw_score": 59.64,
+    "raw_score": 59.88,
     "tier_code": "EX",
     "gate_capped": false,
     "binding_cap": null,
@@ -54,7 +54,7 @@
     "categories": {
       "execution_layer": 75,
       "composability_atomicity": 78,
-      "security_posture": 60,
+      "security_posture": 62,
       "state_api_quality": 72,
       "privacy_confidentiality": 24,
       "economic_predictability": 54,
@@ -66,7 +66,7 @@
     "key_findings": [
       "Execution Layer (75) is a real strength: transactions cost a fraction of a cent, blocks arrive about once a second, and a live view of network activity has shown sustained throughput with headroom for roughly double the typical load. The September 2026 Helicon upgrade separated transaction execution from consensus so the chain can keep agreeing on new blocks while earlier ones finish executing; no measured throughput gain has been published yet, so it is not yet reflected in the score. Finality measures about 1.0 seconds at the median and 1.7 seconds at the 99th percentile -- fast for a probabilistic design, but short of guaranteed sub-second settlement.",
       "Composability & Atomicity (78): all three of the standard tools an autonomous agent needs to batch multiple actions into one all-or-nothing transaction -- a multicall utility, a smart-account factory, and a token-approval standard -- are confirmed live and in active use on this chain today, not just theoretically available.",
-      "Security Posture (60) applies the same audit and client findings as the TradFi score, scored directly here rather than through a pass/fail gate. The bug caught and fixed before exploitation is a genuine positive signal; a documented history of application-level exploits elsewhere in the ecosystem is a real negative one.",
+      "Security Posture (62) applies the same audit and client findings as the TradFi score, scored directly here rather than through a pass/fail gate. The bug caught and fixed before exploitation is a genuine positive signal; a documented history of application-level exploits elsewhere in the ecosystem is a real negative one. It rose two points in December 2026 for crypto agility: smart-contract wallets using the ERC-4337 standard are live on the main chain, so an agent's account can change its signing key or scheme without a network upgrade.",
       "State & API Quality (72): multiple independent, non-affiliated data providers exist for reading chain data, and a mature indexing service has supported developers for years. The real gap: a standard node keeps only about the last 32 blocks of history, so pulling older records requires a specialized archive node rather than the default setup.",
       "Privacy & Confidentiality (24) mirrors the TradFi finding -- transparent by default. The one privacy-oriented tool live in code shows no real on-chain usage, and its intended deployment path points toward separate custom instances rather than this chain directly.",
       "Economic Predictability (54): fees are protocol-enforced and low. Since the September 2026 Helicon upgrade, the minimum fee is set by a stake-weighted validator vote rather than fixed in the protocol; validators raised it from effectively zero to 5 nAVAX in late September, and the base fee sat near 7.5 nAVAX in mid-November -- roughly 100 times the pre-upgrade level, though still about a tenth of a cent per transfer. The floor can only double or halve over about an hour of sustained voting, but it has no upper limit. Working against predictability, a documented 2025 incident saw an attacker exploit the public pending-transaction pool to front-run trades (patched with rate-limiting rather than a structural fix), and no published policy commits to fair transaction ordering.",
