@@ -112,7 +112,10 @@
 
   .track { position: relative; height: 34px; background: var(--track); border: 1px solid var(--line); }
   .band { position: absolute; top: 0; bottom: 0; background: var(--band); border-left: 1px dashed var(--bandline); border-right: 1px dashed var(--bandline); }
-  .yr { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .yr { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line2); }
+  .qt { position: absolute; top: 60%; bottom: 0; width: 1px; background: var(--line); }
+  .band-lbl { position: absolute; top: 2px; padding-left: 6px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; color: var(--bandline); white-space: nowrap; text-transform: uppercase; }
+  .scale span { transform: none !important; padding-left: 4px; }
   .now { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); opacity: 0.55; }
   .mk { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; }
   .mk.live { background: var(--fill); }
@@ -122,7 +125,7 @@
   .runway { position: absolute; top: 50%; height: 4px; margin-top: -2px; background: var(--fill); opacity: 0.45; }
   .ready { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; transform: rotate(45deg); background: var(--fg); }
   .track.is-unknown { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--line) 6px 7px); }
-  .track.is-unknown .band, .track.is-unknown .yr { opacity: 0.35; }
+  .track.is-unknown .band, .track.is-unknown .yr, .track.is-unknown .qt, .track.is-unknown .band-lbl { opacity: 0.35; }
   .unknown { position: absolute; inset: 0; display: flex; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--fg3); letter-spacing: 0.06em; text-transform: uppercase; }
   .tgt-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--fg3); text-transform: uppercase; margin-bottom: 2px; }
   .lg-now { width: 2px; height: 14px; background: var(--fg); opacity: 0.55; }
@@ -189,7 +192,8 @@
     .hero { padding-top: 28px; gap: 22px; }
     .hero h1 { font-size: 30px; line-height: 1.15; }
     .hero p { font-size: 15px; line-height: 1.55; }
-    .stats { gap: 26px; } .stats b { font-size: 22px; }
+    .stats { gap: 18px; flex-wrap: wrap; } .stats b { font-size: 22px; }
+    .band-lbl { display: none; }
     .bar { margin-top: 28px; }
     .row { padding: 14px 16px; gap: 14px; }
     .c-chain { width: auto; flex: 0 0 64px; }
@@ -233,6 +237,7 @@
       <div><b id="stFull">–</b><span>Fully protected</span></div>
       <div><b id="stLive">–</b><span>Partly live</span></div>
       <div><b id="stDated">–</b><span>With an expected date</span></div>
+      <div><b id="stUnk">–</b><span>Unknown</span></div>
     </div>
   </section>
 
@@ -260,7 +265,7 @@
     <div><span class="k">WHAT "READY" MEANS</span>
       <p>A chain is fully protected when a quantum computer could not take anyone's funds: post-quantum signatures are live on mainnet and protect ordinary accounts by default. Opt-in vaults and special account types are real progress, but most holders are not covered until the default changes.</p></div>
     <div><span class="k">THE THREAT WINDOW</span>
-      <p>The shaded band, 2030 to 2035, is where official estimates place a quantum computer able to break today's signatures: a November 2026 IOSCO report puts it around 2030-2035 and calls it highly uncertain, and NIST plans to deprecate today's signature schemes after 2030 and disallow them after 2035.</p></div>
+      <p>The shaded band, starting in 2030, marks the 2030 to 2035 window where official estimates place a quantum computer able to break today's signatures: a November 2026 IOSCO report puts it around 2030-2035 and calls it highly uncertain, and NIST plans to deprecate today's signature schemes after 2030 and disallow them after 2035.</p></div>
     <div><span class="k">OFFICIAL SOURCES ONLY</span>
       <p>Every expected date is one the chain's own team, foundation or lead developer has published, linked below, and it means "ready" as that team defines it, which may still be opt-in for holders. We don't estimate dates for chains without one. Team targets have slipped before, so read them as intentions, not commitments.</p></div>
     <div><span class="k">HOW THIS RELATES TO RATINGS</span>
@@ -296,7 +301,7 @@
 <script>
 (function () {
   var AS_OF = '2026-12-03';
-  var START = 2026, END = 2036; // axis: Jan 2026 to Jan 2036
+  var START = 2026.75, END = 2031; // axis: Oct 2026 to end of 2030; the threat window (2030-2035) starts inside it
   var BAND = [2030, 2035];
   var STAGES = ['No public plan', 'Research and proposals', 'Dated roadmap', 'Prototype or test network', 'Partly live on mainnet', 'Protected by default'];
 
@@ -384,7 +389,8 @@
 
   function track(c) {
     var h = '<div class="band" style="left:' + pct(BAND[0]) + '%;width:' + (pct(BAND[1]) - pct(BAND[0])) + '%"></div>';
-    for (var y = START + 1; y < END; y++) h += '<div class="yr" style="left:' + pct(y) + '%"></div>';
+    for (var q = Math.ceil(START * 4) / 4; q < END; q += 0.25) h += '<div class="' + (q % 1 === 0 ? 'yr' : 'qt') + '" style="left:' + pct(q) + '%"></div>';
+    h += '<div class="band-lbl" style="left:' + pct(BAND[0]) + '%">threat window →</div>';
     if (c.ready) {
       var r0 = pct(yf(c.ready.d));
       h += '<div class="runway" style="left:' + pct(nowY) + '%;width:' + (r0 - pct(nowY)) + '%"></div>';
@@ -399,7 +405,7 @@
 
   function scale() {
     var h = '';
-    for (var y = START; y < END; y += 2) h += '<span style="left:' + pct(y) + '%">' + y + '</span>';
+    for (var y = Math.ceil(START); y < END; y++) h += '<span style="left:' + pct(y) + '%">' + y + '</span>';
     return h;
   }
 
@@ -425,6 +431,7 @@
   $('stFull').textContent = CHAINS.filter(function (c) { return c.stage === 5; }).length;
   $('stLive').textContent = CHAINS.filter(function (c) { return c.stage === 4; }).length;
   $('stDated').textContent = CHAINS.filter(function (c) { return c.ready; }).length;
+  $('stUnk').textContent = CHAINS.filter(function (c) { return !c.ready; }).length;
   for (var i = 0; i <= 5; i++) $('lp' + i).innerHTML = pips(i);
   $('sources').innerHTML = Object.keys(SOURCES).map(function (k) {
     var s = SOURCES[k];
