@@ -119,6 +119,13 @@
   .mk.test { background: var(--track); border: 3px solid var(--fill); }
   .mk.tgt { background: var(--track); border: 1.5px dashed var(--fg); }
   .rng { position: absolute; top: 50%; height: 12px; margin-top: -6px; border: 1.5px dashed var(--fg); border-radius: 6px; }
+  .runway { position: absolute; top: 50%; height: 4px; margin-top: -2px; background: var(--fill); opacity: 0.45; }
+  .ready { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; transform: rotate(45deg); background: var(--fg); }
+  .track.is-unknown { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--line) 6px 7px); }
+  .track.is-unknown .band, .track.is-unknown .yr { opacity: 0.35; }
+  .unknown { position: absolute; inset: 0; display: flex; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--fg3); letter-spacing: 0.06em; text-transform: uppercase; }
+  .tgt-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--fg3); text-transform: uppercase; margin-bottom: 2px; }
+  .disclaimer { font-size: 13.5px; color: var(--fg2); max-width: 560px; line-height: 1.5; }
   .none { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding-left: 12px; white-space: nowrap; font-size: 12px; color: var(--fg4); font-family: var(--mono); pointer-events: none; }
   .scale { position: relative; height: 14px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; }
   .scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
@@ -212,25 +219,22 @@
     <div class="hero-copy">
       <div class="kicker">Quantum readiness · as of <span id="asof"></span></div>
       <h1>Who is ready for quantum computers, and when.</h1>
-      <p>Every chain we rate, placed by how far its post-quantum protection has actually shipped today, with the dates each team has published for the rest. Dates are the teams' own targets, never our projections, and targets slip. A chain with no published date says so.</p>
+      <p>Every chain we rate, placed by how far its post-quantum protection has actually shipped today, with the dates each team has published for the rest. Expected dates are the teams' own published targets, never our projections, and targets can slip. Where no team has published a date, the row says unknown.</p>
     </div>
     <div class="stats">
       <div><b id="stFull">–</b><span>Fully protected</span></div>
       <div><b id="stLive">–</b><span>Partly live</span></div>
-      <div><b id="stDated">–</b><span>With a dated target</span></div>
+      <div><b id="stDated">–</b><span>With an expected date</span></div>
     </div>
   </section>
 
   <div class="bar">
-    <div class="seg" role="group" aria-label="Sort">
-      <button type="button" data-sort="stage" aria-pressed="true">By progress</button>
-      <button type="button" data-sort="target" aria-pressed="false">By target date</button>
-      <button type="button" data-sort="score" aria-pressed="false">By TradFi score</button>
-    </div>
+    <div class="disclaimer">Sorted by expected quantum readiness, soonest first. All expected readiness dates come from official sources: each chain's own team, foundation or lead developer, linked below.</div>
     <div class="legend" aria-hidden="true">
       <span><span class="mk live" style="position:static;margin:0;display:inline-block"></span>Live on mainnet</span>
       <span><span class="mk test" style="position:static;margin:0;display:inline-block"></span>Test network or prototype</span>
-      <span><span class="mk tgt" style="position:static;margin:0;display:inline-block"></span>Team's target</span>
+      <span><span class="mk tgt" style="position:static;margin:0;display:inline-block"></span>Interim target</span>
+      <span><span class="ready" style="position:static;margin:0;display:inline-block"></span>Expected quantum-ready</span>
       <span><span class="lg-band"></span>Estimated quantum threat window</span>
     </div>
   </div>
@@ -240,7 +244,7 @@
       <div class="c-chain">Chain</div>
       <div class="c-stage">Where it stands today</div>
       <div class="c-track"><div class="scale" id="scaleHead"></div></div>
-      <div class="c-target">Team's published target</div>
+      <div class="c-target">Expected readiness</div>
     </div>
     <div id="rows"></div>
   </div>
@@ -250,8 +254,8 @@
       <p>A chain is fully protected when a quantum computer could not take anyone's funds: post-quantum signatures are live on mainnet and protect ordinary accounts by default. Opt-in vaults and special account types are real progress, but most holders are not covered until the default changes.</p></div>
     <div><span class="k">THE THREAT WINDOW</span>
       <p>The shaded band, 2030 to 2035, is where official estimates place a quantum computer able to break today's signatures: a November 2026 IOSCO report puts it around 2030-2035 and calls it highly uncertain, and NIST plans to deprecate today's signature schemes after 2030 and disallow them after 2035.</p></div>
-    <div><span class="k">ONLY PUBLISHED DATES</span>
-      <p>Every date on a track is one the chain's own team or foundation has published, linked below. We don't estimate dates for chains without one. Team targets have slipped before, so read them as intentions, not commitments.</p></div>
+    <div><span class="k">OFFICIAL SOURCES ONLY</span>
+      <p>Every expected date is one the chain's own team, foundation or lead developer has published, linked below, and it means "ready" as that team defines it, which may still be opt-in for holders. We don't estimate dates for chains without one. Team targets have slipped before, so read them as intentions, not commitments.</p></div>
     <div><span class="k">HOW THIS RELATES TO RATINGS</span>
       <p>Each row shows the chain's Quantum Resistance gate from its TradFi rating. No chain passes it today. The gate caps a rating rather than setting it, so a Partial or Fail here usually isn't what holds a score down. This page is presentation data; nothing on it moves a rating.</p></div>
   </section>
@@ -267,7 +271,7 @@
   </section>
 
   <section class="sources">
-    <h2>SOURCES FOR TEAM TARGETS</h2>
+    <h2>SOURCES FOR EXPECTED DATES</h2>
     <ul id="sources"></ul>
   </section>
 </main>
@@ -291,64 +295,63 @@
 
   // m: milestones. t: 'live' (mainnet), 'test' (test network / prototype), 'tgt' (team target). d: 'YYYY-MM' or 'YYYY-MM-DD'. e: range end for targets.
   var CHAINS = [
-    { s: 'sol', stage: 4, gate: 'Partial', target: 'Mar 31, 2027', tsort: '2027-03-31',
+    { s: 'sol', stage: 4, gate: 'Partial', target: 'Mar 31, 2027', ready: { d: '2027-03-31' },
       why: 'Winterwallet, a hash-based vault, is live but opt-in and upgradeable by an ordinary key. Recovery keys for all holders targeted for mainnet by March 31, 2027; post-quantum consensus by end of 2027.',
       m: [{ t: 'test', d: '2026-10-11', l: 'Post-quantum signatures running in a test cluster' }, { t: 'live', d: '2026-12-03', l: 'Winterwallet hash-based vault live (opt-in)' },
           { t: 'tgt', d: '2027-03-31', l: 'Post-quantum asset security on mainnet' }, { t: 'tgt', d: '2027-12', l: 'Post-quantum consensus on mainnet' }], src: 'sol' },
-    { s: 'xlm', stage: 4, gate: 'Partial', target: 'By end of 2027', tsort: '2027-12',
+    { s: 'xlm', stage: 4, gate: 'Partial', target: 'By end of 2027', ready: { d: '2027-12-31' },
       why: 'Smart-contract accounts can approve spending with ML-DSA since Protocol 30. Ordinary accounts, which hold most XLM, get quantum-safe signers in 2027.',
-      m: [{ t: 'live', d: '2026-11-23', l: 'ML-DSA for contract accounts (Protocol 30)' }, { t: 'tgt', d: '2027-01', e: '2027-12', l: 'Quantum-safe signers on every account during 2027' }], src: 'xlm' },
-    { s: 'zec', stage: 4, gate: 'Partial', target: 'Late 2027', tsort: '2027-10',
-      why: 'Since July 2026 a quantum computer could not counterfeit new ZEC, but spending keys are still classical. A node team targets January 2027 for quantum-safe transparent addresses; full spend protection is targeted for late 2027.',
-      m: [{ t: 'live', d: '2026-07-28', l: 'Counterfeiting protection live (not spending)' }, { t: 'tgt', d: '2027-01', l: 'Quantum-safe transparent addresses (developer target)' },
-          { t: 'tgt', d: '2027-09', e: '2027-12', l: 'Full spend protection (Project Tachyon)' }], src: 'zec' },
-    { s: 'arc', stage: 4, gate: 'Partial', target: 'No published date', tsort: null,
+      m: [{ t: 'live', d: '2026-11-23', l: 'ML-DSA for contract accounts (Protocol 30)' }], src: 'xlm' },
+    { s: 'zec', stage: 4, gate: 'Partial', target: 'Late 2027', ready: { d: '2027-11-08' },
+      why: 'Since July 2026 a quantum computer could not counterfeit new ZEC, but the keys that authorize spending are still classical. Zcash\'s lead developer said in May 2026 it aims to be fully post-quantum within 12 to 18 months.',
+      m: [{ t: 'live', d: '2026-07-28', l: 'Counterfeiting protection live (not spending)' }], src: 'zec' },
+    { s: 'arc', stage: 4, gate: 'Partial', target: 'Unknown',
       why: 'A hash-based signature check (SLH-DSA) is live on mainnet as an opt-in beta for smart accounts. Ordinary transactions stay on classical signatures with no date to change.',
       m: [{ t: 'live', d: '2026-12-03', l: 'SLH-DSA opt-in beta live' }], src: null },
-    { s: 'bch', stage: 4, gate: 'Partial', target: 'No published date', tsort: null,
+    { s: 'bch', stage: 4, gate: 'Partial', target: 'Unknown',
       why: 'Quantumroot vaults have been usable on mainnet since May 2026, unaudited and barely used. A proposal for post-quantum signatures missed the 2027 upgrade and has no activation date.',
       m: [{ t: 'live', d: '2026-05-15', l: 'Quantumroot hash-based vaults (opt-in)' }], src: null },
-    { s: 'btc', stage: 4, gate: 'Partial', target: 'No published date', tsort: null,
+    { s: 'btc', stage: 4, gate: 'Partial', target: 'Unknown',
       why: 'A hash-based way to spend works today as an emergency fallback (about $75-150 per spend, sent directly to a miner). The two upgrade proposals are drafts with no scheme chosen and no timeline.',
       m: [{ t: 'live', d: '2026-08', l: 'QSB emergency hash-based spend first mined' }], src: null },
-    { s: 'sui', stage: 3, gate: 'Partial', target: 'Q1 2027', tsort: '2027-02',
+    { s: 'sui', stage: 3, gate: 'Partial', target: 'Q1 2027', ready: { d: '2027-03-31' },
       why: 'ML-DSA-65 account signatures went live on testnet on November 24, 2026. Quantum-safe vaults are targeted for mainnet in 2026 and native accounts for Q1 2027.',
       m: [{ t: 'test', d: '2026-10-12', l: 'First post-quantum transaction on devnet' }, { t: 'test', d: '2026-11-24', l: 'ML-DSA-65 accounts on testnet' },
-          { t: 'tgt', d: '2026-12', l: 'Quantum-safe vaults on mainnet' }, { t: 'tgt', d: '2027-01', e: '2027-03', l: 'Native post-quantum accounts on mainnet' }], src: 'sui' },
-    { s: 'eth', stage: 3, gate: 'Partial', target: 'Dec 2028 (2029 deadline)', tsort: '2028-12',
+          { t: 'tgt', d: '2026-12', l: 'Quantum-safe vaults on mainnet' }], src: 'sui' },
+    { s: 'eth', stage: 3, gate: 'Partial', target: 'Dec 2028 (2029 deadline)', ready: { d: '2028-12-31', e: '2029-12-31' },
       why: 'Smart-contract wallets can already switch signature schemes. Foundation researchers target December 2028 for a full transition, with 2029 as the internal deadline and a timeline review in January.',
-      m: [{ t: 'test', d: '2026-11-23', l: 'First post-quantum consensus devnet' }, { t: 'tgt', d: '2028-12', e: '2029-12', l: 'Full post-quantum transition (Dec 2028 target, 2029 deadline)' }], src: 'eth' },
-    { s: 'cc', stage: 3, gate: 'Partial', target: 'Feb–Aug 2027', tsort: '2027-05',
-      why: 'ML-DSA signing is available in Canton behind an experimental flag. Digital Asset said in August 2026 it intends to implement post-quantum algorithms over the next 6 to 12 months.',
-      m: [{ t: 'test', d: '2026-08-26', l: 'ML-DSA signing behind an experimental flag' }, { t: 'tgt', d: '2027-02', e: '2027-08', l: 'Post-quantum algorithms implemented (6-12 months from Aug 2026)' }], src: 'cc' },
-    { s: 'tron', stage: 3, gate: 'Partial', target: 'No published date', tsort: null,
+      m: [{ t: 'test', d: '2026-11-23', l: 'First post-quantum consensus devnet' }, ], src: 'eth' },
+    { s: 'cc', stage: 3, gate: 'Partial', target: 'Feb–Aug 2027', ready: { d: '2027-02-26', e: '2027-08-26' },
+      why: 'ML-DSA signing is in Canton behind an experimental flag, and Canton\'s pluggable cryptography lets signature schemes change without a hard fork. Digital Asset said in August 2026 it intends to implement post-quantum algorithms over the next 6 to 12 months.',
+      m: [{ t: 'test', d: '2026-08-26', l: 'ML-DSA signing behind an experimental flag' }, ], src: 'cc' },
+    { s: 'tron', stage: 3, gate: 'Partial', target: 'Unknown',
       why: 'Falcon-512 and ML-DSA-44 signatures run on the Nile testnet. Mainnet needs a published audit and a validator vote; no date has been set.',
       m: [{ t: 'test', d: '2026-07', l: 'Post-quantum signatures on Nile testnet' }], src: null },
-    { s: 'bnb', stage: 3, gate: 'Partial', target: 'No published date', tsort: null,
+    { s: 'bnb', stage: 3, gate: 'Partial', target: 'Unknown',
       why: 'A May 2026 prototype ran ML-DSA-44 signatures at about 40% lower throughput. No proposal or schedule for mainnet.',
       m: [{ t: 'test', d: '2026-05', l: 'ML-DSA-44 prototype stress test' }], src: null },
-    { s: 'xrp', stage: 2, gate: 'Partial', target: '2028', tsort: '2028-06',
+    { s: 'xrp', stage: 2, gate: 'Partial', target: 'By 2028', ready: { d: '2028-12-31' },
       why: 'A four-phase plan targets full post-quantum signatures no later than 2028, with hybrid signatures on a developer network in the second half of 2026. Nothing is live on a public network yet.',
-      m: [{ t: 'tgt', d: '2026-07', e: '2026-12', l: 'Hybrid signatures on devnet' }, { t: 'tgt', d: '2028-01', e: '2028-12', l: 'Full transition to post-quantum signatures' }], src: 'xrp' },
-    { s: 'mon', stage: 1, gate: 'Partial', target: 'No published date', tsort: null,
+      m: [{ t: 'tgt', d: '2026-12', l: 'Hybrid signatures on devnet (second half of 2026)' }], src: 'xrp' },
+    { s: 'mon', stage: 1, gate: 'Partial', target: 'Unknown',
       why: 'A post-quantum roadmap (September 2026), a draft for upgradeable account authentication, and consensus research. No dates and nothing on a network.',
       m: [], src: null },
-    { s: 'ada', stage: 1, gate: 'Partial', target: 'No published date', tsort: null,
+    { s: 'ada', stage: 1, gate: 'Partial', target: 'Unknown',
       why: 'Research and draft proposals; Charles Hoskinson outlined a migration approach on December 3, 2026 without a cutoff or activation date.',
       m: [], src: null },
-    { s: 'avax', stage: 1, gate: 'Partial', target: 'No published date', tsort: null,
+    { s: 'avax', stage: 1, gate: 'Partial', target: 'Unknown',
       why: 'A community proposal and an internal team exploring hash-based signatures. No official roadmap.',
       m: [], src: null },
-    { s: 'doge', stage: 1, gate: 'Partial', target: 'No published date', tsort: null,
+    { s: 'doge', stage: 1, gate: 'Partial', target: 'Unknown',
       why: 'One experimental Falcon-512 transaction on mainnet in April 2026, recorded as data rather than protecting funds. No plan since.',
       m: [], src: null },
-    { s: 'night', stage: 1, gate: 'Partial', target: 'No published date', tsort: null,
+    { s: 'night', stage: 1, gate: 'Partial', target: 'Unknown',
       why: 'All live cryptography is classical. Nightstream, a post-quantum proving system, is a research prototype.',
       m: [], src: null },
-    { s: 'hype', stage: 0, gate: 'Fail', target: 'No published date', tsort: null,
+    { s: 'hype', stage: 0, gate: 'Fail', target: 'Unknown',
       why: 'The team has not stated a position on quantum risk. A third-party opt-in vault exists on HyperEVM but does not change Hyperliquid itself.',
       m: [], src: null },
-    { s: 'ltc', stage: 0, gate: 'Fail', target: 'No published date', tsort: null,
+    { s: 'ltc', stage: 0, gate: 'Fail', target: 'Unknown',
       why: 'A 2019 proposal for the privacy layer was never finished and does not address stolen-key risk. No current plan.',
       m: [], src: null }
   ];
@@ -356,7 +359,7 @@
   var SOURCES = {
     sol: ['Solana Foundation, "Solana Is Going Post-Quantum" (Dec 3, 2026)', 'https://solana.com/news/solana-is-going-post-quantum'],
     xlm: ['Stellar Development Foundation, Quantum Preparedness Plan', 'https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan'],
-    zec: ['Zakura January 2027 target, reported by Unchained (Oct 2026)', 'https://unchainedcrypto.com/zcash-node-team-targets-january-for-post-quantum-signatures-on-transparent-addresses/'],
+    zec: ['Josh Swihart (Zcash Open Development Lab), Consensus 2026 remarks, reported by CoinDesk (May 8, 2026)', 'https://www.coindesk.com/tech/2026/05/08/zcash-to-roll-out-quantum-recoverable-wallets-within-a-month-go-quantum-proof-by-2027'],
     sui: ['Sui Foundation, "Making Sui Quantum Ready" (Aug 6, 2026); testnet release v1.85.1 (Nov 24, 2026)', 'https://www.sui.io/blog/making-sui-quantum-ready', 'https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1'],
     eth: ['Ethereum Foundation, "PQAI #0" (Nov 23, 2026)', 'https://blog.ethereum.org/2026/11/23/pqai-0'],
     cc: ['Digital Asset position on post-quantum cryptography, Canton forum (update Aug 26, 2026)', 'https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877'],
@@ -375,6 +378,14 @@
   function track(c) {
     var h = '<div class="band" style="left:' + pct(BAND[0]) + '%;width:' + (pct(BAND[1]) - pct(BAND[0])) + '%"></div>';
     for (var y = START + 1; y < END; y++) h += '<div class="yr" style="left:' + pct(y) + '%"></div>';
+    if (c.ready) {
+      var r0 = pct(yf(c.ready.d));
+      h += '<div class="runway" style="left:' + pct(nowY) + '%;width:' + (r0 - pct(nowY)) + '%"></div>';
+      if (c.ready.e) h += '<div class="rng" style="left:' + r0 + '%;width:' + (pct(yf(c.ready.e)) - r0) + '%"></div>';
+      h += '<div class="ready" title="Expected quantum-ready (team target)" style="left:' + (c.ready.e ? pct(yf(c.ready.e)) : r0) + '%"></div>';
+    } else {
+      h += '<div class="unknown"><span style="margin-left:calc(' + pct(nowY) + '% + 12px)">Unknown</span></div>';
+    }
     h += '<div class="now" style="left:' + pct(nowY) + '%"></div>';
     c.m.forEach(function (m) {
       var x = pct(yf(m.d));
@@ -385,8 +396,7 @@
         h += '<div class="mk ' + m.t + '" title="' + esc(m.l) + '" style="left:' + x + '%"></div>';
       }
     });
-    if (!c.m.some(function (m) { return m.t === 'tgt'; })) h += '<div class="none" style="left:' + pct(nowY) + '%">no published target</div>';
-    return '<div class="track" role="img" aria-label="' + esc(c.m.map(function (m) { return m.l + ' (' + m.d + ')'; }).join('; ') || 'No milestones') + '">' + h + '</div>';
+    return '<div class="track' + (c.ready ? '' : ' is-unknown') + '" role="img" aria-label="' + esc(c.m.map(function (m) { return m.l + ' (' + m.d + ')'; }).join('; ') || 'No milestones') + '">' + h + '</div>';
   }
 
   function scale() {
@@ -395,12 +405,10 @@
     return h;
   }
 
-  var sortKey = 'stage';
+  function readyY(c) { return c.ready ? yf(c.ready.e || c.ready.d) : 9999; }
   function render() {
-    var list = CHAINS.slice();
-    if (sortKey === 'stage') list.sort(function (a, b) { return b.stage - a.stage || (a.tsort ? yf(a.tsort) : 9999) - (b.tsort ? yf(b.tsort) : 9999); });
-    if (sortKey === 'target') list.sort(function (a, b) { return (a.tsort ? yf(a.tsort) : 9999 - a.stage) - (b.tsort ? yf(b.tsort) : 9999 - b.stage); });
-    if (sortKey === 'score') list.sort(function (a, b) { return ((board[b.s] || {}).tradfi_score || 0) - ((board[a.s] || {}).tradfi_score || 0); });
+    // Soonest expected quantum readiness first; unknowns last, most progress first.
+    var list = CHAINS.slice().sort(function (a, b) { return readyY(a) - readyY(b) || b.stage - a.stage; });
     $('rows').innerHTML = list.map(function (c) {
       var b = board[c.s] || {};
       var tk = b.ticker || c.s.toUpperCase();
@@ -409,7 +417,7 @@
         '<div class="c-stage"><div class="pips" aria-hidden="true">' + pips(c.stage) + '</div><div class="stage">' + STAGES[c.stage] + '</div>' +
           '<div class="gate">Quantum gate: ' + c.gate + '</div></div>' +
         '<div class="c-track">' + track(c) + '<div class="scale mscale" aria-hidden="true">' + scale() + '</div></div>' +
-        '<div class="c-target"><div class="tgt-main' + (c.tsort ? '' : ' muted') + '">' + esc(c.target) + '</div><div class="why">' + esc(c.why) + '</div></div>' +
+        '<div class="c-target"><div class="tgt-label">' + (c.ready ? 'Expected' : 'Expected readiness') + '</div><div class="tgt-main' + (c.ready ? '' : ' muted') + '">' + esc(c.target) + '</div><div class="why">' + esc(c.why) + '</div></div>' +
         '</div>';
     }).join('');
   }
@@ -418,20 +426,13 @@
   $('scaleHead').innerHTML = scale();
   $('stFull').textContent = CHAINS.filter(function (c) { return c.stage === 5; }).length;
   $('stLive').textContent = CHAINS.filter(function (c) { return c.stage === 4; }).length;
-  $('stDated').textContent = CHAINS.filter(function (c) { return c.tsort; }).length;
+  $('stDated').textContent = CHAINS.filter(function (c) { return c.ready; }).length;
   for (var i = 0; i <= 5; i++) $('lp' + i).innerHTML = pips(i);
   $('sources').innerHTML = Object.keys(SOURCES).map(function (k) {
     var s = SOURCES[k];
     return '<li><b>' + k.toUpperCase() + '</b>: ' + esc(s[0]) + ' ' + s.slice(1).map(function (u, j) { return '<a href="' + u + '" target="_blank" rel="noopener">[' + (j + 1) + ']</a>'; }).join(' ') + '</li>';
   }).join('');
 
-  Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (btn) {
-    btn.addEventListener('click', function () {
-      sortKey = btn.getAttribute('data-sort');
-      Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
-      render();
-    });
-  });
 
   render();
   fetch('../data/board.json').then(function (r) { return r.json(); }).then(function (d) {
