@@ -324,7 +324,7 @@
       why: 'Quantumroot vaults have been usable on mainnet since May 2026, unaudited and barely used. A proposal for post-quantum signatures missed the 2027 upgrade and has no activation date.',
       m: [{ t: 'live', d: '2026-05-15', l: 'Quantumroot hash-based vaults (opt-in)' }], src: null },
     { s: 'btc', short: 'A costly emergency workaround exists; upgrade proposals have no timeline.', stage: 4, gate: 'Partial', target: 'Unknown',
-      why: 'A hash-based way to spend works today as an emergency fallback (about $75-150 per spend, sent directly to a miner). The two upgrade proposals are drafts with no scheme chosen and no timeline.',
+      why: 'A hash-based way to spend works today as an emergency fallback (about $75-150 per spend, sent directly to a miner). Two draft proposals sketch the longer-term fix. BIP 360 would add an address type that keeps public keys hidden, protecting coins from attackers who have years to work on an exposed key, though it adds no post-quantum signatures itself. BIP 361 would phase out today\'s signatures in steps, starting about three years after it activates, once a separate post-quantum signature proposal exists. Both are drafts with no signature scheme chosen and no activation date.',
       m: [{ t: 'live', d: '2026-08', l: 'QSB emergency hash-based spend first mined' }], src: null },
     { s: 'sui', short: 'Post-quantum accounts on testnet; mainnet targeted for Q1 2027.', stage: 3, gate: 'Partial', target: 'Q1 2027', ready: { d: '2027-03-31' },
       why: 'ML-DSA-65 account signatures went live on testnet on November 24, 2026. Quantum-safe vaults are targeted for mainnet in 2026 and native accounts for Q1 2027.',
@@ -375,7 +375,8 @@
     sui: ['Sui Foundation, "Making Sui Quantum Ready" (Aug 6, 2026); testnet release v1.85.1 (Nov 24, 2026)', 'https://www.sui.io/blog/making-sui-quantum-ready', 'https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1'],
     eth: ['Ethereum Foundation, "PQAI #0" (Nov 23, 2026)', 'https://blog.ethereum.org/2026/11/23/pqai-0'],
     cc: ['Digital Asset position on post-quantum cryptography, Canton forum (update Aug 26, 2026)', 'https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877'],
-    xrp: ['Ripple, "Post-Quantum Readiness on the XRP Ledger" (Apr 20, 2026)', 'https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/']
+    xrp: ['Ripple, "Post-Quantum Readiness on the XRP Ledger" (Apr 20, 2026)', 'https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/'],
+    btc: ['No expected date. Draft proposals: BIP 360 (Pay-to-Merkle-Root) and BIP 361 (Post Quantum Migration and Legacy Signature Sunset), bitcoin/bips', 'https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki', 'https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki']
   };
 
   var $ = function (id) { return document.getElementById(id); };
