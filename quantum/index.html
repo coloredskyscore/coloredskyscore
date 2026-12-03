@@ -231,10 +231,10 @@
     <div class="hero-copy">
       <div class="kicker">Quantum readiness · as of <span id="asof"></span></div>
       <h1>Who is ready for quantum computers, and when.</h1>
-      <p>Every chain we rate, placed by how far its post-quantum protection has actually shipped today, with the dates each team has published for the rest. Expected dates are the teams' own published targets, never our projections, and targets can slip. Where no team has published a date, the row says unknown.</p>
+      <p>Every chain we rate, sorted by when its own team expects to be quantum-ready, alongside how far its protection has actually shipped today. Expected dates are the teams' published targets, never our projections, and targets can slip. Where no team has published a date, the row says unknown.</p>
     </div>
     <div class="stats">
-      <div><b id="stFull">–</b><span>Fully protected</span></div>
+      <div><b id="stFull">–</b><span>Protected by default</span></div>
       <div><b id="stLive">–</b><span>Partly live</span></div>
       <div><b id="stDated">–</b><span>With an expected date</span></div>
       <div><b id="stUnk">–</b><span>Unknown</span></div>
@@ -262,21 +262,21 @@
   </div>
 
   <section class="notes">
+    <div><span class="k">READING A ROW</span>
+      <p>The five bars on the left show how far post-quantum protection has actually shipped today, explained step by step below. The timeline runs from today, the vertical line, to a diamond at the team's expected date. Where a team gives a window rather than a date, the lighter part of the bar covers it and the diamond sits at its end. A grayed-out timeline means no published date.</p></div>
     <div><span class="k">WHAT "READY" MEANS</span>
-      <p>A chain is fully protected when a quantum computer could not take anyone's funds: post-quantum signatures are live on mainnet and protect ordinary accounts by default. Opt-in vaults and special account types are real progress, but most holders are not covered until the default changes.</p></div>
+      <p>The diamond marks quantum-ready as each team defines it, and some plans still leave holders to opt in. Our strictest step, protected by default, means a quantum computer could not take anyone's funds because post-quantum signatures protect ordinary accounts on mainnet. No chain we rate is there yet. Team targets have slipped before, so read them as intentions, not commitments.</p></div>
     <div><span class="k">THE THREAT WINDOW</span>
-      <p>The shaded band, starting in 2030, marks the 2030 to 2035 window where official estimates place a quantum computer able to break today's signatures: a November 2026 IOSCO report puts it around 2030-2035 and calls it highly uncertain, and NIST plans to deprecate today's signature schemes after 2030 and disallow them after 2035.</p></div>
-    <div><span class="k">OFFICIAL SOURCES ONLY</span>
-      <p>Every expected date is one the chain's own team, foundation or lead developer has published, linked below, and it means "ready" as that team defines it, which may still be opt-in for holders. We don't estimate dates for chains without one. Team targets have slipped before, so read them as intentions, not commitments.</p></div>
+      <p>The shaded band starts in 2030 and runs off the right edge because the window extends to 2035: a November 2026 IOSCO report places a quantum computer able to break today's signatures around 2030 to 2035 and calls the timing highly uncertain, and NIST's draft transition plan deprecates today's signature schemes after 2030 and disallows them after 2035.</p></div>
     <div><span class="k">HOW THIS RELATES TO RATINGS</span>
       <p>Each row shows the chain's Quantum Resistance gate from its TradFi rating. No chain passes it today. The gate caps a rating rather than setting it, so a Partial or Fail here usually isn't what holds a score down. This page is presentation data; nothing on it moves a rating.</p></div>
   </section>
 
   <section class="ladder">
-    <h2>THE PROGRESS STEPS</h2>
+    <h2>THE PROGRESS STEPS (THE FIVE BARS)</h2>
     <div><b><span class="pips" id="lp0"></span>No public plan</b><p>The team has not said publicly how it would handle quantum risk.</p></div>
     <div><b><span class="pips" id="lp1"></span>Research and proposals</b><p>Research, community proposals or design drafts, with no dated plan from the team.</p></div>
-    <div><b><span class="pips" id="lp2"></span>Dated roadmap</b><p>The team has published a plan with target dates, but nothing is running on a network yet.</p></div>
+    <div><b><span class="pips" id="lp2"></span>Dated roadmap</b><p>The team has published a plan with target dates, but nothing is running on a network yet. Chains further along may have dates too.</p></div>
     <div><b><span class="pips" id="lp3"></span>Prototype or test network</b><p>Post-quantum signatures are running on a test network or a tested prototype, not on mainnet.</p></div>
     <div><b><span class="pips" id="lp4"></span>Partly live on mainnet</b><p>Some post-quantum protection is live on mainnet, but it is opt-in, limited to special accounts, or protects something other than spending.</p></div>
     <div><b><span class="pips" id="lp5"></span>Protected by default</b><p>Post-quantum signatures protect ordinary accounts on mainnet. No chain we rate is here yet.</p></div>
@@ -315,7 +315,7 @@
       why: 'Smart-contract accounts can approve spending with ML-DSA since Protocol 30. Ordinary accounts, which hold most XLM, get quantum-safe signers in 2027.',
       m: [{ t: 'live', d: '2026-11-23', l: 'ML-DSA for contract accounts (Protocol 30)' }], src: 'xlm' },
     { s: 'zec', short: 'Counterfeiting already blocked; spending protection targeted for late 2027.', stage: 4, gate: 'Partial', target: 'Late 2027', ready: { d: '2027-11-08' },
-      why: 'Since July 2026 a quantum computer could not counterfeit new ZEC, but the keys that authorize spending are still classical. Zcash\'s lead developer said in May 2026 it aims to be fully post-quantum within 12 to 18 months.',
+      why: 'Since July 2026 a quantum computer could not counterfeit new ZEC, but the keys that authorize spending are still classical. Josh Swihart, CEO of Zcash Open Development Lab, said in May 2026 that Zcash aims to be fully post-quantum within 12 to 18 months.',
       m: [{ t: 'live', d: '2026-07-28', l: 'Counterfeiting protection live (not spending)' }], src: 'zec' },
     { s: 'arc', short: 'Opt-in beta live for smart accounts; no date for everyone else.', stage: 4, gate: 'Partial', target: 'Unknown',
       why: 'A hash-based signature check (SLH-DSA) is live on mainnet as an opt-in beta for smart accounts. Ordinary transactions stay on classical signatures with no date to change.',
