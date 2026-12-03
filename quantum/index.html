@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Readiness · coloredsky score™</title>
+<meta name="description" content="Where every rated chain stands on post-quantum security today, and the dates each team has published for getting there. Team targets only, never our projections.">
+<link rel="canonical" href="https://coloredskyscore.com/quantum/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="coloredsky score">
+<meta property="og:title" content="coloredsky Quantum · Who is ready, and when">
+<meta property="og:description" content="Every rated chain's post-quantum status today, and the dates each team has published. Team targets only, never our projections.">
+<meta property="og:url" content="https://coloredskyscore.com/quantum/">
+<meta property="og:image" content="https://coloredskyscore.com/og_image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@thecoloredsky">
+<meta name="twitter:title" content="coloredsky Quantum · Who is ready, and when">
+<meta name="twitter:description" content="Every rated chain's post-quantum status today, and the dates each team has published. Team targets only, never our projections.">
+<meta name="twitter:image" content="https://coloredskyscore.com/og_image.png">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('cs-theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,500&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html[data-theme="dark"] {
+    --bg: #0B1220; --panel: #111A2C; --track: #0B1220;
+    --fg: #F4F1E9; --fg2: #B7BCC6; --fg3: #8E96A3; --fg4: #7C8595;
+    --line: #1F2B40; --line2: #2E3C57;
+    --accent: #C2A268; --fill: #C2A268; --band: rgba(192,101,92,0.16); --bandline: #C0655C;
+    color-scheme: dark;
+  }
+  html[data-theme="light"] {
+    --bg: #F4F1E9; --panel: #EBE6D8; --track: #F4F1E9;
+    --fg: #191B1F; --fg2: #3A3F47; --fg3: #5B616B; --fg4: #686E78;
+    --line: #DDD7C7; --line2: #C9C2AF;
+    --accent: #7A5E33; --fill: #A8864D; --band: rgba(138,62,54,0.12); --bandline: #8A3E36;
+    color-scheme: light;
+  }
+  :root { --serif: 'Source Serif 4', Georgia, serif; --sans: 'Hanken Grotesk', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  body { font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 16px; }
+  a { color: var(--accent); text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; color: var(--accent); text-transform: uppercase; }
+
+  .horizon { height: 4px; background: linear-gradient(90deg, #0B1220 0%, #8C6D3F 42%, #C2A268 62%, #F4F1E9 100%); }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 64px; }
+
+  .site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 16px; padding-bottom: 16px; }
+  .brand { display: flex; align-items: center; gap: 14px; color: var(--fg); }
+  .seal { width: 38px; height: 38px; border: 1px solid var(--accent); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 600; font-size: 13px; color: var(--accent); flex-shrink: 0; }
+  .brand-div { width: 1px; height: 30px; background: var(--line2); }
+  .wordmark { font-family: var(--serif); font-size: 27px; line-height: 1; white-space: nowrap; }
+  .wordmark b { font-weight: 600; }
+  .wordmark i { font-weight: 500; margin-left: 6px; color: var(--fg2); }
+  .wordmark sup { font-family: var(--sans); font-size: 12px; margin-left: 2px; color: var(--accent); }
+  .nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+  .nav .nav-link { color: var(--fg2); padding-bottom: 4px; border-bottom: 1px solid transparent; }
+  .nav .nav-link.current { color: var(--fg); border-bottom-color: var(--accent); }
+  .icon-btn { width: 40px; height: 40px; border: 1px solid var(--line2); background: transparent; color: var(--fg2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  html[data-theme="dark"] .ico-moon, html[data-theme="light"] .ico-sun { display: none; }
+
+  .hero { padding-top: 56px; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; flex-wrap: wrap; }
+  .hero-copy { display: flex; flex-direction: column; gap: 16px; max-width: 860px; }
+  .hero h1 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 50px; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+  .hero p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--fg2); max-width: 760px; }
+  .stats { display: flex; gap: 36px; font-family: var(--mono); }
+  .stats b { display: block; font-size: 28px; font-weight: 500; }
+  .stats span { font-size: 11px; letter-spacing: 0.16em; color: var(--fg3); text-transform: uppercase; }
+
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin: 40px 0 12px; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button { font-family: var(--mono); font-size: 12px; background: transparent; color: var(--fg2); border: 1px solid var(--line2); padding: 0 14px; height: 40px; }
+  .seg button[aria-pressed="true"] { background: var(--panel); color: var(--fg); border-color: var(--accent); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--mono); font-size: 12px; color: var(--fg3); align-items: center; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .lg-band { width: 18px; height: 12px; background: var(--band); border-left: 1px solid var(--bandline); border-right: 1px solid var(--bandline); }
+
+  .table { background: var(--panel); border: 1px solid var(--line); }
+  .row { display: flex; align-items: center; gap: 22px; padding: 14px 22px; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .head { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--fg3); text-transform: uppercase; padding-top: 14px; padding-bottom: 10px; }
+  .c-chain { width: 130px; flex: none; color: var(--fg); }
+  .c-stage { width: 210px; flex: none; }
+  .c-track { flex: 1 1 400px; min-width: 0; }
+  .c-target { width: 250px; flex: none; }
+  .ticker { font-family: var(--mono); font-weight: 600; font-size: 14px; color: var(--fg); }
+  .name { font-size: 13px; color: var(--fg3); margin-top: 3px; }
+
+  .pips { display: flex; gap: 4px; }
+  .pip { width: 22px; height: 8px; border: 1px solid var(--line2); background: transparent; }
+  .pip.on { background: var(--fill); border-color: var(--fill); }
+  .stage { font-size: 14px; margin-top: 7px; }
+  .gate { font-family: var(--mono); font-size: 11.5px; color: var(--fg3); margin-top: 3px; }
+
+  .track { position: relative; height: 34px; background: var(--track); border: 1px solid var(--line); }
+  .band { position: absolute; top: 0; bottom: 0; background: var(--band); border-left: 1px dashed var(--bandline); border-right: 1px dashed var(--bandline); }
+  .yr { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line2); }
+  .qt { position: absolute; top: 60%; bottom: 0; width: 1px; background: var(--line); }
+  .band-lbl { position: absolute; top: 2px; padding-left: 6px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; color: var(--bandline); white-space: nowrap; text-transform: uppercase; }
+  .scale span { transform: none !important; padding-left: 4px; }
+  .now { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); opacity: 0.55; }
+  .mk { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; }
+  .mk.live { background: var(--fill); }
+  .mk.test { background: var(--track); border: 3px solid var(--fill); }
+  .mk.tgt { background: var(--track); border: 1.5px dashed var(--fg); }
+  .rng { position: absolute; top: 50%; height: 12px; margin-top: -6px; border: 1.5px dashed var(--fg); border-radius: 6px; }
+  .runway { position: absolute; top: 50%; height: 4px; margin-top: -2px; background: var(--fill); opacity: 0.45; }
+  .ready { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; transform: rotate(45deg); background: var(--fg); }
+  .track.is-unknown { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--line) 6px 7px); }
+  .track.is-unknown .band, .track.is-unknown .yr, .track.is-unknown .qt, .track.is-unknown .band-lbl { opacity: 0.35; }
+  .unknown { position: absolute; inset: 0; display: flex; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--fg3); letter-spacing: 0.06em; text-transform: uppercase; }
+  .tgt-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--fg3); text-transform: uppercase; margin-bottom: 2px; }
+  .lg-now { width: 2px; height: 14px; background: var(--fg); opacity: 0.55; }
+  .lg-unk { width: 18px; height: 12px; border: 1px solid var(--line2); background: repeating-linear-gradient(135deg, transparent 0 3px, var(--line2) 3px 4px); }
+  .runway.rng2 { opacity: 0.2; }
+  .short { font-size: 14px; color: var(--fg2); margin-top: 4px; line-height: 1.45; }
+  .more summary { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); cursor: pointer; margin-top: 6px; list-style: none; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: ' +'; }
+  .more[open] summary::after { content: ' −'; }
+  .disclaimer { font-size: 13.5px; color: var(--fg2); max-width: 560px; line-height: 1.5; }
+  .none { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding-left: 12px; white-space: nowrap; font-size: 12px; color: var(--fg4); font-family: var(--mono); pointer-events: none; }
+  .scale { position: relative; height: 14px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; }
+  .scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+
+  .mscale { display: none; }
+  .tgt-main { font-family: var(--mono); font-size: 14px; }
+  .tgt-main.muted { color: var(--fg3); }
+  .why { font-size: 12.5px; color: var(--fg3); margin-top: 4px; line-height: 1.4; }
+
+  .notes { margin-top: 56px; padding: 32px 0; border-top: 1px solid var(--line2); border-bottom: 1px solid var(--line2); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; }
+  .notes div { display: flex; flex-direction: column; gap: 10px; }
+  .notes .k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); }
+  .notes p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--fg2); }
+
+  .ladder { padding: 32px 0 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 36px; }
+  .ladder h2 { grid-column: 1 / -1; margin: 0 0 -8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); font-weight: 400; }
+  .ladder div { display: flex; flex-direction: column; gap: 8px; }
+  .ladder b { font-size: 15px; font-weight: 600; color: var(--fg); display: flex; align-items: center; gap: 10px; }
+  .ladder p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--fg2); }
+  .sources { padding: 24px 0 8px; font-size: 13px; line-height: 1.7; color: var(--fg3); }
+  .sources h2 { margin: 0 0 8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); font-weight: 400; }
+  .sources ul { margin: 0; padding-left: 18px; columns: 2; column-gap: 40px; }
+
+  .site-footer .wrap { padding-top: 28px; padding-bottom: 40px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: var(--mono); font-size: 12px; color: var(--fg3); flex-wrap: wrap; }
+  .site-footer .links { display: flex; gap: 24px; flex-wrap: wrap; }
+  @media (hover: hover) {
+    .nav .nav-link:hover { color: var(--fg); border-bottom-color: var(--accent); }
+    .seg button:hover { color: var(--fg); }
+    a.c-chain:hover .ticker { color: var(--accent); }
+    .site-footer a:hover { color: var(--fg); }
+  }
+  @media (max-width: 1240px) { .wrap { padding: 0 40px; } .c-target { width: 210px; } }
+  @media (max-width: 980px) {
+    .nav .nav-link { display: none; }
+    .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; }
+    .ladder { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .sources ul { columns: 1; }
+    .row { flex-wrap: wrap; row-gap: 12px; }
+    .head { display: none; }
+    .c-track { order: 3; flex-basis: 100%; }
+    .c-target { order: 4; flex: 1 1 100%; width: auto; }
+    .c-stage { flex: 1; width: auto; }
+    .mscale { display: block !important; color: var(--fg4); margin-top: 4px; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 16px; }
+    .site-header .wrap { padding-top: 10px; padding-bottom: 10px; gap: 8px; }
+    .seal { width: 32px; height: 32px; font-size: 12px; }
+    .brand { gap: 10px; }
+    .brand-div { height: 24px; }
+    .wordmark { font-size: 21px; } .wordmark i { margin-left: 5px; } .wordmark sup { font-size: 10px; }
+    .icon-btn { width: 44px; height: 44px; border: none; }
+    .hero { padding-top: 28px; gap: 22px; }
+    .hero h1 { font-size: 30px; line-height: 1.15; }
+    .hero p { font-size: 15px; line-height: 1.55; }
+    .stats { gap: 18px; flex-wrap: wrap; } .stats b { font-size: 22px; }
+    .band-lbl { display: none; }
+    .bar { margin-top: 28px; }
+    .row { padding: 14px 16px; gap: 14px; }
+    .c-chain { width: auto; flex: 0 0 64px; }
+    .name { display: none; }
+    .pip { width: 16px; }
+    .notes { grid-template-columns: minmax(0, 1fr); }
+    .site-footer .wrap { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="horizon"></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="coloredsky score home">
+      <span class="seal">CS</span>
+      <span class="brand-div"></span>
+      <span class="wordmark"><b>coloredsky</b><i>score</i><sup>™</sup></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="../">Map</a>
+      <a class="nav-link" href="../#rank=both">Rankings</a>
+      <a class="nav-link" href="../#how">Methodology</a>
+      <a class="nav-link" href="../live/">Live</a>
+      <a class="nav-link current" href="./" aria-current="page">Quantum</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">
+        <svg class="ico-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ico-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="kicker">Quantum readiness · as of <span id="asof"></span></div>
+      <h1>Who is ready for quantum computers, and when.</h1>
+      <p>Every chain we rate, sorted by when its own team expects to be quantum-ready, alongside how far its protection has actually shipped today. Expected dates are the teams' published targets, never our projections, and targets can slip. Where no team has published a date, the row says unknown.</p>
+    </div>
+    <div class="stats">
+      <div><b id="stFull">–</b><span>Protected by default</span></div>
+      <div><b id="stLive">–</b><span>Partly live</span></div>
+      <div><b id="stDated">–</b><span>With an expected date</span></div>
+      <div><b id="stUnk">–</b><span>Unknown</span></div>
+    </div>
+  </section>
+
+  <div class="bar">
+    <div class="disclaimer">Sorted by expected quantum readiness, soonest first. All expected readiness dates come from official sources: each chain's own team, foundation or lead developer, linked below.</div>
+    <div class="legend" aria-hidden="true">
+      <span><span class="lg-now"></span>Today</span>
+      <span><span class="ready" style="position:static;margin:0;display:inline-block"></span>Expected quantum-ready (team's date)</span>
+      <span><span class="lg-unk"></span>Unknown</span>
+      <span><span class="lg-band"></span>Estimated quantum threat window</span>
+    </div>
+  </div>
+
+  <div class="table">
+    <div class="row head" aria-hidden="true">
+      <div class="c-chain">Chain</div>
+      <div class="c-stage">Where it stands today</div>
+      <div class="c-track"><div class="scale" id="scaleHead"></div></div>
+      <div class="c-target">Expected readiness</div>
+    </div>
+    <div id="rows"></div>
+  </div>
+
+  <section class="notes">
+    <div><span class="k">READING A ROW</span>
+      <p>The five bars on the left show how far post-quantum protection has actually shipped today, explained step by step below. The timeline runs from today, the vertical line, to a diamond at the team's expected date. Where a team gives a window rather than a date, the lighter part of the bar covers it and the diamond sits at its end. A grayed-out timeline means no published date.</p></div>
+    <div><span class="k">WHAT "READY" MEANS</span>
+      <p>The diamond marks quantum-ready as each team defines it, and some plans still leave holders to opt in. Our strictest step, protected by default, means a quantum computer could not take anyone's funds because post-quantum signatures protect ordinary accounts on mainnet. No chain we rate is there yet. Team targets have slipped before, so read them as intentions, not commitments.</p></div>
+    <div><span class="k">THE THREAT WINDOW</span>
+      <p>The shaded band starts in 2030 and runs off the right edge because the window extends to 2035: a November 2026 IOSCO report places a quantum computer able to break today's signatures around 2030 to 2035 and calls the timing highly uncertain, and NIST's draft transition plan deprecates today's signature schemes after 2030 and disallows them after 2035.</p></div>
+    <div><span class="k">HOW THIS RELATES TO RATINGS</span>
+      <p>Each row shows the chain's Quantum Resistance gate from its TradFi rating. No chain passes it today. The gate caps a rating rather than setting it, so a Partial or Fail here usually isn't what holds a score down. This page is presentation data; nothing on it moves a rating.</p></div>
+  </section>
+
+  <section class="ladder">
+    <h2>THE PROGRESS STEPS (THE FIVE BARS)</h2>
+    <div><b><span class="pips" id="lp0"></span>No public plan</b><p>The team has not said publicly how it would handle quantum risk.</p></div>
+    <div><b><span class="pips" id="lp1"></span>Research and proposals</b><p>Research, community proposals or design drafts, with no dated plan from the team.</p></div>
+    <div><b><span class="pips" id="lp2"></span>Dated roadmap</b><p>The team has published a plan with target dates, but nothing is running on a network yet. Chains further along may have dates too.</p></div>
+    <div><b><span class="pips" id="lp3"></span>Prototype or test network</b><p>Post-quantum signatures are running on a test network or a tested prototype, not on mainnet.</p></div>
+    <div><b><span class="pips" id="lp4"></span>Partly live on mainnet</b><p>Some post-quantum protection is live on mainnet, but it is opt-in, limited to special accounts, or protects something other than spending.</p></div>
+    <div><b><span class="pips" id="lp5"></span>Protected by default</b><p>Post-quantum signatures protect ordinary accounts on mainnet. No chain we rate is here yet.</p></div>
+  </section>
+
+  <section class="sources">
+    <h2>SOURCES FOR EXPECTED DATES</h2>
+    <ul id="sources"></ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Presentation data only. Not part of any rating. Not financial advice.</span>
+    <span class="links">
+      <a href="../ratings.html">How ratings work</a>
+      <a href="../constitution.html">Project constitution</a>
+      <a href="https://x.com/thecoloredsky" target="_blank" rel="noopener">@thecoloredsky</a>
+      <span>© 2026 coloredsky score™</span>
+    </span>
+  </div>
+</footer>
+<script>
+(function () {
+  var AS_OF = '2026-12-03';
+  var START = 2026.75, END = 2031; // axis: Oct 2026 to end of 2030; the threat window (2030-2035) starts inside it
+  var BAND = [2030, 2035];
+  var STAGES = ['No public plan', 'Research and proposals', 'Dated roadmap', 'Prototype or test network', 'Partly live on mainnet', 'Protected by default'];
+
+  // m: milestones. t: 'live' (mainnet), 'test' (test network / prototype), 'tgt' (team target). d: 'YYYY-MM' or 'YYYY-MM-DD'. e: range end for targets.
+  var CHAINS = [
+    { s: 'sol', short: 'Opt-in vault live today; protection for all holders targeted for March 31, 2027.', stage: 4, gate: 'Partial', target: 'Mar 31, 2027', ready: { d: '2027-03-31' },
+      why: 'Winterwallet, a hash-based vault, is live but opt-in and upgradeable by an ordinary key. The expected date is March 31, 2027, when every holder can register a quantum-safe recovery key on mainnet. A later step, post-quantum signatures for validators, is targeted for the end of 2027.',
+      m: [{ t: 'test', d: '2026-10-11', l: 'Post-quantum signatures running in a test cluster' }, { t: 'live', d: '2026-12-03', l: 'Winterwallet hash-based vault live (opt-in)' },
+          { t: 'tgt', d: '2027-03-31', l: 'Post-quantum asset security on mainnet' }, { t: 'tgt', d: '2027-12', l: 'Post-quantum consensus on mainnet' }], src: 'sol' },
+    { s: 'xlm', short: 'Live for smart-contract accounts; every account targeted by end of 2027.', stage: 4, gate: 'Partial', target: 'By end of 2027', ready: { d: '2027-12-31' },
+      why: 'Smart-contract accounts can approve spending with ML-DSA since Protocol 30. Ordinary accounts, which hold most XLM, get quantum-safe signers in 2027.',
+      m: [{ t: 'live', d: '2026-11-23', l: 'ML-DSA for contract accounts (Protocol 30)' }], src: 'xlm' },
+    { s: 'zec', short: 'Counterfeiting already blocked; spending protection targeted for late 2027.', stage: 4, gate: 'Partial', target: 'Late 2027', ready: { d: '2027-11-08' },
+      why: 'Since July 2026 a quantum computer could not counterfeit new ZEC, but the keys that authorize spending are still classical. Josh Swihart, CEO of Zcash Open Development Lab, said in May 2026 that Zcash aims to be fully post-quantum within 12 to 18 months.',
+      m: [{ t: 'live', d: '2026-07-28', l: 'Counterfeiting protection live (not spending)' }], src: 'zec' },
+    { s: 'arc', short: 'Opt-in beta live for smart accounts; no date for everyone else.', stage: 4, gate: 'Partial', target: 'Unknown',
+      why: 'A hash-based signature check (SLH-DSA) is live on mainnet as an opt-in beta for smart accounts. Ordinary transactions stay on classical signatures with no date to change.',
+      m: [{ t: 'live', d: '2026-12-03', l: 'SLH-DSA opt-in beta live' }], src: null },
+    { s: 'bch', short: 'Opt-in vaults live but unaudited; no date for regular accounts.', stage: 4, gate: 'Partial', target: 'Unknown',
+      why: 'Quantumroot vaults have been usable on mainnet since May 2026, unaudited and barely used. A proposal for post-quantum signatures missed the 2027 upgrade and has no activation date.',
+      m: [{ t: 'live', d: '2026-05-15', l: 'Quantumroot hash-based vaults (opt-in)' }], src: null },
+    { s: 'btc', short: 'A costly emergency workaround exists; upgrade proposals have no timeline.', stage: 4, gate: 'Partial', target: 'Unknown',
+      why: 'A hash-based way to spend works today as an emergency fallback (about $75-150 per spend, sent directly to a miner). The two upgrade proposals are drafts with no scheme chosen and no timeline.',
+      m: [{ t: 'live', d: '2026-08', l: 'QSB emergency hash-based spend first mined' }], src: null },
+    { s: 'sui', short: 'Post-quantum accounts on testnet; mainnet targeted for Q1 2027.', stage: 3, gate: 'Partial', target: 'Q1 2027', ready: { d: '2027-03-31' },
+      why: 'ML-DSA-65 account signatures went live on testnet on November 24, 2026. Quantum-safe vaults are targeted for mainnet in 2026 and native accounts for Q1 2027.',
+      m: [{ t: 'test', d: '2026-10-12', l: 'First post-quantum transaction on devnet' }, { t: 'test', d: '2026-11-24', l: 'ML-DSA-65 accounts on testnet' },
+          { t: 'tgt', d: '2026-12', l: 'Quantum-safe vaults on mainnet' }], src: 'sui' },
+    { s: 'eth', short: 'Smart wallets can switch today; full transition targeted for December 2028.', stage: 3, gate: 'Partial', target: 'Dec 2028 (2029 deadline)', ready: { d: '2028-12-31', e: '2029-12-31' },
+      why: 'Smart-contract wallets can already switch signature schemes. Foundation researchers target December 2028 for a full transition, with 2029 as the internal deadline and a timeline review in January.',
+      m: [{ t: 'test', d: '2026-11-23', l: 'First post-quantum consensus devnet' }, ], src: 'eth' },
+    { s: 'cc', short: 'Post-quantum signing in testing; rollout planned within 6 to 12 months of August 2026.', stage: 3, gate: 'Partial', target: 'Feb–Aug 2027', ready: { d: '2027-02-26', e: '2027-08-26' },
+      why: 'ML-DSA signing is in Canton behind an experimental flag, and Canton\'s pluggable cryptography lets signature schemes change without a hard fork. Digital Asset said in August 2026 it intends to implement post-quantum algorithms over the next 6 to 12 months.',
+      m: [{ t: 'test', d: '2026-08-26', l: 'ML-DSA signing behind an experimental flag' }, ], src: 'cc' },
+    { s: 'tron', short: 'Running on testnet; mainnet waits on an audit and a vote, with no date.', stage: 3, gate: 'Partial', target: 'Unknown',
+      why: 'Falcon-512 and ML-DSA-44 signatures run on the Nile testnet. Mainnet needs a published audit and a validator vote; no date has been set.',
+      m: [{ t: 'test', d: '2026-07', l: 'Post-quantum signatures on Nile testnet' }], src: null },
+    { s: 'bnb', short: 'Prototype tested; no plan for mainnet yet.', stage: 3, gate: 'Partial', target: 'Unknown',
+      why: 'A May 2026 prototype ran ML-DSA-44 signatures at about 40% lower throughput. No proposal or schedule for mainnet.',
+      m: [{ t: 'test', d: '2026-05', l: 'ML-DSA-44 prototype stress test' }], src: null },
+    { s: 'xrp', short: 'Four-phase plan, nothing live yet; full transition targeted by 2028.', stage: 2, gate: 'Partial', target: 'By 2028', ready: { d: '2028-12-31' },
+      why: 'A four-phase plan targets full post-quantum signatures no later than 2028, with hybrid signatures on a developer network in the second half of 2026. Nothing is live on a public network yet.',
+      m: [{ t: 'tgt', d: '2026-12', l: 'Hybrid signatures on devnet (second half of 2026)' }], src: 'xrp' },
+    { s: 'mon', short: 'Roadmap and draft designs, no dates.', stage: 1, gate: 'Partial', target: 'Unknown',
+      why: 'A post-quantum roadmap (September 2026), a draft for upgradeable account authentication, and consensus research. No dates and nothing on a network.',
+      m: [], src: null },
+    { s: 'ada', short: 'Migration approach outlined, no dates.', stage: 1, gate: 'Partial', target: 'Unknown',
+      why: 'Research and draft proposals; Charles Hoskinson outlined a migration approach on December 3, 2026 without a cutoff or activation date.',
+      m: [], src: null },
+    { s: 'avax', short: 'Exploring options, no official roadmap.', stage: 1, gate: 'Partial', target: 'Unknown',
+      why: 'A community proposal and an internal team exploring hash-based signatures. No official roadmap.',
+      m: [], src: null },
+    { s: 'doge', short: 'One experiment in April 2026, no plan since.', stage: 1, gate: 'Partial', target: 'Unknown',
+      why: 'One experimental Falcon-512 transaction on mainnet in April 2026, recorded as data rather than protecting funds. No plan since.',
+      m: [], src: null },
+    { s: 'night', short: 'Research prototype only.', stage: 1, gate: 'Partial', target: 'Unknown',
+      why: 'All live cryptography is classical. Nightstream, a post-quantum proving system, is a research prototype.',
+      m: [], src: null },
+    { s: 'hype', short: 'No public position on quantum risk.', stage: 0, gate: 'Fail', target: 'Unknown',
+      why: 'The team has not stated a position on quantum risk. A third-party opt-in vault exists on HyperEVM but does not change Hyperliquid itself.',
+      m: [], src: null },
+    { s: 'ltc', short: 'No current plan.', stage: 0, gate: 'Fail', target: 'Unknown',
+      why: 'A 2019 proposal for the privacy layer was never finished and does not address stolen-key risk. No current plan.',
+      m: [], src: null }
+  ];
+
+  var SOURCES = {
+    sol: ['Solana Foundation, "Solana Is Going Post-Quantum" (Dec 3, 2026)', 'https://solana.com/news/solana-is-going-post-quantum'],
+    xlm: ['Stellar Development Foundation, Quantum Preparedness Plan', 'https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan'],
+    zec: ['Josh Swihart (Zcash Open Development Lab), Consensus 2026 remarks, reported by CoinDesk (May 8, 2026)', 'https://www.coindesk.com/tech/2026/05/08/zcash-to-roll-out-quantum-recoverable-wallets-within-a-month-go-quantum-proof-by-2027'],
+    sui: ['Sui Foundation, "Making Sui Quantum Ready" (Aug 6, 2026); testnet release v1.85.1 (Nov 24, 2026)', 'https://www.sui.io/blog/making-sui-quantum-ready', 'https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1'],
+    eth: ['Ethereum Foundation, "PQAI #0" (Nov 23, 2026)', 'https://blog.ethereum.org/2026/11/23/pqai-0'],
+    cc: ['Digital Asset position on post-quantum cryptography, Canton forum (update Aug 26, 2026)', 'https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877'],
+    xrp: ['Ripple, "Post-Quantum Readiness on the XRP Ledger" (Apr 20, 2026)', 'https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/']
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function yf(d) { var p = d.split('-').map(Number); return p[0] + ((p[1] || 1) - 1) / 12 + ((p[2] || 15) - 1) / 365; }
+  function pct(y) { return Math.max(0, Math.min(100, (y - START) / (END - START) * 100)); }
+  function pips(n) { var h = ''; for (var i = 1; i <= 5; i++) h += '<span class="pip' + (i <= n ? ' on' : '') + '"></span>'; return h; }
+
+  var nowY = yf(AS_OF);
+  var board = {};
+
+  function track(c) {
+    var h = '<div class="band" style="left:' + pct(BAND[0]) + '%;width:' + (pct(BAND[1]) - pct(BAND[0])) + '%"></div>';
+    for (var q = Math.ceil(START * 4) / 4; q < END; q += 0.25) h += '<div class="' + (q % 1 === 0 ? 'yr' : 'qt') + '" style="left:' + pct(q) + '%"></div>';
+    h += '<div class="band-lbl" style="left:' + pct(BAND[0]) + '%">threat window →</div>';
+    if (c.ready) {
+      var r0 = pct(yf(c.ready.d));
+      h += '<div class="runway" style="left:' + pct(nowY) + '%;width:' + (r0 - pct(nowY)) + '%"></div>';
+      if (c.ready.e) h += '<div class="runway rng2" style="left:' + r0 + '%;width:' + (pct(yf(c.ready.e)) - r0) + '%"></div>';
+      h += '<div class="ready" title="Expected quantum-ready (team target)" style="left:' + (c.ready.e ? pct(yf(c.ready.e)) : r0) + '%"></div>';
+    } else {
+      h += '<div class="unknown"><span style="margin-left:calc(' + pct(nowY) + '% + 12px)">Unknown</span></div>';
+    }
+    h += '<div class="now" style="left:' + pct(nowY) + '%"></div>';
+    return '<div class="track' + (c.ready ? '' : ' is-unknown') + '" role="img" aria-label="' + esc(c.ready ? 'Expected quantum-ready: ' + c.target : 'Expected readiness unknown') + '">' + h + '</div>';
+  }
+
+  function scale() {
+    var h = '';
+    for (var y = Math.ceil(START); y < END; y++) h += '<span style="left:' + pct(y) + '%">' + y + '</span>';
+    return h;
+  }
+
+  function readyY(c) { return c.ready ? yf(c.ready.e || c.ready.d) : 9999; }
+  function render() {
+    // Soonest expected quantum readiness first; unknowns last, most progress first.
+    var list = CHAINS.slice().sort(function (a, b) { return readyY(a) - readyY(b) || b.stage - a.stage; });
+    $('rows').innerHTML = list.map(function (c) {
+      var b = board[c.s] || {};
+      var tk = b.ticker || c.s.toUpperCase();
+      return '<div class="row">' +
+        '<a class="c-chain" href="../#chain=' + c.s + '"><div class="ticker">' + esc(tk) + '</div><div class="name">' + esc(b.name || '') + '</div></a>' +
+        '<div class="c-stage"><div class="pips" aria-hidden="true">' + pips(c.stage) + '</div><div class="stage">' + STAGES[c.stage] + '</div>' +
+          '<div class="gate">Quantum gate: ' + c.gate + '</div></div>' +
+        '<div class="c-track">' + track(c) + '<div class="scale mscale" aria-hidden="true">' + scale() + '</div></div>' +
+        '<div class="c-target"><div class="tgt-main' + (c.ready ? '' : ' muted') + '">' + esc(c.target) + '</div><div class="short">' + esc(c.short) + '</div><details class="more"><summary>Details</summary><div class="why">' + esc(c.why) + '</div></details></div>' +
+        '</div>';
+    }).join('');
+  }
+
+  $('asof').textContent = new Date(AS_OF + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  $('scaleHead').innerHTML = scale();
+  $('stFull').textContent = CHAINS.filter(function (c) { return c.stage === 5; }).length;
+  $('stLive').textContent = CHAINS.filter(function (c) { return c.stage === 4; }).length;
+  $('stDated').textContent = CHAINS.filter(function (c) { return c.ready; }).length;
+  $('stUnk').textContent = CHAINS.filter(function (c) { return !c.ready; }).length;
+  for (var i = 0; i <= 5; i++) $('lp' + i).innerHTML = pips(i);
+  $('sources').innerHTML = Object.keys(SOURCES).map(function (k) {
+    var s = SOURCES[k];
+    return '<li><b>' + k.toUpperCase() + '</b>: ' + esc(s[0]) + ' ' + s.slice(1).map(function (u, j) { return '<a href="' + u + '" target="_blank" rel="noopener">[' + (j + 1) + ']</a>'; }).join(' ') + '</li>';
+  }).join('');
+
+
+  render();
+  fetch('../data/board.json').then(function (r) { return r.json(); }).then(function (d) {
+    (d.chains || []).forEach(function (c) { board[c.slug] = c; });
+    render();
+  }).catch(function () {});
+
+  function applyThemeMeta() {
+    var t = document.documentElement.getAttribute('data-theme');
+    var btn = $('themeToggle');
+    btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.title = btn.getAttribute('aria-label');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#0B1220' : '#F4F1E9');
+  }
+  $('themeToggle').addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('cs-theme', next); } catch (e) {}
+    applyThemeMeta();
+  });
+  applyThemeMeta();
+})();
+</script>
+</body>
+</html>
