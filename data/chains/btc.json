@@ -4,7 +4,7 @@
   "name": "Bitcoin",
   "cashtag": "$BTC",
   "scored_date": "2026-05 (TradFi) / 2026-07 (AI)",
-  "last_updated": "2026-11-30",
+  "last_updated": "2026-12-02",
   "executive_summary": "Bitcoin launched in 2009 as peer-to-peer electronic cash, and seventeen years later at the time of this scoring, that track record shows up in a TradFi score of 80: a fixed 21 million coin supply, deep access through ETFs and regulated custody, and more than 15 years of operation with a single exploited protocol bug, in 2010, reversed within hours. The AI score lands much lower at 54, because Bitcoin confirms transactions probabilistically rather than with an instant, guaranteed final settlement, and that's precisely the kind of certainty an autonomous agent needs before it can safely act on a payment. The 26-point gap between the two scores comes down to that one architectural choice: built for slow, battle-tested trust rather than machine-speed certainty.",
   "tradfi": {
     "score": 80,
@@ -81,7 +81,7 @@
     "Programmability: CTV (BIP-119) has an activation client but effectively zero miner signaling, and OP_CAT (BIP-347) is a finished specification with no activation plan. Activation of either would raise how programmable Bitcoin can be scored.",
     "Governance: an August 2026 soft fork pushed by a minority of node operators (BIP-110) failed with 2.5% miner signaling; its enforcing nodes split onto a chain that stalled after two blocks and later became a separate network, while the main chain was unaffected. A future contentious fork attempt with real miner or exchange support would be a re-check trigger.",
     "Lightning: public channel capacity has fallen from its late-2025 high, though published figures disagree widely because large exchange channels are increasingly private. A clear, sustained decline in Lightning payment volume, or further exploits of widely used Lightning software, would bear on Real-World Utility and Agent Tooling.",
-    "Stablecoins on Bitcoin: USDT on Lightning (via Taproot Assets) is reported live since about March 2026 with no published usage, and USDT on RGB is set to launch on-chain in late November 2026. Material circulating supply would strengthen Real-World Utility.",
+    "Stablecoins on Bitcoin: USDT on Lightning (via Taproot Assets) is reported live since about March 2026 with no published usage, and USDT on RGB, issued through Tether-backed Utexo, missed its November 28, 2026 public launch date and has no new date; Utexo's tools still default to its test network. Material circulating supply would strengthen Real-World Utility.",
     "There's no credible near-term path for Bitcoin to pass the fast-finality check. This isn't a maturity issue that more development time would fix; it's a fundamental result of how Bitcoin's proof-of-work settlement is designed."
   ],
   "tiles": {

@@ -4,7 +4,7 @@
   "name": "Sui",
   "cashtag": "$SUI",
   "scored_date": "2026-06",
-  "last_updated": "2026-11-30",
+  "last_updated": "2026-12-02",
   "executive_summary": "Sui's mainnet launched in May 2023, built around a design that lets many transactions process in parallel rather than one at a time. Its TradFi score of 72 is carried by strong regulatory standing, real-world stablecoin usage and an open validator base, and held back by thin fee revenue, falling daily users and a smaller developer and wallet ecosystem than earlier in 2026. The AI score of 74 sits well below the network's underlying strength, which scores an 86, because a May 2026 network halt triggered a reliability cool-down that eases by one point for each clean month.",
   "tradfi": {
     "score": 72,
@@ -82,7 +82,7 @@
     "Confidential transfers, which would let token amounts be hidden, have been in public beta on devnet since June 2026. Sui has said it plans a mainnet release in Q4 2026 but has not confirmed a date; a live mainnet launch would raise the Privacy & Confidentiality score.",
     "Validator geography: the latest available breakdown puts 24.8% of validators in the United States and 19.3% with a single hosting provider (Latitude.sh), but the tracker still counts 108 validators against 125 live. A fresh breakdown is needed; diversification away from the US would be the clearest path back toward a higher Decentralization score.",
     "The Sui Foundation runs a daily on-chain buyback funded by stablecoin yield, but the repurchased SUI is redistributed to ecosystem participants rather than burned, so it doesn't reduce circulating supply. At current scale (a few million dollars a year) it's immaterial to the Tokenomics & Supply score either way -- worth re-checking only if the program grows substantially or shifts toward actually burning the tokens it buys.",
-    "Two launches could raise the TradFi score once they show real use. Hashi, a system for using Bitcoin as collateral on Sui, went live on mainnet in November 2026 with only about 14 hBTC circulating at launch; its Bitcoin is held jointly by a committee of Sui validators and a separate guardian key, a custody design that needs its own review before any credit. USDC transfers in Samsung Wallet for US Galaxy users were promised for late October, then later in November, and were not live as of November 19, 2026.",
+    "Two launches could raise the TradFi score once they show real use. Hashi, a system for using Bitcoin as collateral on Sui, went live on mainnet in November 2026 with only about 14 hBTC circulating at launch; its Bitcoin is held jointly by a committee of Sui validators and a separate guardian key, a custody design that needs its own review before any credit. USDC transfers on Sui in Samsung Wallet went live on November 23, 2026 for verified US Galaxy users, after slipping from late October.",
     "Ecosystem contraction: daily active addresses, network fees and developer activity have all fallen through 2026, and the Phantom and Suiet wallets dropped Sui support. A sustained recovery in users and paid activity would lift On-Chain Health; further exits would weigh on Developer & Ecosystem."
   ],
   "tiles": {

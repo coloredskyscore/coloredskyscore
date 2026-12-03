@@ -4,7 +4,7 @@
   "name": "TRON",
   "cashtag": "$TRX",
   "scored_date": "2026-08",
-  "last_updated": "2026-11-30",
+  "last_updated": "2026-12-02",
   "executive_summary": "TRON's mainnet has been running since 2018, originally built around content and payments, and eight years later at the time of this scoring it functions mainly as a settlement rail for stablecoins, moving roughly $2 trillion in USDT in a single quarter. That volume drives an On-Chain Health score of 88, its strongest category, while a TradFi score of 64 reflects governance and concentration questions that haven't fully resolved, even as regulated US access has arrived. The AI score of 67 reflects a network with real but still-unproven agent infrastructure, including a shielded, privacy-preserving transfer option that technically works but that almost nobody appears to use.",
   "tradfi": {
     "score": 64,
@@ -67,7 +67,7 @@
       "TRON only partially passes our fast-finality check, but that check isn't what's limiting the score -- its category-by-category performance already sits below that check's ceiling. There's also no dated upgrade on TRON's roadmap that would fix its roughly one-minute settlement time.",
       "Security Posture scores 61, down one point in December 2026 for crypto agility. TRON's post-quantum signature work has chosen the lowest-security settings of lattice-based schemes (Falcon-512 and ML-DSA-44), the family whose long-term confidence was lowered by November 2026 research, and an account cannot switch signature schemes short of a network upgrade.",
       "Privacy & Confidentiality scores 53. Shielded transfers using zero-knowledge cryptography are live and working, but there's no data on how much they're actually used, and critically, this privacy option doesn't apply to USDT transfers, which make up effectively the entire chain's real activity.",
-      "Agent Tooling scores 68. TRON has a real, live set of tools for AI agents (branded Bank of AI, covering payments, identity, and a standard agent-connection interface) that launched in February 2026. The score is discounted because it's still only about six months old, comes from a single vendor rather than a broad ecosystem, and its low fees are currently subsidized rather than reflecting the network's normal cost structure.",
+      "Agent Tooling scores 68. TRON has a real, live set of tools for AI agents (branded Bank of AI, covering payments, identity, and a standard agent-connection interface) that launched in late February 2026. The score is discounted because it's still less than a year old, comes from a single vendor rather than a broad ecosystem, and its low fees are currently subsidized rather than reflecting the network's normal cost structure.",
       "Standards & Interoperability scores 66, up from 64. The GreatVoyage v4.8.2 upgrade's smart-contract features went live on mainnet in late August 2026, including built-in verification of the signature type used by device passkeys, which lets wallets and agents use hardware-backed keys without custom code.",
       "During an independent fact-check of this scoring, TRON's two scores moved in opposite directions: the TradFi figures were revised down and the AI figures were revised up, once additional verification was applied to each."
     ]
