@@ -83,7 +83,8 @@
     "Zenith, a planned layer for running Ethereum-style smart contracts on Canton, is still testnet-only; its mainnet launch keeps slipping and is now expected after a late-2026 Canton upgrade. If it goes live and is used, it would lift several AI categories.",
     "US access: 21Shares' TCAN holds about $7 million, Grayscale's proposed Canton trust has not launched, and there are no CFTC-regulated Canton Coin futures or a Coinbase listing. Wider access would strengthen TradFi Approved; a fund closing would weaken it.",
     "The SEC staff letter is conditional on Canton operating as described, with no central party controlling the network. A change in how the network is run, or a different view from the full Commission, would bear on the regulatory check.",
-    "Tokenomics: Canton Coin is burned for network traffic and minted as rewards, and minting currently exceeds burning, so supply is still growing. A universal-burn change (CIP-0129) approved in October 2026 is due to start in early 2027; its effect on the burn-to-mint balance is a Tokenomics & Supply watch point."
+    "Tokenomics: Canton Coin is burned for network traffic and minted as rewards, and minting currently exceeds burning, so supply is still growing. A universal-burn change (CIP-0129) approved in October 2026 is due to start in early 2027; its effect on the burn-to-mint balance is a Tokenomics & Supply watch point.",
+    "Post-quantum: ML-DSA signing is available in Canton behind an experimental flag, and Digital Asset said in August 2026 it intends to implement post-quantum algorithms over the next 6 to 12 months. Post-quantum signatures securing spending on mainnet would be the trigger for a full pass on quantum-computer readiness."
   ],
   "tiles": {
     "cheapest_tx_cost_usd": null,
