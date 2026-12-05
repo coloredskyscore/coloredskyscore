@@ -269,7 +269,7 @@
     <div><span class="k">THE THREAT WINDOW</span>
       <p>The shaded band starts in 2030 and runs off the right edge because the window extends to 2035: a November 2026 IOSCO report places a quantum computer able to break today's signatures around 2030 to 2035 and calls the timing highly uncertain, and NIST's draft transition plan deprecates today's signature schemes after 2030 and disallows them after 2035.</p></div>
     <div><span class="k">HOW THIS RELATES TO RATINGS</span>
-      <p>Each row shows the chain's Quantum Resistance gate from its TradFi rating. No chain passes it today. The gate caps a rating rather than setting it, so a Partial or Fail here usually isn't what holds a score down. This page is presentation data; nothing on it moves a rating.</p></div>
+      <p>Each row shows the chain's Quantum Resistance gate from its TradFi rating. Only NEAR passes it today. The gate caps a rating rather than setting it, so a Partial or Fail here usually isn't what holds a score down. This page is presentation data; nothing on it moves a rating.</p></div>
   </section>
 
   <section class="ladder">
@@ -300,7 +300,7 @@
 </footer>
 <script>
 (function () {
-  var AS_OF = '2026-12-03';
+  var AS_OF = '2026-12-05';
   var START = 2026.75, END = 2031; // axis: Oct 2026 to end of 2030; the threat window (2030-2035) starts inside it
   var BAND = [2030, 2035];
   var STAGES = ['No public plan', 'Research and proposals', 'Dated roadmap', 'Prototype or test network', 'Partly live on mainnet', 'Protected by default'];
@@ -311,6 +311,10 @@
       why: 'Winterwallet, a hash-based vault, is live but opt-in and upgradeable by an ordinary key. The expected date is March 31, 2027, when every holder can register a quantum-safe recovery key on mainnet. A later step, post-quantum signatures for validators, is targeted for the end of 2027.',
       m: [{ t: 'test', d: '2026-10-11', l: 'Post-quantum signatures running in a test cluster' }, { t: 'live', d: '2026-12-03', l: 'Winterwallet hash-based vault live (opt-in)' },
           { t: 'tgt', d: '2027-03-31', l: 'Post-quantum asset security on mainnet' }, { t: 'tgt', d: '2027-12', l: 'Post-quantum consensus on mainnet' }], src: 'sol' },
+    { s: 'near', short: 'Any named account can switch to a post-quantum key today; post-quantum consensus targeted for end of 2027.', stage: 4, gate: 'Pass', target: 'End of 2027', ready: { d: '2027-12-31' },
+      why: 'Since July 2026 (protocol version 86), any named account can add an ML-DSA-65 key and delete its classical keys in one transaction, without changing address. It is opt-in: new accounts still start with classical keys, and older implicit accounts cannot fully switch. Validator and consensus signatures are still classical; Near One targets post-quantum consensus by the end of 2027.',
+      m: [{ t: 'live', d: '2026-07-20', l: 'ML-DSA-65 account keys live (opt-in)' },
+          { t: 'tgt', d: '2027-12', l: 'Post-quantum consensus on mainnet' }], src: 'near' },
     { s: 'xlm', short: 'Live for smart-contract accounts; every account targeted by end of 2027.', stage: 4, gate: 'Partial', target: 'By end of 2027', ready: { d: '2027-12-31' },
       why: 'Smart-contract accounts can approve spending with ML-DSA since Protocol 30. Ordinary accounts, which hold most XLM, get quantum-safe signers in 2027.',
       m: [{ t: 'live', d: '2026-11-23', l: 'ML-DSA for contract accounts (Protocol 30)' }], src: 'xlm' },
@@ -369,6 +373,7 @@
   ];
 
   var SOURCES = {
+    near: ['NEAR, "Quantum-Safe NEAR: The Roadmap to Post-Quantum Security" (Aug 24, 2026)', 'https://www.near.org/blog/near-quantum-safe-roadmap'],
     sol: ['Solana Foundation, "Solana Is Going Post-Quantum" (Dec 3, 2026)', 'https://solana.com/news/solana-is-going-post-quantum'],
     xlm: ['Stellar Development Foundation, Quantum Preparedness Plan', 'https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan'],
     zec: ['Josh Swihart (Zcash Open Development Lab), Consensus 2026 remarks, reported by CoinDesk (May 8, 2026)', 'https://www.coindesk.com/tech/2026/05/08/zcash-to-roll-out-quantum-recoverable-wallets-within-a-month-go-quantum-proof-by-2027'],
