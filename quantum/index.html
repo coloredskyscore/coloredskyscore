@@ -137,7 +137,9 @@
   .more summary::-webkit-details-marker { display: none; }
   .more summary::after { content: ' +'; }
   .more[open] summary::after { content: ' −'; }
-  .disclaimer { font-size: 13.5px; color: var(--fg2); max-width: 560px; line-height: 1.5; }
+  .sigkey { display: block; margin-top: 8px; color: var(--fg3); }
+  .sigkey b { color: var(--fg2); font-weight: 600; }
+  .disclaimer { font-size: 13.5px; color: var(--fg2); max-width: 640px; line-height: 1.5; }
   .none { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding-left: 12px; white-space: nowrap; font-size: 12px; color: var(--fg4); font-family: var(--mono); pointer-events: none; }
   .scale { position: relative; height: 14px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; }
   .scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
@@ -249,7 +251,8 @@
   </section>
 
   <div class="bar">
-    <div class="disclaimer">Sorted by expected quantum readiness, soonest first. All expected readiness dates come from official sources: each chain's own team, foundation or lead developer, linked below.</div>
+    <div class="disclaimer">Sorted by expected quantum readiness, soonest first. All expected readiness dates come from official sources: each chain's own team, foundation or lead developer, linked below.
+      <span class="sigkey"><b>Signatures</b> shows which kind of post-quantum signature a chain uses or plans. <b>Hash-based</b> rests on the most conservative assumptions. <b>Lattice</b> is smaller and faster, but research in November 2026 lowered long-term confidence in it. <b>Hash-based + lattice</b> means the chain uses or plans both. <b>Not chosen yet</b> means no scheme has been picked. <a href="#caveats">More on this</a>.</span></div>
     <div class="legend" aria-hidden="true">
       <span><span class="lg-now"></span>Today</span>
       <span><span class="ready" style="position:static;margin:0;display:inline-block"></span>Expected quantum-ready (team's date)</span>
@@ -279,7 +282,7 @@
       <p>Each row shows the chain's Quantum Resistance gate from its TradFi rating. Only NEAR passes it today. The gate caps a rating rather than setting it, so a Partial or Fail here usually isn't what holds a score down. This page is presentation data; nothing on it moves a rating.</p></div>
   </section>
 
-  <section class="caveats">
+  <section class="caveats" id="caveats">
     <h2>WHAT THIS PAGE CAN'T TELL YOU</h2>
     <div><b>Whether a date will hold</b><p>Every expected date is the team's own, but targets slip, and one chain on this page has already missed one. ZEC's date comes from a conference remark reported in the press, not a written roadmap.</p></div>
     <div><b>Whether your coins are covered</b><p>"Ready" is each team's definition. Several plans are opt-in, so coins left in older addresses stay exposed until their owners move them.</p></div>
@@ -322,7 +325,7 @@
 
   // m: milestones. t: 'live' (mainnet), 'test' (test network / prototype), 'tgt' (team target). d: 'YYYY-MM' or 'YYYY-MM-DD'. e: range end for targets.
   var CHAINS = [
-    { s: 'sol', fam: 'Both', short: 'Opt-in vault live today; protection for all holders targeted for March 31, 2027.', stage: 4, gate: 'Partial', target: 'Mar 31, 2027', ready: { d: '2027-03-31' },
+    { s: 'sol', fam: 'Hash-based + lattice', short: 'Opt-in vault live today; protection for all holders targeted for March 31, 2027.', stage: 4, gate: 'Partial', target: 'Mar 31, 2027', ready: { d: '2027-03-31' },
       why: 'Winterwallet, a hash-based vault, is live but opt-in and upgradeable by an ordinary key. The expected date is March 31, 2027, when every holder can register a quantum-safe recovery key on mainnet. A later step, post-quantum signatures for validators, is targeted for the end of 2027.',
       m: [{ t: 'test', d: '2026-10-11', l: 'Post-quantum signatures running in a test cluster' }, { t: 'live', d: '2026-12-03', l: 'Winterwallet hash-based vault live (opt-in)' },
           { t: 'tgt', d: '2027-03-31', l: 'Post-quantum asset security on mainnet' }, { t: 'tgt', d: '2027-12', l: 'Post-quantum consensus on mainnet' }], src: 'sol' },
@@ -345,7 +348,7 @@
     { s: 'btc', fam: 'Not chosen yet', short: 'A costly emergency workaround exists; upgrade proposals have no timeline.', stage: 4, gate: 'Partial', target: 'Unknown',
       why: 'A hash-based way to spend works today as an emergency fallback (about $75-150 per spend, sent directly to a miner). Two draft proposals sketch the longer-term fix. BIP 360 would add an address type that keeps public keys hidden, protecting coins from attackers who have years to work on an exposed key, though it adds no post-quantum signatures itself. BIP 361 would phase out today\'s signatures in steps, starting about three years after it activates, once a separate post-quantum signature proposal exists. Both are drafts with no signature scheme chosen and no activation date.',
       m: [{ t: 'live', d: '2026-08', l: 'QSB emergency hash-based spend first mined' }], src: null },
-    { s: 'sui', fam: 'Both', short: 'Post-quantum accounts on testnet; mainnet targeted for Q1 2027.', stage: 3, gate: 'Partial', target: 'Q1 2027', ready: { d: '2027-03-31' },
+    { s: 'sui', fam: 'Hash-based + lattice', short: 'Post-quantum accounts on testnet; mainnet targeted for Q1 2027.', stage: 3, gate: 'Partial', target: 'Q1 2027', ready: { d: '2027-03-31' },
       why: 'ML-DSA-65 account signatures went live on testnet on November 24, 2026. Quantum-safe vaults are targeted for mainnet in 2026 and native accounts for Q1 2027.',
       m: [{ t: 'test', d: '2026-10-12', l: 'First post-quantum transaction on devnet' }, { t: 'test', d: '2026-11-24', l: 'ML-DSA-65 accounts on testnet' },
           { t: 'tgt', d: '2026-12', l: 'Quantum-safe vaults on mainnet' }], src: 'sui' },

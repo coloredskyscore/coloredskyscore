@@ -724,7 +724,8 @@ const LENSES = [
   { key: 'onchain', group: 'TradFi categories', label: 'On-Chain Health', kind: 'score', axis: 'tradfi', cat: 'on_chain_health' },
   { key: 'tokenomics', group: 'TradFi categories', label: 'Tokenomics & Supply', kind: 'score', axis: 'tradfi', cat: 'tokenomics_supply' },
   { key: 'decentralization', group: 'TradFi categories', label: 'Decentralization', kind: 'score', axis: 'tradfi', cat: 'decentralization' },
-  { key: 'quantum', group: 'Gates', label: 'Quantum Resistance', kind: 'gate', axis: 'tradfi', gate: 'quantum_resistance' },
+  { key: 'quantum', group: 'Gates', label: 'Quantum Resistance', kind: 'gate', axis: 'tradfi', gate: 'quantum_resistance',
+    link: { href: 'quantum/', text: 'When will each chain be quantum-ready? See the Quantum readiness timeline →' } },
   { key: 'cost', group: 'Extra data', label: 'Cheapest Tx Cost', kind: 'extra', field: 'cheapest_tx_cost_usd', noteField: 'cheapest_tx_cost_note', ascending: true, fmt: 'usd',
     desc: 'USD cost of one standard native transfer at the current floor fee. Cheapest first. Bars use a log scale because costs span several orders of magnitude.' },
   { key: 'yield', group: 'Extra data', label: 'Fee Yield (Price/Fee)', kind: 'extra', field: 'fee_yield_pct', noteField: 'fee_yield_note', ascending: false, fmt: 'pf',
@@ -970,6 +971,7 @@ async function renderLens() {
   const lens = LENSES.find((l) => l.key === state.lens) || LENSES[0];
   $('lensTitle').textContent = lens.label;
   $('lensDesc').textContent = lens.desc;
+  if (lens.link) $('lensDesc').insertAdjacentHTML('beforeend', ` <a class="ld-link" href="${lens.link.href}">${esc(lens.link.text)}</a>`);
   $('sortCtl').hidden = lens.kind !== 'both';
   $('sortCtl').querySelectorAll('button').forEach((b) => { const on = b.dataset.sort === state.sort; b.classList.toggle('current', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   updateLensUrl();
