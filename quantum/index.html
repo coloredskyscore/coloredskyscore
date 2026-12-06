@@ -252,7 +252,7 @@
 
   <div class="bar">
     <div class="disclaimer">Sorted by expected quantum readiness, soonest first. All expected readiness dates come from official sources: each chain's own team, foundation or lead developer, linked below.
-      <span class="sigkey"><b>Signatures</b> shows which kind of post-quantum signature a chain uses or plans. <b>Hash-based</b> rests on the most conservative assumptions. <b>Lattice</b> is smaller and faster, but research in November 2026 lowered long-term confidence in it. <b>Hash-based + lattice</b> means the chain uses or plans both. <b>Not chosen yet</b> means no scheme has been picked. <a href="#caveats">More on this</a>.</span></div>
+      <span class="sigkey"><b>Signatures</b> shows which kind of post-quantum signature a chain uses or plans. <b>Hash-based</b> relies only on hash functions, the same well-tested building block behind Bitcoin mining, so it's considered the safest bet, though its signatures are larger. <b>Lattice</b> is smaller and faster but relies on newer math, and research in November 2026 lowered long-term confidence in it. <b>Hash-based + lattice</b> means the chain uses or plans both. <b>Not chosen yet</b> means no scheme has been picked. <a href="#caveats">More on this</a>.</span></div>
     <div class="legend" aria-hidden="true">
       <span><span class="lg-now"></span>Today</span>
       <span><span class="ready" style="position:static;margin:0;display:inline-block"></span>Expected quantum-ready (team's date)</span>
@@ -286,7 +286,7 @@
     <h2>WHAT THIS PAGE CAN'T TELL YOU</h2>
     <div><b>Whether a date will hold</b><p>Every expected date is the team's own, but targets slip, and one chain on this page has already missed one. ZEC's date comes from a conference remark reported in the press, not a written roadmap.</p></div>
     <div><b>Whether your coins are covered</b><p>"Ready" is each team's definition. Several plans are opt-in, so coins left in older addresses stay exposed until their owners move them.</p></div>
-    <div><b>Whether the new cryptography will last</b><p>Post-quantum signatures come in families. Hash-based schemes rest on the most conservative assumptions. Lattice-based schemes are smaller and faster, but November 2026 research lowered long-term confidence in them. The "Signatures" line on each row shows which family a chain is using.</p></div>
+    <div><b>Whether the new cryptography will last</b><p>Post-quantum signatures come in families. Hash-based schemes rely only on hash functions, the same well-tested building block behind Bitcoin mining, so they're considered the safest bet, though their signatures are larger. Lattice-based schemes are smaller and faster but rely on newer math, and research in November 2026 lowered long-term confidence in them. The "Signatures" line on each row shows which family a chain is using.</p></div>
     <div><b>Whether today's keys hold until then</b><p>The threat window assumes today's signatures stay safe from ordinary computers until quantum ones arrive. Some commentary since the December 2026 NSA advisory suggests they may be weaker than thought; nothing has been published or confirmed.</p></div>
     <p class="cav-note">We report what is deployed and when. On whether the math is sound, we follow NIST, the NSA and published research.</p>
   </section>
