@@ -108,6 +108,7 @@
   .pip { width: 22px; height: 8px; border: 1px solid var(--line2); background: transparent; }
   .pip.on { background: var(--fill); border-color: var(--fill); }
   .stage { font-size: 14px; margin-top: 7px; }
+  .fam { color: var(--fg2); }
   .gate { font-family: var(--mono); font-size: 11.5px; color: var(--fg3); margin-top: 3px; }
 
   .track { position: relative; height: 34px; background: var(--track); border: 1px solid var(--line); }
@@ -151,6 +152,12 @@
   .notes .k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); }
   .notes p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--fg2); }
 
+  .caveats { padding: 32px 0; border-bottom: 1px solid var(--line2); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 36px; }
+  .caveats h2 { grid-column: 1 / -1; margin: 0 0 -8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); font-weight: 400; }
+  .caveats div { display: flex; flex-direction: column; gap: 8px; }
+  .caveats b { font-size: 15px; font-weight: 600; color: var(--fg); }
+  .caveats p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--fg2); }
+  .caveats .cav-note { grid-column: 1 / -1; color: var(--fg3); }
   .ladder { padding: 32px 0 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 36px; }
   .ladder h2 { grid-column: 1 / -1; margin: 0 0 -8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); font-weight: 400; }
   .ladder div { display: flex; flex-direction: column; gap: 8px; }
@@ -171,7 +178,7 @@
   @media (max-width: 1240px) { .wrap { padding: 0 40px; } .c-target { width: 210px; } }
   @media (max-width: 980px) {
     .nav .nav-link { display: none; }
-    .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; }
+    .notes, .caveats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; }
     .ladder { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .sources ul { columns: 1; }
     .row { flex-wrap: wrap; row-gap: 12px; }
@@ -199,7 +206,7 @@
     .c-chain { width: auto; flex: 0 0 64px; }
     .name { display: none; }
     .pip { width: 16px; }
-    .notes { grid-template-columns: minmax(0, 1fr); }
+    .notes, .caveats { grid-template-columns: minmax(0, 1fr); }
     .site-footer .wrap { flex-direction: column; align-items: flex-start; }
   }
 </style>
@@ -272,6 +279,14 @@
       <p>Each row shows the chain's Quantum Resistance gate from its TradFi rating. Only NEAR passes it today. The gate caps a rating rather than setting it, so a Partial or Fail here usually isn't what holds a score down. This page is presentation data; nothing on it moves a rating.</p></div>
   </section>
 
+  <section class="caveats">
+    <h2>WHAT THIS PAGE CAN'T TELL YOU</h2>
+    <div><b>Whether a date will hold</b><p>Every expected date is the team's own, but targets slip, and one chain on this page has already missed one. ZEC's date comes from a conference remark reported in the press, not a written roadmap.</p></div>
+    <div><b>Whether your coins are covered</b><p>"Ready" is each team's definition. Several plans are opt-in, so coins left in older addresses stay exposed until their owners move them.</p></div>
+    <div><b>Whether the new cryptography will last</b><p>Post-quantum signatures come in families. Hash-based schemes rest on the most conservative assumptions. Lattice-based schemes are smaller and faster, but November 2026 research lowered long-term confidence in them. The "Signatures" line on each row shows which family a chain is using.</p></div>
+    <div><b>Whether today's keys hold until then</b><p>The threat window assumes today's signatures stay safe from ordinary computers until quantum ones arrive. Some commentary since the December 2026 NSA advisory suggests they may be weaker than thought; nothing has been published or confirmed.</p></div>
+    <p class="cav-note">We report what is deployed and when. On whether the math is sound, we follow NIST, the NSA and published research.</p>
+  </section>
   <section class="ladder">
     <h2>THE PROGRESS STEPS (THE FIVE BARS)</h2>
     <div><b><span class="pips" id="lp0"></span>No public plan</b><p>The team has not said publicly how it would handle quantum risk.</p></div>
@@ -300,74 +315,74 @@
 </footer>
 <script>
 (function () {
-  var AS_OF = '2026-12-05';
+  var AS_OF = '2026-12-06';
   var START = 2026.75, END = 2031; // axis: Oct 2026 to end of 2030; the threat window (2030-2035) starts inside it
   var BAND = [2030, 2035];
   var STAGES = ['No public plan', 'Research and proposals', 'Dated roadmap', 'Prototype or test network', 'Partly live on mainnet', 'Protected by default'];
 
   // m: milestones. t: 'live' (mainnet), 'test' (test network / prototype), 'tgt' (team target). d: 'YYYY-MM' or 'YYYY-MM-DD'. e: range end for targets.
   var CHAINS = [
-    { s: 'sol', short: 'Opt-in vault live today; protection for all holders targeted for March 31, 2027.', stage: 4, gate: 'Partial', target: 'Mar 31, 2027', ready: { d: '2027-03-31' },
+    { s: 'sol', fam: 'Both', short: 'Opt-in vault live today; protection for all holders targeted for March 31, 2027.', stage: 4, gate: 'Partial', target: 'Mar 31, 2027', ready: { d: '2027-03-31' },
       why: 'Winterwallet, a hash-based vault, is live but opt-in and upgradeable by an ordinary key. The expected date is March 31, 2027, when every holder can register a quantum-safe recovery key on mainnet. A later step, post-quantum signatures for validators, is targeted for the end of 2027.',
       m: [{ t: 'test', d: '2026-10-11', l: 'Post-quantum signatures running in a test cluster' }, { t: 'live', d: '2026-12-03', l: 'Winterwallet hash-based vault live (opt-in)' },
           { t: 'tgt', d: '2027-03-31', l: 'Post-quantum asset security on mainnet' }, { t: 'tgt', d: '2027-12', l: 'Post-quantum consensus on mainnet' }], src: 'sol' },
-    { s: 'near', short: 'Any named account can switch to a post-quantum key today; post-quantum consensus targeted for end of 2027.', stage: 4, gate: 'Pass', target: 'End of 2027', ready: { d: '2027-12-31' },
+    { s: 'near', fam: 'Lattice', short: 'Any named account can switch to a post-quantum key today; post-quantum consensus targeted for end of 2027.', stage: 4, gate: 'Pass', target: 'End of 2027', ready: { d: '2027-12-31' },
       why: 'Since July 2026 (protocol version 86), any named account can add an ML-DSA-65 key and delete its classical keys in one transaction, without changing address. It is opt-in: new accounts still start with classical keys, and older implicit accounts cannot fully switch. Validator and consensus signatures are still classical; Near One targets post-quantum consensus by the end of 2027.',
       m: [{ t: 'live', d: '2026-07-20', l: 'ML-DSA-65 account keys live (opt-in)' },
           { t: 'tgt', d: '2027-12', l: 'Post-quantum consensus on mainnet' }], src: 'near' },
-    { s: 'xlm', short: 'Live for smart-contract accounts; every account targeted by end of 2027.', stage: 4, gate: 'Partial', target: 'By end of 2027', ready: { d: '2027-12-31' },
+    { s: 'xlm', fam: 'Lattice', short: 'Live for smart-contract accounts; every account targeted by end of 2027.', stage: 4, gate: 'Partial', target: 'By end of 2027', ready: { d: '2027-12-31' },
       why: 'Smart-contract accounts can approve spending with ML-DSA since Protocol 30. Ordinary accounts, which hold most XLM, get quantum-safe signers in 2027.',
       m: [{ t: 'live', d: '2026-11-23', l: 'ML-DSA for contract accounts (Protocol 30)' }], src: 'xlm' },
-    { s: 'zec', short: 'Counterfeiting already blocked; spending protection targeted for late 2027.', stage: 4, gate: 'Partial', target: 'Late 2027', ready: { d: '2027-11-08' },
+    { s: 'zec', fam: 'Not chosen yet', short: 'Counterfeiting already blocked; spending protection targeted for late 2027.', stage: 4, gate: 'Partial', target: 'Late 2027', ready: { d: '2027-11-08' },
       why: 'Since July 2026 a quantum computer could not counterfeit new ZEC, but the keys that authorize spending are still classical. Josh Swihart, CEO of Zcash Open Development Lab, said in May 2026 that Zcash aims to be fully post-quantum within 12 to 18 months.',
       m: [{ t: 'live', d: '2026-07-28', l: 'Counterfeiting protection live (not spending)' }], src: 'zec' },
-    { s: 'arc', short: 'Opt-in beta live for smart accounts; no date for everyone else.', stage: 4, gate: 'Partial', target: 'Unknown',
+    { s: 'arc', fam: 'Hash-based', short: 'Opt-in beta live for smart accounts; no date for everyone else.', stage: 4, gate: 'Partial', target: 'Unknown',
       why: 'A hash-based signature check (SLH-DSA) is live on mainnet as an opt-in beta for smart accounts. Ordinary transactions stay on classical signatures with no date to change.',
       m: [{ t: 'live', d: '2026-12-03', l: 'SLH-DSA opt-in beta live' }], src: null },
-    { s: 'bch', short: 'Opt-in vaults live but unaudited; no date for regular accounts.', stage: 4, gate: 'Partial', target: 'Unknown',
+    { s: 'bch', fam: 'Hash-based', short: 'Opt-in vaults live but unaudited; no date for regular accounts.', stage: 4, gate: 'Partial', target: 'Unknown',
       why: 'Quantumroot vaults have been usable on mainnet since May 2026, unaudited and barely used. A proposal for post-quantum signatures missed the 2027 upgrade and has no activation date.',
       m: [{ t: 'live', d: '2026-05-15', l: 'Quantumroot hash-based vaults (opt-in)' }], src: null },
-    { s: 'btc', short: 'A costly emergency workaround exists; upgrade proposals have no timeline.', stage: 4, gate: 'Partial', target: 'Unknown',
+    { s: 'btc', fam: 'Not chosen yet', short: 'A costly emergency workaround exists; upgrade proposals have no timeline.', stage: 4, gate: 'Partial', target: 'Unknown',
       why: 'A hash-based way to spend works today as an emergency fallback (about $75-150 per spend, sent directly to a miner). Two draft proposals sketch the longer-term fix. BIP 360 would add an address type that keeps public keys hidden, protecting coins from attackers who have years to work on an exposed key, though it adds no post-quantum signatures itself. BIP 361 would phase out today\'s signatures in steps, starting about three years after it activates, once a separate post-quantum signature proposal exists. Both are drafts with no signature scheme chosen and no activation date.',
       m: [{ t: 'live', d: '2026-08', l: 'QSB emergency hash-based spend first mined' }], src: null },
-    { s: 'sui', short: 'Post-quantum accounts on testnet; mainnet targeted for Q1 2027.', stage: 3, gate: 'Partial', target: 'Q1 2027', ready: { d: '2027-03-31' },
+    { s: 'sui', fam: 'Both', short: 'Post-quantum accounts on testnet; mainnet targeted for Q1 2027.', stage: 3, gate: 'Partial', target: 'Q1 2027', ready: { d: '2027-03-31' },
       why: 'ML-DSA-65 account signatures went live on testnet on November 24, 2026. Quantum-safe vaults are targeted for mainnet in 2026 and native accounts for Q1 2027.',
       m: [{ t: 'test', d: '2026-10-12', l: 'First post-quantum transaction on devnet' }, { t: 'test', d: '2026-11-24', l: 'ML-DSA-65 accounts on testnet' },
           { t: 'tgt', d: '2026-12', l: 'Quantum-safe vaults on mainnet' }], src: 'sui' },
-    { s: 'eth', short: 'Smart wallets can switch today; full transition targeted for December 2028.', stage: 3, gate: 'Partial', target: 'Dec 2028 (2029 deadline)', ready: { d: '2028-12-31', e: '2029-12-31' },
+    { s: 'eth', fam: 'Hash-based', short: 'Smart wallets can switch today; full transition targeted for December 2028.', stage: 3, gate: 'Partial', target: 'Dec 2028 (2029 deadline)', ready: { d: '2028-12-31', e: '2029-12-31' },
       why: 'Smart-contract wallets can already switch signature schemes. Foundation researchers target December 2028 for a full transition, with 2029 as the internal deadline and a timeline review in January.',
       m: [{ t: 'test', d: '2026-11-23', l: 'First post-quantum consensus devnet' }, ], src: 'eth' },
-    { s: 'cc', short: 'Post-quantum signing in testing; rollout planned within 6 to 12 months of August 2026.', stage: 3, gate: 'Partial', target: 'Feb–Aug 2027', ready: { d: '2027-02-26', e: '2027-08-26' },
+    { s: 'cc', fam: 'Lattice', short: 'Post-quantum signing in testing; rollout planned within 6 to 12 months of August 2026.', stage: 3, gate: 'Partial', target: 'Feb–Aug 2027', ready: { d: '2027-02-26', e: '2027-08-26' },
       why: 'ML-DSA signing is in Canton behind an experimental flag, and Canton\'s pluggable cryptography lets signature schemes change without a hard fork. Digital Asset said in August 2026 it intends to implement post-quantum algorithms over the next 6 to 12 months.',
       m: [{ t: 'test', d: '2026-08-26', l: 'ML-DSA signing behind an experimental flag' }, ], src: 'cc' },
-    { s: 'tron', short: 'Running on testnet; mainnet waits on an audit and a vote, with no date.', stage: 3, gate: 'Partial', target: 'Unknown',
+    { s: 'tron', fam: 'Lattice', short: 'Running on testnet; mainnet waits on an audit and a vote, with no date.', stage: 3, gate: 'Partial', target: 'Unknown',
       why: 'Falcon-512 and ML-DSA-44 signatures run on the Nile testnet. Mainnet needs a published audit and a validator vote; no date has been set.',
       m: [{ t: 'test', d: '2026-07', l: 'Post-quantum signatures on Nile testnet' }], src: null },
-    { s: 'bnb', short: 'Prototype tested; no plan for mainnet yet.', stage: 3, gate: 'Partial', target: 'Unknown',
+    { s: 'bnb', fam: 'Lattice', short: 'Prototype tested; no plan for mainnet yet.', stage: 3, gate: 'Partial', target: 'Unknown',
       why: 'A May 2026 prototype ran ML-DSA-44 signatures at about 40% lower throughput. No proposal or schedule for mainnet.',
       m: [{ t: 'test', d: '2026-05', l: 'ML-DSA-44 prototype stress test' }], src: null },
-    { s: 'xrp', short: 'Four-phase plan, nothing live yet; full transition targeted by 2028.', stage: 2, gate: 'Partial', target: 'By 2028', ready: { d: '2028-12-31' },
+    { s: 'xrp', fam: 'Lattice', short: 'Four-phase plan, nothing live yet; full transition targeted by 2028.', stage: 2, gate: 'Partial', target: 'By 2028', ready: { d: '2028-12-31' },
       why: 'A four-phase plan targets full post-quantum signatures no later than 2028, with hybrid signatures on a developer network in the second half of 2026. Nothing is live on a public network yet.',
       m: [{ t: 'tgt', d: '2026-12', l: 'Hybrid signatures on devnet (second half of 2026)' }], src: 'xrp' },
-    { s: 'mon', short: 'Roadmap and draft designs, no dates.', stage: 1, gate: 'Partial', target: 'Unknown',
+    { s: 'mon', fam: 'Not chosen yet', short: 'Roadmap and draft designs, no dates.', stage: 1, gate: 'Partial', target: 'Unknown',
       why: 'A post-quantum roadmap (September 2026), a draft for upgradeable account authentication, and consensus research. No dates and nothing on a network.',
       m: [], src: null },
-    { s: 'ada', short: 'Migration approach outlined, no dates.', stage: 1, gate: 'Partial', target: 'Unknown',
+    { s: 'ada', fam: 'Not chosen yet', short: 'Migration approach outlined, no dates.', stage: 1, gate: 'Partial', target: 'Unknown',
       why: 'Research and draft proposals; Charles Hoskinson outlined a migration approach on December 3, 2026 without a cutoff or activation date.',
       m: [], src: null },
-    { s: 'avax', short: 'Exploring options, no official roadmap.', stage: 1, gate: 'Partial', target: 'Unknown',
+    { s: 'avax', fam: 'Not chosen yet', short: 'Exploring options, no official roadmap.', stage: 1, gate: 'Partial', target: 'Unknown',
       why: 'A community proposal and an internal team exploring hash-based signatures. No official roadmap.',
       m: [], src: null },
-    { s: 'doge', short: 'One experiment in April 2026, no plan since.', stage: 1, gate: 'Partial', target: 'Unknown',
+    { s: 'doge', fam: 'Not chosen yet', short: 'One experiment in April 2026, no plan since.', stage: 1, gate: 'Partial', target: 'Unknown',
       why: 'One experimental Falcon-512 transaction on mainnet in April 2026, recorded as data rather than protecting funds. No plan since.',
       m: [], src: null },
-    { s: 'night', short: 'Research prototype only.', stage: 1, gate: 'Partial', target: 'Unknown',
+    { s: 'night', fam: 'Not chosen yet', short: 'Research prototype only.', stage: 1, gate: 'Partial', target: 'Unknown',
       why: 'All live cryptography is classical. Nightstream, a post-quantum proving system, is a research prototype.',
       m: [], src: null },
-    { s: 'hype', short: 'No public position on quantum risk.', stage: 0, gate: 'Fail', target: 'Unknown',
+    { s: 'hype', fam: 'Not chosen yet', short: 'No public position on quantum risk.', stage: 0, gate: 'Fail', target: 'Unknown',
       why: 'The team has not stated a position on quantum risk. A third-party opt-in vault exists on HyperEVM but does not change Hyperliquid itself.',
       m: [], src: null },
-    { s: 'ltc', short: 'No current plan.', stage: 0, gate: 'Fail', target: 'Unknown',
+    { s: 'ltc', fam: 'Not chosen yet', short: 'No current plan.', stage: 0, gate: 'Fail', target: 'Unknown',
       why: 'A 2019 proposal for the privacy layer was never finished and does not address stolen-key risk. No current plan.',
       m: [], src: null }
   ];
@@ -425,7 +440,7 @@
       return '<div class="row">' +
         '<a class="c-chain" href="../#chain=' + c.s + '"><div class="ticker">' + esc(tk) + '</div><div class="name">' + esc(b.name || '') + '</div></a>' +
         '<div class="c-stage"><div class="pips" aria-hidden="true">' + pips(c.stage) + '</div><div class="stage">' + STAGES[c.stage] + '</div>' +
-          '<div class="gate">Quantum gate: ' + c.gate + '</div></div>' +
+          '<div class="gate">Quantum gate: ' + c.gate + '</div><div class="gate">Signatures: <span class="fam">' + c.fam + '</span></div></div>' +
         '<div class="c-track">' + track(c) + '<div class="scale mscale" aria-hidden="true">' + scale() + '</div></div>' +
         '<div class="c-target"><div class="tgt-main' + (c.ready ? '' : ' muted') + '">' + esc(c.target) + '</div><div class="short">' + esc(c.short) + '</div><details class="more"><summary>Details</summary><div class="why">' + esc(c.why) + '</div></details></div>' +
         '</div>';
