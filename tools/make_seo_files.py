@@ -184,7 +184,7 @@ def jsonld(board):
                               {"@type": "DataDownload", "encodingFormat": "text/plain", "contentUrl": SITE + "/llms.txt"}]},
         ],
     }
-    return '<script type="application/ld+json">\n' + json.dumps(graph, indent=1, ensure_ascii=False).replace("</", "<\\/") + "\n</script>"
+    return '<script type="application/ld+json">\n' + json.dumps(graph, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "\n</script>"
 
 
 def static_table(board):
