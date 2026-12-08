@@ -4,11 +4,11 @@
   "name": "NEAR Protocol",
   "cashtag": "$NEAR",
   "scored_date": "2026-12",
-  "last_updated": "2026-12-05",
-  "executive_summary": "NEAR Protocol is a sharded proof-of-stake layer 1 with WebAssembly smart contracts, live since October 2020. Blocks arrive every 600 milliseconds and transactions finalize in about a second, at a fraction of a cent. Accounts are human-readable names that can hold several keys, and since July 2026 any account can switch to a post-quantum signature key and drop its classical one in a single transaction. Most economic activity now runs through NEAR Intents, a cross-chain swap and settlement system that has processed over $40 billion, while activity on NEAR itself is modest: about 79,000 daily active signers, roughly $100,000 a month in network fees, and a small DeFi base. Its strengths are speed, predictable fees, native account design and early post-quantum security. Its weaknesses are a single validator client, an opaque Foundation treasury, cross-contract calls that are not atomic, and agent identity tooling that is still early. The TradFi score lands at 55, Retail Grade, and the AI-agent score at 63, Experimental.",
+  "last_updated": "2026-12-08",
+  "executive_summary": "NEAR Protocol is a sharded proof-of-stake layer 1 with WebAssembly smart contracts, live since October 2020. Blocks arrive every 600 milliseconds and transactions finalize in about a second, at a fraction of a cent. Accounts are human-readable names that can hold several keys, and since July 2026 any account can switch to a post-quantum signature key and drop its classical one in a single transaction. Most economic activity now runs through NEAR Intents, a cross-chain swap and settlement system that has processed over $40 billion, while activity on NEAR itself is modest: about 79,000 daily active signers, roughly $100,000 a month in network fees, and a small DeFi base. Its strengths are speed, predictable fees, native account design and early post-quantum security. Its weaknesses are a single validator client, an opaque Foundation treasury, cross-contract calls that are not atomic, agent identity tooling that is still early, and cross-chain deposits into NEAR Intents that are mostly held by a single operator whose key arrangements are not disclosed. The TradFi score lands at 54, Retail Grade, and the AI-agent score at 63, Experimental.",
   "tradfi": {
-    "score": 55,
-    "raw_score": 54.83,
+    "score": 54,
+    "raw_score": 54.15,
     "tier_code": "RG",
     "gate_capped": false,
     "binding_cap": null,
@@ -20,10 +20,10 @@
     "categories": {
       "on_chain_health": 52,
       "tradfi_approved": 54,
-      "real_world_utility": 48,
+      "real_world_utility": 46,
       "tokenomics_supply": 58,
       "developer_ecosystem": 60,
-      "regulatory_risk": 70,
+      "regulatory_risk": 66,
       "privacy_confidentiality": 34,
       "decentralization": 50,
       "security_future_proofing": 73
@@ -34,6 +34,7 @@
       "The regulatory access check passes: the Bitwise NEAR ETF (NRR) has traded on NYSE Arca since September 29, 2026, CFTC-regulated NEAR futures have traded on Coinbase Derivatives since March 2026, and the 2023 SEC case against Coinbase that named NEAR was dismissed with prejudice in 2025. NEAR is not among the assets named in the March 2026 SEC-CFTC interpretive release.",
       "The security baseline check is partial. There is no protocol-level exploit on record in six years of operation, and an active bug bounty pays up to $1 million, but the only published independent audit of the core client dates from 2023, before stateless validation, 600-millisecond blocks, dynamic resharding and the post-quantum key scheme shipped.",
       "On-Chain Health scores 52. About 79,000 accounts sign transactions on a typical day and the network handles roughly 650,000 to 750,000 transactions daily, but network fees run near $100,000 a month and DeFi deposits are about $150 million. NEAR Intents, which settles cross-chain swaps through a contract on NEAR, processed about $10 billion in the third quarter of 2026.",
+      "Real-World Utility scores 46 and Regulatory & Risk scores 66. NEAR's one deep use case is cross-chain swaps through NEAR Intents, and most deposits into it are held by the Proof-of-Authority bridge, which Intents Technology operates from a single-key treasury address with no disclosed key arrangement, no proof of reserves and no independent audit. Its terms say a user's balance is not a deposit or a claim on the company, and the contracts can be paused, upgraded or used to lock accounts by a small set of admin keys.",
       "Tokenomics & Supply scores 58. Nearly all supply is unlocked and issuance is capped at 2.5% a year, with a ratified cut to 1.6% not yet in effect. The NEAR Foundation has not published a transparency report since July 2023 and last disclosed holding 305 million NEAR in January 2024; Intents revenue funds NEAR buybacks, but bought tokens are not necessarily burned. The 2025 issuance cut took effect through a client release after the token-holder vote missed its threshold.",
       "TradFi Approved scores 54. Access includes a US spot ETF of about $65 million, CFTC-regulated futures, European exchange-traded products, qualified custody at BitGo, Coinbase Custody and Fireblocks Trust, bank staking at AMINA, and a Nasdaq-listed NEAR treasury company. Tokenized real-world assets issued on NEAR itself total about $13 million.",
       "Privacy & Confidentiality scores 34. NEAR itself is a transparent ledger. Confidential Intents, about $140 million in deposits, runs on a separate private shard operated by a small permissioned validator set and bridged to NEAR, so it earns only limited credit here, and auditor view keys are not confirmed live.",
@@ -42,7 +43,7 @@
   },
   "ai": {
     "score": 63,
-    "raw_score": 63.43,
+    "raw_score": 63.19,
     "tier_code": "EX",
     "gate_capped": false,
     "binding_cap": null,
@@ -59,14 +60,14 @@
       "privacy_confidentiality": 35,
       "economic_predictability": 82,
       "agent_tooling": 66,
-      "standards_interoperability": 80,
+      "standards_interoperability": 77,
       "kya": 46
     },
     "categories_verified": true,
     "key_findings": [
       "Execution Layer scores 80. Blocks arrive every 600 milliseconds, measured finality is about 1.1 to 1.2 seconds (around 3.5 seconds through public RPC endpoints), and a transfer costs about $0.0001. The network has handled multi-million transaction days. The Deterministic Finality check is partial because finality is fast but not sub-second.",
       "Composability & Atomicity scores 42. Calls between contracts are asynchronous, so if a later step fails, earlier steps do not roll back; an agent must handle partial failure itself. Actions sent to one account in one transaction are atomic, and NEAR Intents settles many tokens atomically inside a single contract call.",
-      "Standards & Interoperability scores 80. Account abstraction is native: named accounts, multiple keys per account, keys limited to one contract and set methods, sponsored transactions, and gas keys with up to 1,024 parallel nonce lanes. Chain Signatures, an 11-of-17 threshold signing network running in secure hardware, lets a NEAR account sign on Bitcoin, Ethereum, Solana and 30-plus other chains.",
+      "Standards & Interoperability scores 77. Account abstraction is native: named accounts, multiple keys per account, keys limited to one contract and set methods, sponsored transactions, and gas keys with up to 1,024 parallel nonce lanes. Chain Signatures, an 11-of-17 threshold signing network running in secure hardware, lets a NEAR account sign on Bitcoin, Ethereum, Solana and 30-plus other chains. NEAR Intents' reach across 35-plus chains relies mostly on its Proof-of-Authority bridge, an operator-run custodial route whose treasury is a single-key address and whose signing setup is not disclosed; a gradual move of some tokens to the trust-minimized Omni Bridge is underway with no completion date.",
       "Economic Predictability scores 82. Gas has a fixed floor and moves at most 1% per block, only when blocks are more than half full, and unused gas is refunded. There is no priority fee, so an agent cannot pay more to speed up an urgent transaction, and block producers can see and order pending transactions.",
       "Security Posture scores 63. The protocol record is clean, the client is written in Rust, and an agent's own account can rotate to a post-quantum key natively. Limited keys cover only gas, not token spending, so an agent that moves tokens needs a full-access key or a guardrail contract. App-layer incidents include the October 2026 NEAR Intents exploit ($3.8 million, returned) and a November 2026 NEAR AI server breach that exposed data for about 100 users and 18 agents.",
       "Agent Tooling scores 66. NEAR AI Cloud private inference, the IronClaw agent runtime, the Shade Agents framework and an agent marketplace are live, but public usage is small and maintained integrations with mainstream agent frameworks were not found.",
@@ -74,7 +75,7 @@
       "KYA scores 46. There is no on-chain agent registry. Sub-accounts give an agent a name under its owner's account, Shade Agents verify secure-hardware attestations on chain, and limited keys can be revoked instantly, but there is no standard way to bind an agent to a verified owner."
     ]
   },
-  "divergence": -8,
+  "divergence": -9,
   "watch_items": [
     "SPICE, which would separate consensus from execution and allow single-block cross-shard transactions, is on the roadmap for early 2027. Atomic cross-contract execution going live would be a Composability & Atomicity re-credit.",
     "A published independent audit of the current core client, covering stateless validation, dynamic resharding and the post-quantum key scheme, would close the one missing criterion in the security baseline check.",
