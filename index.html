@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>coloredsky score™ · Credit ratings for the chains</title>
-<meta name="description" content="Independent blockchain ratings scored on documented fundamentals only. Every chain gets two separate ratings: institutional adoption (TradFi) and AI readiness. No hype, no price targets.">
+<title>coloredsky score™ · Crypto ratings on fundamentals, for TradFi and AI</title>
+<meta name="description" content="Independent crypto ratings scored on documented fundamentals only. Every blockchain gets two separate ratings: institutional adoption (TradFi) and AI agent readiness. No hype, no price targets.">
 <link rel="canonical" href="https://coloredskyscore.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="coloredsky score">
@@ -22,6 +22,10 @@
 <meta name="twitter:image" content="https://coloredskyscore.com/og_image.png">
 <meta name="theme-color" content="#0B1220">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<!-- SEO:JSONLD:BEGIN --><script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://coloredskyscore.com/#org","name":"coloredsky score","url":"https://coloredskyscore.com/","logo":"https://coloredskyscore.com/favicon.svg","sameAs":["https://x.com/thecoloredsky"]},{"@type":"WebSite","@id":"https://coloredskyscore.com/#site","name":"coloredsky score","url":"https://coloredskyscore.com/","publisher":{"@id":"https://coloredskyscore.com/#org"},"description":"Independent crypto ratings scored on documented fundamentals: a TradFi (institutional adoption) rating and an AI agent readiness rating for each blockchain."},{"@type":"Dataset","name":"coloredsky score blockchain ratings","description":"TradFi and AI readiness ratings (0-100, five tiers each) for 20 blockchains, scored on documented fundamentals with pass/partial/fail gates and nine categories per rating. No price targets.","url":"https://coloredskyscore.com/","creator":{"@id":"https://coloredskyscore.com/#org"},"dateModified":"2026-12-08","isAccessibleForFree":true,"keywords":["crypto ratings","blockchain ratings","crypto fundamentals","institutional adoption","AI agents","quantum readiness"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://coloredskyscore.com/data/board.json"},{"@type":"DataDownload","encodingFormat":"text/plain","contentUrl":"https://coloredskyscore.com/llms.txt"}]}]}
+</script><!-- SEO:JSONLD:END -->
 <script>
 /* Theme boot: runs before first paint so there is no flash. A visitor's own
    choice (stored by the header toggle) wins; otherwise follow the device's
@@ -290,6 +294,7 @@
   /* Hover colors only where a real pointer can hover. On a touchscreen a tap
      would otherwise leave the row stuck in its hover color. */
   @media (hover: hover) {
+    .foot-chains a:hover { color: var(--fg); }
     a:hover { color: var(--fg); }
     .brand:hover { color: var(--fg); }
     .icon-btn:hover { color: var(--fg); border-color: var(--accent); }
@@ -324,6 +329,14 @@
   .tkey-more { font-size: 13px; align-self: flex-start; }
   .site-footer .wrap { padding-top: 28px; padding-bottom: 40px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: var(--mono); font-size: 12px; color: var(--fg3); flex-wrap: wrap; }
   .site-footer .links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .site-footer .foot-chains-wrap { padding-top: 0; }
+  .foot-chains { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .foot-chains span { color: var(--fg3); }
+  .foot-chains a { color: var(--fg3); text-decoration: none; }
+  .seo-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .seo-table caption { text-align: left; padding: 8px 0; font-family: var(--mono); font-size: 12px; color: var(--fg3); }
+  .seo-table th, .seo-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  .seo-table a { color: inherit; }
 
   /* ---------- Chain view ---------- */
   .crumbs { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
@@ -552,7 +565,7 @@
       <div class="hero-copy">
         <span class="kicker">Credit ratings for the chains</span>
         <h1>Where each chain stands with institutional adoption and AI readiness.</h1>
-        <p>Every chain gets two independent ratings on a 0–100 scale. Across is institutional adoption (TradFi). Up is readiness for autonomous AI agents. The farther a chain sits from the diagonal, the more its two ratings disagree.</p>
+        <p>Every chain gets two independent crypto ratings on a 0–100 scale, scored on fundamentals. Across is institutional adoption (TradFi). Up is readiness for autonomous AI agents. The farther a chain sits from the diagonal, the more its two ratings disagree.</p>
       </div>
       <div class="hero-stats">
         <div><b id="statCount">–</b><span class="label">Chains rated</span></div>
@@ -607,7 +620,7 @@
               <button type="button" data-sort="split">Split</button>
             </div>
           </div>
-          <div id="lensBody"></div>
+          <div id="lensBody"><!-- SEO:TABLE:BEGIN --><table class="seo-table"><caption>Current crypto ratings, ranked by TradFi rating</caption><thead><tr><th>Chain</th><th>TradFi rating</th><th>AI readiness rating</th></tr></thead><tbody><tr><td><a href="/eth/">Ethereum</a> <span class="tag">$ETH</span></td><td>80 Institutional Grade</td><td>74 Integration Ready</td></tr><tr><td><a href="/btc/">Bitcoin</a> <span class="tag">$BTC</span></td><td>80 Institutional Grade</td><td>54 Prototype Only</td></tr><tr><td><a href="/sol/">Solana</a> <span class="tag">$SOL</span></td><td>77 Emerging Institutional</td><td>79 Integration Ready</td></tr><tr><td><a href="/sui/">Sui</a> <span class="tag">$SUI</span></td><td>72 Emerging Institutional</td><td>75 Integration Ready</td></tr><tr><td><a href="/xrp/">XRP Ledger</a> <span class="tag">$XRP</span></td><td>71 Emerging Institutional</td><td>65 Experimental</td></tr><tr><td><a href="/cc/">Canton</a> <span class="tag">$CC</span></td><td>70 Emerging Institutional</td><td>75 Integration Ready</td></tr><tr><td><a href="/bnb/">BNB Chain</a> <span class="tag">$BNB</span></td><td>69 Emerging Institutional</td><td>69 Experimental</td></tr><tr><td><a href="/xlm/">Stellar</a> <span class="tag">$XLM</span></td><td>65 Emerging Institutional</td><td>65 Experimental</td></tr><tr><td><a href="/tron/">TRON</a> <span class="tag">$TRX</span></td><td>64 Emerging Institutional</td><td>67 Experimental</td></tr><tr><td><a href="/avax/">Avalanche</a> <span class="tag">$AVAX</span></td><td>60 Emerging Institutional</td><td>60 Experimental</td></tr><tr><td><a href="/hype/">Hyperliquid</a> <span class="tag">$HYPE</span></td><td>58 Retail Grade</td><td>64 Experimental</td></tr><tr><td><a href="/ada/">Cardano</a> <span class="tag">$ADA</span></td><td>55 Retail Grade</td><td>54 Prototype Only</td></tr><tr><td><a href="/near/">NEAR Protocol</a> <span class="tag">$NEAR</span></td><td>54 Retail Grade</td><td>63 Experimental</td></tr><tr><td><a href="/zec/">Zcash</a> <span class="tag">$ZEC</span></td><td>54 Retail Grade</td><td>42 Prototype Only</td></tr><tr><td><a href="/mon/">Monad</a> <span class="tag">$MON</span></td><td>50 Retail Grade</td><td>73 Integration Ready</td></tr><tr><td><a href="/bch/">Bitcoin Cash</a> <span class="tag">$BCH</span></td><td>44 Retail Grade</td><td>41 Prototype Only</td></tr><tr><td><a href="/ltc/">Litecoin</a> <span class="tag">$LTC</span></td><td>44 Retail Grade</td><td>30 Not Viable</td></tr><tr><td><a href="/night/">Midnight</a> <span class="tag">$NIGHT</span></td><td>40 Retail Grade</td><td>49 Prototype Only</td></tr><tr><td><a href="/arc/">Arc</a> <span class="tag">$ARC</span></td><td>39 Speculative</td><td>46 Prototype Only</td></tr><tr><td><a href="/doge/">Dogecoin</a> <span class="tag">$DOGE</span></td><td>39 Speculative</td><td>36 Not Viable</td></tr></tbody></table><!-- SEO:TABLE:END --></div>
         </div>
       </div>
     </section>
@@ -649,6 +662,7 @@
       <span>© 2026 coloredsky score™</span>
     </span>
   </div>
+  <div class="wrap foot-chains-wrap"><!-- SEO:FOOTER:BEGIN --><nav class="foot-chains" aria-label="Rated chains"><span>Rated chains</span> <a href="/arc/">Arc</a> <a href="/avax/">Avalanche</a> <a href="/btc/">Bitcoin</a> <a href="/bch/">Bitcoin Cash</a> <a href="/bnb/">BNB Chain</a> <a href="/cc/">Canton</a> <a href="/ada/">Cardano</a> <a href="/doge/">Dogecoin</a> <a href="/eth/">Ethereum</a> <a href="/hype/">Hyperliquid</a> <a href="/ltc/">Litecoin</a> <a href="/night/">Midnight</a> <a href="/mon/">Monad</a> <a href="/near/">NEAR Protocol</a> <a href="/sol/">Solana</a> <a href="/xlm/">Stellar</a> <a href="/sui/">Sui</a> <a href="/tron/">TRON</a> <a href="/xrp/">XRP Ledger</a> <a href="/zec/">Zcash</a></nav><!-- SEO:FOOTER:END --></div>
 </footer>
 
 <script>
