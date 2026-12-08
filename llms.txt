@@ -2,7 +2,7 @@
 
 > Independent crypto ratings scored on documented fundamentals only. Every blockchain gets two separate 0-100 ratings that are never blended: institutional adoption (TradFi) and readiness for autonomous AI agents (AI). No hype, no price targets, not financial advice.
 
-Created by @thecoloredsky on X. 20 chains rated. Ratings last changed 2026-12-05. TradFi framework v2.0, AI framework v1.1.
+Created by @thecoloredsky on X. 20 chains rated. Ratings last changed 2026-12-08. TradFi framework v2.0, AI framework v1.1.
 
 ## How the ratings work
 
@@ -28,8 +28,8 @@ Created by @thecoloredsky on X. 20 chains rated. Ratings last changed 2026-12-05
 | TRON ($TRX) | 64 Emerging Institutional | 67 Experimental | -3 | https://coloredskyscore.com/tron/ |
 | Avalanche ($AVAX) | 60 Emerging Institutional | 60 Experimental | +0 | https://coloredskyscore.com/avax/ |
 | Hyperliquid ($HYPE) | 58 Retail Grade | 64 Experimental | -6 | https://coloredskyscore.com/hype/ |
-| NEAR Protocol ($NEAR) | 55 Retail Grade | 63 Experimental | -8 | https://coloredskyscore.com/near/ |
 | Cardano ($ADA) | 55 Retail Grade | 54 Prototype Only (gate-capped) | +1 | https://coloredskyscore.com/ada/ |
+| NEAR Protocol ($NEAR) | 54 Retail Grade | 63 Experimental | -9 | https://coloredskyscore.com/near/ |
 | Zcash ($ZEC) | 54 Retail Grade | 42 Prototype Only | +12 | https://coloredskyscore.com/zec/ |
 | Monad ($MON) | 50 Retail Grade | 73 Integration Ready | -23 | https://coloredskyscore.com/mon/ |
 | Bitcoin Cash ($BCH) | 44 Retail Grade | 41 Prototype Only | +3 | https://coloredskyscore.com/bch/ |
