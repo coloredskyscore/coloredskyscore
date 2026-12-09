@@ -2,7 +2,7 @@
   "_schema_notes": "Loaded on every page visit. last_updated = date the rating last changed (drives Recent rating actions); last_reviewed = date the chain was last reviewed, rating changed or not. Keep this file NUMBERS AND SHORT STRINGS ONLY -- no reasoning prose, no long findings lists. That content lives in /data/chains/<slug>.json and is fetched only when a chain's panel is opened. detail_url uses the stable slug, not the ticker -- tickers can change (rebrands, symbol reuse) but the slug and its file never do.",
   "meta": {
     "site": "coloredskyscore.com",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-09",
     "chains_scored": 20,
     "tradfi_framework_version": "v2.0",
     "ai_framework_version": "v1.1"
@@ -63,8 +63,8 @@
       "ai_capped": true,
       "divergence": -3,
       "scored_date": "2026-06",
-      "last_updated": "2026-12-03",
-      "last_reviewed": "2026-12-03"
+      "last_updated": "2026-12-09",
+      "last_reviewed": "2026-12-09"
     },
     {
       "slug": "eth",

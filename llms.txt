@@ -2,7 +2,7 @@
 
 > Independent crypto ratings scored on documented fundamentals only. Every blockchain gets two separate 0-100 ratings that are never blended: institutional adoption (TradFi) and readiness for autonomous AI agents (AI). No hype, no price targets, not financial advice.
 
-Created by @thecoloredsky on X. 20 chains rated. Ratings last changed 2026-12-08. TradFi framework v2.0, AI framework v1.1.
+Created by @thecoloredsky on X. 20 chains rated. Ratings last changed 2026-12-09. TradFi framework v2.0, AI framework v1.1.
 
 ## How the ratings work
 
