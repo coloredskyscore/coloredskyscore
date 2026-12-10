@@ -803,9 +803,9 @@ Page: https://coloredskyscore.com/doge/
 
 - TradFi rating: 39 (Speculative)
 - AI readiness rating: 36 (Not Viable)
-- Split: +3. Last rating change: 2026-11-21.
+- Split: +3. Last rating change: 2026-12-12.
 
-TradFi gates: Quantum Resistance partial; Regulatory Clarity pass; Security Posture fail.
+TradFi gates: Quantum Resistance partial; Regulatory Clarity pass; Security Posture partial.
 AI gates: Deterministic Finality fail; Programmability Tier partial; Operational Reliability pass.
 
 Dogecoin launched in 2013, originally as a joke built on an earlier proof-of-work design, and more than a decade later at the time of this scoring it functions as a payments and tipping culture asset with no company or foundation behind it. That structure cuts both ways: Regulatory & Risk scores 82, since there's no issuer to bring an enforcement action against, while Developer & Ecosystem scores just 20, since there's also no issuer funding ongoing development. Faster block times than its predecessor don't translate into faster real-world settlement either, since major exchanges still require 40-60 confirmations before crediting a deposit, and mining power is concentrated enough -- the top two pools already control more than half the network -- that Decentralization, now the network's single weakest category, has fallen below even Developer & Ecosystem.
@@ -825,7 +825,7 @@ AI key findings:
 
 Watch items:
 - Institutional access: the two remaining US spot Dogecoin ETFs hold about $8.5 million combined and have seen no flows since mid-October 2026. Another fund closing would weigh further on TradFi Approved; sustained inflows, a new fund, or a new public company holding DOGE would be reason to revisit it upward. A one-point move in TradFi Approved decides whether Dogecoin publishes 39 or 40.
-- On December 12, 2026, Dogecoin will reach two full years since its last major security incident (an event known as DogeReaper), which makes its security check eligible to move from a fail to a partial pass. That change wouldn't move the published score by itself, since both outcomes allow the same ceiling.
+- Dogecoin's security check moved from a fail to a partial pass on December 12, 2026, two full years after its last major security incident (an event known as DogeReaper), with no new incident since. It stays partial because no independent review covers the current Dogecoin Core release, 1.14.9. A full pass would need a published, scoped review of the code the network actually runs, and DogeReaper fully ages out of the check on December 12, 2029. Partial and fail allow the same ceiling of 70, far above Dogecoin's score, so the published rating did not change.
 - Development: Dogecoin Core's latest release is still 1.14.9 from December 2024, the long-time release manager has been absent for months, and no next release has a target date. A new release with security fixes, a published audit, or a funded bug bounty would strengthen both Developer & Ecosystem and the security picture.
 - DogeOS, an Ethereum-compatible layer that uses DOGE for fees, has run a public testnet since September 30, 2026. It relies on its own validators and a permissioned sequencer rather than Dogecoin's own security, so it would be evaluated separately rather than credited to Dogecoin's score.
 - If the CLARITY Act passes, Dogecoin's regulatory classification would move from agency guidance to statute, removing some remaining uncertainty in Regulatory & Risk. The bill failed a Senate procedural vote in September 2026 and is likely to expire with the current Congress.
