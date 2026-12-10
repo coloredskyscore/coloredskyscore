@@ -1,0 +1,49 @@
+# coloredsky score
+
+> Independent crypto ratings scored on documented fundamentals only. Every blockchain gets two separate 0-100 ratings that are never blended: institutional adoption (TradFi) and readiness for autonomous AI agents (AI). No hype, no price targets, not financial advice.
+
+Created by @thecoloredsky on X. 20 chains rated. Ratings last changed 2026-12-09. TradFi framework v2.0, AI framework v1.1.
+
+## How the ratings work
+
+- TradFi asks whether an institution can hold and use the asset today. AI asks whether an autonomous agent can safely transact on the chain today.
+- Each rating has three pass/partial/fail gates (TradFi: Quantum Resistance, Regulatory Clarity, Security Posture; AI: Deterministic Finality, Programmability Tier, Operational Reliability). A partial or failed gate caps the rating; "gate-capped" means the chain would rate higher without that cap.
+- Each rating then scores nine categories. Only features live on mainnet today count; testnet features, roadmaps, price and sentiment earn nothing.
+- TradFi tiers: Institutional Grade 80+, Emerging Institutional 60+, Retail Grade 40+, Speculative 20+, High Risk below 20.
+- AI tiers: Production Grade 80+, Integration Ready 70+, Experimental 55+, Prototype Only 40+, Not Viable below 40.
+- The split (TradFi minus AI) shows where the two ratings disagree.
+
+## Current ratings
+
+| Chain | TradFi rating | AI readiness rating | Split (TradFi minus AI) | Page |
+|---|---|---|---|---|
+| Ethereum ($ETH) | 80 Institutional Grade | 74 Integration Ready | +6 | https://coloredskyscore.com/eth/ |
+| Bitcoin ($BTC) | 80 Institutional Grade | 54 Prototype Only (gate-capped) | +26 | https://coloredskyscore.com/btc/ |
+| Solana ($SOL) | 77 Emerging Institutional | 79 Integration Ready | -2 | https://coloredskyscore.com/sol/ |
+| Sui ($SUI) | 72 Emerging Institutional | 75 Integration Ready (gate-capped) | -3 | https://coloredskyscore.com/sui/ |
+| XRP Ledger ($XRP) | 71 Emerging Institutional | 65 Experimental (gate-capped) | +6 | https://coloredskyscore.com/xrp/ |
+| Canton ($CC) | 70 Emerging Institutional (gate-capped) | 75 Integration Ready (gate-capped) | -5 | https://coloredskyscore.com/cc/ |
+| BNB Chain ($BNB) | 69 Emerging Institutional | 69 Experimental | +0 | https://coloredskyscore.com/bnb/ |
+| Stellar ($XLM) | 65 Emerging Institutional (gate-capped) | 65 Experimental | +0 | https://coloredskyscore.com/xlm/ |
+| TRON ($TRX) | 64 Emerging Institutional | 67 Experimental | -3 | https://coloredskyscore.com/tron/ |
+| Avalanche ($AVAX) | 60 Emerging Institutional | 60 Experimental | +0 | https://coloredskyscore.com/avax/ |
+| Hyperliquid ($HYPE) | 58 Retail Grade | 64 Experimental | -6 | https://coloredskyscore.com/hype/ |
+| Cardano ($ADA) | 55 Retail Grade | 54 Prototype Only (gate-capped) | +1 | https://coloredskyscore.com/ada/ |
+| NEAR Protocol ($NEAR) | 54 Retail Grade | 63 Experimental | -9 | https://coloredskyscore.com/near/ |
+| Zcash ($ZEC) | 54 Retail Grade | 42 Prototype Only | +12 | https://coloredskyscore.com/zec/ |
+| Monad ($MON) | 50 Retail Grade | 73 Integration Ready | -23 | https://coloredskyscore.com/mon/ |
+| Bitcoin Cash ($BCH) | 44 Retail Grade | 41 Prototype Only | +3 | https://coloredskyscore.com/bch/ |
+| Litecoin ($LTC) | 44 Retail Grade | 30 Not Viable | +14 | https://coloredskyscore.com/ltc/ |
+| Midnight ($NIGHT) | 40 Retail Grade | 49 Prototype Only | -9 | https://coloredskyscore.com/night/ |
+| Arc ($ARC) | 39 Speculative | 46 Prototype Only | -7 | https://coloredskyscore.com/arc/ |
+| Dogecoin ($DOGE) | 39 Speculative | 36 Not Viable | +3 | https://coloredskyscore.com/doge/ |
+
+## Pages
+
+- [Home: map and rankings](https://coloredskyscore.com/): every rated chain on a TradFi x AI map, ranked by several lenses
+- [How ratings work](https://coloredskyscore.com/ratings.html): tiers, gates and what each category measures
+- [Project constitution](https://coloredskyscore.com/constitution.html): mission, principles and how methodology changes are decided
+- [Quantum readiness](https://coloredskyscore.com/quantum/): where each rated chain stands on post-quantum security and the dates teams have published
+- [Live](https://coloredskyscore.com/live/): each chain's block heartbeat on one clock (presentation data, not part of any rating)
+- [Ratings data (JSON)](https://coloredskyscore.com/data/board.json): machine-readable board; per-chain detail at https://coloredskyscore.com/data/chains/<slug>.json
+- [Full text for LLMs](https://coloredskyscore.com/llms-full.txt): this file plus every chain's summary, key findings and watch items
