@@ -1177,7 +1177,8 @@ async function renderChain(slug) {
   const tr = {}; axes.forEach((a) => { tr[a] = tierOf(a, d[a].tier_code); });
   const url = `coloredskyscore.com/${slug}`;
   const shareText = `${d.name} ${d.cashtag} on coloredsky score: TradFi ${d.tradfi.score} (${tr.tradfi.t.name}), AI ${d.ai.score} (${tr.ai.t.name}). #coloredskyscore`;
-  const xHref = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent('https://' + url)}`;
+  const shareUrl = `https://${url}/#open`; // static page (OG card for X) that forwards browsers to this view
+  const xHref = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
   const v = BOARD.meta || {};
      const brow = BOARD.chains.find((c) => c.slug === slug) || {};
   const reviewed = [d.last_updated || '', brow.last_reviewed || ''].sort().pop();
@@ -1271,7 +1272,7 @@ async function renderChain(slug) {
       </div>
     </section>`;
 
-  $('chainCopy').addEventListener('click', () => copyText('https://' + url, $('chainCopy')));
+  $('chainCopy').addEventListener('click', () => copyText(shareUrl, $('chainCopy')));
   loadChainLive(slug);
   inner.querySelectorAll('.gate-line').forEach((line) => {
     const desc = line.nextElementSibling;
