@@ -2,8 +2,8 @@
   "_schema_notes": "Loaded on every page visit. last_updated = date the rating last changed (drives Recent rating actions); last_reviewed = date the chain was last reviewed, rating changed or not. Keep this file NUMBERS AND SHORT STRINGS ONLY -- no reasoning prose, no long findings lists. That content lives in /data/chains/<slug>.json and is fetched only when a chain's panel is opened. detail_url uses the stable slug, not the ticker -- tickers can change (rebrands, symbol reuse) but the slug and its file never do.",
   "meta": {
     "site": "coloredskyscore.com",
-    "last_updated": "2026-11-30",
-    "chains_scored": 19,
+    "last_updated": "2026-12-09",
+    "chains_scored": 20,
     "tradfi_framework_version": "v2.0",
     "ai_framework_version": "v1.1"
   },
@@ -58,13 +58,13 @@
       "tradfi_score": 72,
       "tradfi_tier": "EI",
       "tradfi_capped": false,
-      "ai_score": 74,
+      "ai_score": 75,
       "ai_tier": "IR",
       "ai_capped": true,
-      "divergence": -2,
+      "divergence": -3,
       "scored_date": "2026-06",
-      "last_updated": "2026-11-30",
-      "last_reviewed": "2026-11-30"
+      "last_updated": "2026-12-09",
+      "last_reviewed": "2026-12-09"
     },
     {
       "slug": "eth",
@@ -81,7 +81,7 @@
       "divergence": 6,
       "scored_date": "2026-06",
       "last_updated": "2026-11-30",
-      "last_reviewed": "2026-11-30"
+      "last_reviewed": "2026-12-02"
     },
     {
       "slug": "sol",
@@ -97,8 +97,8 @@
       "ai_capped": false,
       "divergence": -2,
       "scored_date": "2026-06",
-      "last_updated": "2026-11-19",
-      "last_reviewed": "2026-11-30"
+      "last_updated": "2026-12-03",
+      "last_reviewed": "2026-12-03"
     },
     {
       "slug": "btc",
@@ -160,13 +160,13 @@
       "tradfi_score": 69,
       "tradfi_tier": "EI",
       "tradfi_capped": false,
-      "ai_score": 68,
+      "ai_score": 69,
       "ai_tier": "EX",
       "ai_capped": false,
-      "divergence": 1,
+      "divergence": 0,
       "scored_date": "2026-07",
-      "last_updated": "2026-11-30",
-      "last_reviewed": "2026-11-30"
+      "last_updated": "2026-12-02",
+      "last_reviewed": "2026-12-02"
     },
     {
       "slug": "hype",
@@ -183,7 +183,7 @@
       "divergence": -6,
       "scored_date": "2026-07",
       "last_updated": "2026-11-30",
-      "last_reviewed": "2026-11-30"
+      "last_reviewed": "2026-12-02"
     },
     {
       "slug": "avax",
@@ -200,7 +200,7 @@
       "divergence": 0,
       "scored_date": "2026-08",
       "last_updated": "2026-11-30",
-      "last_reviewed": "2026-11-30"
+      "last_reviewed": "2026-12-02"
     },
     {
       "slug": "mon",
@@ -211,13 +211,13 @@
       "tradfi_score": 50,
       "tradfi_tier": "RG",
       "tradfi_capped": false,
-      "ai_score": 72,
+      "ai_score": 73,
       "ai_tier": "IR",
       "ai_capped": false,
-      "divergence": -22,
+      "divergence": -23,
       "scored_date": "2026-07",
-      "last_updated": "2026-11-30",
-      "last_reviewed": "2026-11-30"
+      "last_updated": "2026-12-02",
+      "last_reviewed": "2026-12-03"
     },
     {
       "slug": "tron",
@@ -234,7 +234,7 @@
       "divergence": -3,
       "scored_date": "2026-08",
       "last_updated": "2026-11-30",
-      "last_reviewed": "2026-11-30"
+      "last_reviewed": "2026-12-02"
     },
     {
       "slug": "ada",
@@ -302,7 +302,7 @@
       "divergence": 0,
       "scored_date": "2026-08",
       "last_updated": "2026-11-30",
-      "last_reviewed": "2026-11-30"
+      "last_reviewed": "2026-12-02"
     },
     {
       "slug": "bch",
@@ -319,7 +319,7 @@
       "divergence": 3,
       "scored_date": "2026-09",
       "last_updated": "2026-11-30",
-      "last_reviewed": "2026-11-30"
+      "last_reviewed": "2026-12-02"
     },
     {
       "slug": "arc",
@@ -330,13 +330,13 @@
       "tradfi_score": 39,
       "tradfi_tier": "SP",
       "tradfi_capped": false,
-      "ai_score": 45,
+      "ai_score": 46,
       "ai_tier": "PO",
       "ai_capped": false,
-      "divergence": -6,
+      "divergence": -7,
       "scored_date": "2026-09",
-      "last_updated": "2026-11-30",
-      "last_reviewed": "2026-11-30"
+      "last_updated": "2026-12-02",
+      "last_reviewed": "2026-12-02"
     },
     {
       "slug": "ltc",
@@ -371,6 +371,23 @@
       "scored_date": "2026-11",
       "last_updated": "2026-11-25",
       "last_reviewed": "2026-11-30"
+    },
+    {
+      "slug": "near",
+      "ticker": "NEAR",
+      "name": "NEAR Protocol",
+      "cashtag": "$NEAR",
+      "detail_url": "data/chains/near.json",
+      "tradfi_score": 54,
+      "tradfi_tier": "RG",
+      "tradfi_capped": false,
+      "ai_score": 63,
+      "ai_tier": "EX",
+      "ai_capped": false,
+      "divergence": -9,
+      "scored_date": "2026-12",
+      "last_updated": "2026-12-08",
+      "last_reviewed": "2026-12-08"
     }
   ]
 }

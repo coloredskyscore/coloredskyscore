@@ -79,6 +79,8 @@ const CHAINS = {
           sources: ['evm|https://rpc.mainnet.arc.io', 'evm|https://rpc.drpc.mainnet.arc.io', 'evm|https://arc.drpc.org'] },
   ltc:  { name: 'Litecoin', finality: 'fail', fin: 'conf', mode: 'ticks', target_s: 150, halt_after_s: 1800,
           sources: ['esplora|https://litecoinspace.org/api/v1/blocks', 'blockchair|https://api.blockchair.com/litecoin/blocks?limit=10'] },
+  near: { name: 'NEAR', finality: 'partial', fin: 'lag', mode: 'count', target_s: 0.6, halt_after_s: 60,
+          sources: ['near|https://free.rpc.fastnear.com', 'near|https://near.drpc.org'] },
 };
 
 // Rated chains with no public, keyless way to read them. Shown on the page as such.
@@ -163,6 +165,12 @@ const READERS = {
     const b = res.result;
     if (!b) throw new Error('no block');
     return tip(parseInt(b.number, 16), parseInt(b.timestamp, 16));
+  },
+
+  async near(io, url) {
+    const h = ((await post(io, url, rpc1('block', { finality: 'optimistic' }))).result || {}).header;
+    if (!h) throw new Error('no block');
+    return tip(h.height, Math.floor(Number(h.timestamp_nanosec) / 1e9));
   },
 
   async tron(io, url) {
@@ -299,6 +307,12 @@ const FIN_PROBES = {
     const h = (x) => x && x.block_header && x.block_header.raw_data && x.block_header.raw_data.number;
     if (!Number.isFinite(h(a)) || !Number.isFinite(h(b))) throw new Error('no solidified block');
     return { head: h(a), fin: h(b) };
+  },
+  async near(io, url) {
+    const g = async (f) => ((await post(io, url, rpc1('block', { finality: f }))).result || {}).header;
+    const a = await g('optimistic'), b = await g('final');
+    if (!a || !b) throw new Error('no final block');
+    return { head: a.height, fin: b.height };
   },
   async sol(io, url) {
     const res = await post(io, url, [

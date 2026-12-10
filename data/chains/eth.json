@@ -41,7 +41,7 @@
   },
   "ai": {
     "score": 74,
-    "raw_score": 73.85,
+    "raw_score": 74.21,
     "tier_code": "IR",
     "gate_capped": false,
     "binding_cap": null,
@@ -53,7 +53,7 @@
     "categories": {
       "execution_layer": 62,
       "composability_atomicity": 80,
-      "security_posture": 80,
+      "security_posture": 83,
       "state_api_quality": 88,
       "privacy_confidentiality": 55,
       "economic_predictability": 62,
@@ -66,7 +66,8 @@
       "Ethereum's transaction-finality speed only earns a partial pass on our AI check, but that check isn't what's setting the score -- Ethereum's category-by-category performance landed just below that check's ceiling on its own.",
       "Execution Layer is a relative weak point at 62, driven mainly by how long it takes for a transaction to become fully and irreversibly final -- roughly 13 to 15 minutes. That's a real constraint for any agent use case where it needs certainty that a payment has settled before it can safely act on it.",
       "Agent Identity & Compliance scores 81, driven by ERC-8004, an agent-identity standard that originated on Ethereum and is now deployed across many chains. On Ethereum's own mainnet, usage is still thin: about 50,000 registered agent identities, only around 3% of them with any reputation feedback, and no activity yet on the standard's validation registry.",
-      "The 6-point gap between Ethereum's TradFi and AI scores doesn't come from one single weak spot -- it's the combined effect of three separate structural issues: slow final settlement, a fee market where costs can spike unpredictably due to competition for block space, and thin privacy at the base-layer level."
+      "The 6-point gap between Ethereum's TradFi and AI scores doesn't come from one single weak spot -- it's the combined effect of three separate structural issues: slow final settlement, a fee market where costs can spike unpredictably due to competition for block space, and thin privacy at the base-layer level.",
+      "Security Posture scores 83, up three points in December 2026 for crypto agility. Smart-contract wallets using the ERC-4337 standard are live, so an agent's account can replace a leaked key or move to a different signature scheme without moving funds or waiting for a network upgrade. The Ethereum Foundation's post-quantum account work uses hash-based signatures, the family experts currently trust most for the long term, though none of it is on mainnet yet."
     ]
   },
   "divergence": 6,

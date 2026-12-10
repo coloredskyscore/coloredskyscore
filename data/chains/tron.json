@@ -42,7 +42,7 @@
   },
   "ai": {
     "score": 67,
-    "raw_score": 67.26,
+    "raw_score": 67.14,
     "tier_code": "EX",
     "gate_capped": false,
     "binding_cap": null,
@@ -54,7 +54,7 @@
     "categories": {
       "execution_layer": 70,
       "composability_atomicity": 76,
-      "security_posture": 62,
+      "security_posture": 61,
       "state_api_quality": 66,
       "privacy_confidentiality": 53,
       "economic_predictability": 73,
@@ -65,6 +65,7 @@
     "categories_verified": true,
     "key_findings": [
       "TRON only partially passes our fast-finality check, but that check isn't what's limiting the score -- its category-by-category performance already sits below that check's ceiling. There's also no dated upgrade on TRON's roadmap that would fix its roughly one-minute settlement time.",
+      "Security Posture scores 61, down one point in December 2026 for crypto agility. TRON's post-quantum signature work has chosen the lowest-security settings of lattice-based schemes (Falcon-512 and ML-DSA-44), the family whose long-term confidence was lowered by November 2026 research, and an account cannot switch signature schemes short of a network upgrade.",
       "Privacy & Confidentiality scores 53. Shielded transfers using zero-knowledge cryptography are live and working, but there's no data on how much they're actually used, and critically, this privacy option doesn't apply to USDT transfers, which make up effectively the entire chain's real activity.",
       "Agent Tooling scores 68. TRON has a real, live set of tools for AI agents (branded Bank of AI, covering payments, identity, and a standard agent-connection interface) that launched in late February 2026. The score is discounted because it's still less than a year old, comes from a single vendor rather than a broad ecosystem, and its low fees are currently subsidized rather than reflecting the network's normal cost structure.",
       "Standards & Interoperability scores 66, up from 64. The GreatVoyage v4.8.2 upgrade's smart-contract features went live on mainnet in late August 2026, including built-in verification of the signature type used by device passkeys, which lets wallets and agents use hardware-backed keys without custom code.",

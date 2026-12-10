@@ -41,7 +41,7 @@
   },
   "ai": {
     "score": 64,
-    "raw_score": 64,
+    "raw_score": 64.24,
     "tier_code": "EX",
     "gate_capped": false,
     "binding_cap": null,
@@ -53,7 +53,7 @@
     "categories": {
       "execution_layer": 84,
       "composability_atomicity": 55,
-      "security_posture": 62,
+      "security_posture": 64,
       "state_api_quality": 69,
       "privacy_confidentiality": 18,
       "economic_predictability": 74,
@@ -64,6 +64,7 @@
     "categories_verified": true,
     "key_findings": [
       "Hyperliquid passes all three of our baseline AI checks outright -- finality, programmability, and reliability all get a full pass. But a full pass on every baseline check doesn't guarantee a strong score: Hyperliquid still lands in the middle 'Experimental' tier, because clearing the baseline only means nothing disqualifying is present, not that the categories underneath score well.",
+      "Security Posture scores 64, up two points in December 2026 for crypto agility. On HyperEVM, smart-contract wallets using the ERC-4337 standard are deployed, so an agent's account could change its signing key or scheme without a network upgrade, though hosted support for those wallets is thin.",
       "Privacy & Confidentiality is Hyperliquid's weakest category on the AI framework at 18, well behind any of its other eight categories -- every position and order on the platform is publicly watchable in real time, giving an agent using it no way to keep its trading activity private.",
       "Agent Tooling (75) and Agent Identity & Compliance (58) are Hyperliquid's clearest strengths on the AI framework. The platform supports on-chain approval flows that require a human to authorize an agent before it can act, plus permissions that let an agent trade without ever being able to withdraw funds -- real safety rails, not just theoretical ones. An estimated 20-30% of trading volume is already attributed to pure AI-agent activity."
     ]
