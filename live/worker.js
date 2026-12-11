@@ -44,6 +44,8 @@ const BATCH_LIMIT = { 'https://eth.drpc.org': 3, 'https://solana.drpc.org': 3 };
 // Each source is "reader|url". every_s: read less often (Blockchair's free tier is small).
 // Solana reads Helius first (free plan, key in the Worker secret HELIUS_KEY, November 30, 2026):
 // its one keyless public node started returning 429s at one-minute reads.
+// Monero (December 11, 2026): three public monerod nodes (restricted RPC) then Blockchair stats.
+// Monero locks spends for 10 blocks; the shared 6-confirmation convention is kept for consistency.
 const CHAINS = {
   btc:  { name: 'Bitcoin', finality: 'fail', fin: 'conf', mode: 'ticks', target_s: 600, halt_after_s: 7200,
           sources: ['esplora|https://mempool.space/api/v1/blocks', 'esplora|https://blockstream.info/api/blocks'] },
@@ -81,6 +83,8 @@ const CHAINS = {
           sources: ['esplora|https://litecoinspace.org/api/v1/blocks', 'blockchair|https://api.blockchair.com/litecoin/blocks?limit=10'] },
   near: { name: 'NEAR', finality: 'partial', fin: 'lag', mode: 'count', target_s: 0.6, halt_after_s: 60,
           sources: ['near|https://free.rpc.fastnear.com', 'near|https://near.drpc.org'] },
+  xmr:  { name: 'Monero', finality: 'fail', fin: 'conf', mode: 'ticks', target_s: 120, halt_after_s: 1440,
+          sources: ['monerod|https://xmr-node.cakewallet.com:18081', 'monerod|https://node.monerodevs.org:18089', 'monerod|https://xmr.cryptostorm.is:18081', 'bcstats|https://api.blockchair.com/monero/stats'] },
 };
 
 // Rated chains with no public, keyless way to read them. Shown on the page as such.
@@ -171,6 +175,14 @@ const READERS = {
     const h = ((await post(io, url, rpc1('block', { finality: 'optimistic' }))).result || {}).header;
     if (!h) throw new Error('no block');
     return tip(h.height, Math.floor(Number(h.timestamp_nanosec) / 1e9));
+  },
+
+  async monerod(io, url) {
+    const h = ((await post(io, url + '/json_rpc', rpc1('get_last_block_header', {}))).result || {}).block_header;
+    if (!h) throw new Error('no block header');
+    const res = (await post(io, url + '/json_rpc', rpc1('get_block_headers_range', { start_height: Math.max(0, h.height - 9), end_height: h.height }))).result;
+    const list = (res && res.headers) || [h];
+    return fromList(list.map((b) => ({ h: b.height, t: b.timestamp })));
   },
 
   async tron(io, url) {
