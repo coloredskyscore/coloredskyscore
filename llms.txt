@@ -2,7 +2,7 @@
 
 > Independent crypto ratings scored on documented fundamentals only. Every blockchain gets two separate 0-100 ratings that are never blended: institutional adoption (TradFi) and readiness for autonomous AI agents (AI). No hype, no price targets, not financial advice.
 
-Created by @thecoloredsky on X. 20 chains rated. Ratings last changed 2026-12-09. TradFi framework v2.0, AI framework v1.1.
+Created by @thecoloredsky on X. 21 chains rated. Ratings last changed 2026-12-11. TradFi framework v2.0, AI framework v1.1.
 
 ## How the ratings work
 
@@ -37,6 +37,7 @@ Created by @thecoloredsky on X. 20 chains rated. Ratings last changed 2026-12-09
 | Midnight ($NIGHT) | 40 Retail Grade | 49 Prototype Only | -9 | https://coloredskyscore.com/night/ |
 | Arc ($ARC) | 39 Speculative | 46 Prototype Only | -7 | https://coloredskyscore.com/arc/ |
 | Dogecoin ($DOGE) | 39 Speculative | 36 Not Viable | +3 | https://coloredskyscore.com/doge/ |
+| Monero ($XMR) | 39 Speculative | 35 Not Viable | +4 | https://coloredskyscore.com/xmr/ |
 
 ## Pages
 

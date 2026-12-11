@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://coloredskyscore.com/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://coloredskyscore.com/ratings.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://coloredskyscore.com/constitution.html</loc><lastmod>2026-12-09</lastmod><changefreq>yearly</changefreq></url>
-  <url><loc>https://coloredskyscore.com/quantum/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://coloredskyscore.com/live/</loc><lastmod>2026-12-09</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>https://coloredskyscore.com/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://coloredskyscore.com/ratings.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://coloredskyscore.com/constitution.html</loc><lastmod>2026-12-11</lastmod><changefreq>yearly</changefreq></url>
+  <url><loc>https://coloredskyscore.com/quantum/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://coloredskyscore.com/live/</loc><lastmod>2026-12-11</lastmod><changefreq>daily</changefreq></url>
   <url><loc>https://coloredskyscore.com/eth/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://coloredskyscore.com/btc/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://coloredskyscore.com/sol/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq></url>
@@ -25,4 +25,5 @@
   <url><loc>https://coloredskyscore.com/night/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://coloredskyscore.com/arc/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://coloredskyscore.com/doge/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://coloredskyscore.com/xmr/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq></url>
 </urlset>

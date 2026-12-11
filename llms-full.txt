@@ -2,7 +2,7 @@
 
 > Independent crypto ratings scored on documented fundamentals only. Every blockchain gets two separate 0-100 ratings that are never blended: institutional adoption (TradFi) and readiness for autonomous AI agents (AI). No hype, no price targets, not financial advice.
 
-Created by @thecoloredsky on X. 20 chains rated. Ratings last changed 2026-12-09. TradFi framework v2.0, AI framework v1.1.
+Created by @thecoloredsky on X. 21 chains rated. Ratings last changed 2026-12-11. TradFi framework v2.0, AI framework v1.1.
 
 ## How the ratings work
 
@@ -37,6 +37,7 @@ Created by @thecoloredsky on X. 20 chains rated. Ratings last changed 2026-12-09
 | Midnight ($NIGHT) | 40 Retail Grade | 49 Prototype Only | -9 | https://coloredskyscore.com/night/ |
 | Arc ($ARC) | 39 Speculative | 46 Prototype Only | -7 | https://coloredskyscore.com/arc/ |
 | Dogecoin ($DOGE) | 39 Speculative | 36 Not Viable | +3 | https://coloredskyscore.com/doge/ |
+| Monero ($XMR) | 39 Speculative | 35 Not Viable | +4 | https://coloredskyscore.com/xmr/ |
 
 ## Pages
 
@@ -829,3 +830,47 @@ Watch items:
 - Development: Dogecoin Core's latest release is still 1.14.9 from December 2024, the long-time release manager has been absent for months, and no next release has a target date. A new release with security fixes, a published audit, or a funded bug bounty would strengthen both Developer & Ecosystem and the security picture.
 - DogeOS, an Ethereum-compatible layer that uses DOGE for fees, has run a public testnet since September 30, 2026. It relies on its own validators and a permissioned sequencer rather than Dogecoin's own security, so it would be evaluated separately rather than credited to Dogecoin's score.
 - If the CLARITY Act passes, Dogecoin's regulatory classification would move from agency guidance to statute, removing some remaining uncertainty in Regulatory & Risk. The bill failed a Senate procedural vote in September 2026 and is likely to expire with the current Congress.
+
+## Monero ($XMR)
+
+Page: https://coloredskyscore.com/xmr/
+
+- TradFi rating: 39 (Speculative)
+- AI readiness rating: 35 (Not Viable)
+- Split: +4. Last rating change: 2026-12-11.
+
+TradFi gates: Quantum Resistance partial; Regulatory Clarity fail; Security Posture fail.
+AI gates: Deterministic Finality fail; Programmability Tier fail; Operational Reliability pass.
+
+Monero is a proof-of-work cryptocurrency, live since April 2014, built so that every payment is private by default: senders, receivers and amounts are hidden for everyone, not just for people who opt in. That makes it the chain's defining strength, and Privacy & Confidentiality is its top-scoring category on both axes. Its supply structure is also clean, with no premine, no developer fund and a small, steady tail emission. Everything else is weak. There is no regulated way for an institution to hold it, exchanges keep delisting it, and the EU will bar regulated providers from handling it from July 2027, so the TradFi score lands at 39, just under the Retail Grade line. For AI agents, Monero can carry plain payments but has no scripting at all, settlement is probabilistic, and a mining pool rewrote 18 blocks of history in September 2025 with no structural fix shipped since, so the agent-readiness score lands at 35.
+
+TradFi key findings:
+- Privacy & Confidentiality scores 78. Every Monero transaction hides its sender, receiver and amount by default, and the privacy covers the coin itself. It is held back by a small per-transaction crowd to hide in (16 possible senders), no protection yet against future quantum computers reading the transaction graph, and disclosure tools that let a holder prove incoming funds and specific payments but cannot show an auditor where money came from.
+- Tokenomics & Supply scores 86. Monero launched in 2014 with no premine, no ICO and no developer fund. Its main emission ended in June 2022, and a small permanent tail emission of 0.6 XMR per block now adds about 0.84% a year, falling over time. New coins are fully visible on chain; balances are not.
+- TradFi Approved scores 10. No ETF, trust, fund, qualified custodian or regulated derivative holds or tracks Monero anywhere. Kraken still offers it in most US states with tight deposit limits, and a handful of other exchanges list it, while KuCoin and MEXC both delisted it in November 2026.
+- Monero fails our regulatory baseline check: there is no regulated investment vehicle and no filing for one, it is not on US regulators' 2026 list of digital commodities, licensed exchanges are barred from it in Japan, South Korea and Dubai, and the EU bars regulated providers from handling it from July 10, 2027.
+- Real-World Utility scores 32. Payment use is real and has held steady through years of exchange delistings; nearly half of the darknet markets launched in 2025 accepted only Monero, and it is also used for privacy-focused services, donations and peer-to-peer trades. We count all commerce. It is one vertical, though, and no tokens, stablecoins or real-world assets can be issued on the chain.
+- Monero fails our security baseline check on two counts. In September 2025 a mining pool rewrote 18 blocks of history, invalidating about 118 transactions, and no structural defence has been switched on since. And the node software has never had a full independent security audit; published reviews cover new cryptography before each upgrade.
+- Monero has a published plan for post-quantum security, announced December 5, 2026, but no stage of it has a date or funding yet, so it sits at the bottom of the partial band on our quantum-readiness check.
+- Decentralization scores 26. Three mining pools together hold more than half of Monero's mining power, and over 95% of nodes run a single software client. A decentralized pool, P2Pool, carries about 8% of mining power, and miners can switch pools quickly.
+- On-Chain Health scores 34. About 28,000 transactions a day, steady through 2026, with low fees of a few thousand dollars a day at most. Value moved and holder counts are hidden by design and are not counted against the chain.
+
+AI key findings:
+- Monero has no scripting at all: no smart contracts, no hash locks and no conditional spends. An agent can send and receive payments but cannot program anything on the chain, so Monero fails our programmability check outright.
+- Settlement is probabilistic. Confirmations grow more certain over time rather than becoming final, and the 18-block reorganization in September 2025 showed that a large mining pool can roll back recent history.
+- Execution Layer scores 38. Blocks arrive every two minutes and fees are a fraction of a cent to a few cents, but every coin an agent receives, including its own change, is locked for about 20 minutes before it can be spent again, which throttles repeat payments.
+- Privacy & Confidentiality scores 84, Monero's strongest category for agents. Privacy is built in and on by default, and an agent can prove specific payments or reserves when it needs to, though there is no confidential computing or programmable privacy.
+- Economic Predictability scores 72. Fees are low and steady, with four priority levels and blocks that stretch under load instead of starting a fee auction, and there is no front-running surface. The September 2025 reorganization is the main deduction.
+- Security Posture scores 28. Beyond the unfixed reorganization risk and the missing node audit, hidden amounts mean an undetected inflation bug would have no built-in limit. Haveno, a peer-to-peer exchange that trades Monero, lost about 7,000 XMR to two trade-protocol exploits in May and June 2026; Monero itself was not at fault.
+- Agent Tooling scores 22. Mature basic libraries exist, plus an early open-source MCP server for agent wallets and an HTTP 402 pay-per-call protocol in XMR launched in 2026, all unaudited and small in use.
+- KYA (agent identity and compliance) scores 10. There is no identity, credential or delegation standard; limits on what an agent may spend can only be enforced off chain.
+
+Watch items:
+- FCMP++, an upgrade that replaces 16-member rings with proofs over the whole chain, is on a public test network with a working mainnet estimate of about June 2027. Going live would be a privacy re-credit on both axes.
+- No structural defence against deep reorganizations has shipped since September 2025. Default-on checkpoints or another shipped fix would start the clock on the security baseline check and be a re-read on the agent-readiness side.
+- A published, scoped independent audit of the current node and wallet software would close the second gap in the security baseline check.
+- The investor-side score sits 0.20 raw points below the Retail Grade line. Fees settling higher over a longer window than the current two-month sample, or broader regulated access, would be enough to cross it.
+- The EU's ban on regulated providers handling privacy coins applies from July 10, 2027, a dated review point for the Regulatory & Risk score. A French bill proposing prison for privacy-coin use is a proposal only.
+- THORChain has an upgrade around December 11, 2026 that unblocks a Monero soft launch, but swaps are not live yet. Live non-custodial swaps with real liquidity would be an interoperability re-credit.
+- The post-quantum plan published December 5, 2026 has no dates, owner or funding. Any of those, or test-network code, would move the quantum-readiness check and add future-proofing credit.
+- Cuprate, an independent node written in Rust, is in preview. A production release would ease the single-client concentration.
