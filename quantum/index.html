@@ -318,7 +318,7 @@
 </footer>
 <script>
 (function () {
-  var AS_OF = '2026-12-11';
+  var AS_OF = '2026-12-12';
   var START = 2026.75, END = 2031; // axis: Oct 2026 to end of 2030; the threat window (2030-2035) starts inside it
   var BAND = [2030, 2035];
   var STAGES = ['No public plan', 'Research and proposals', 'Dated roadmap', 'Prototype or test network', 'Partly live on mainnet', 'Protected by default'];
@@ -369,9 +369,10 @@
     { s: 'xrp', fam: 'Lattice', short: 'Four-phase plan, nothing live yet; full transition targeted by 2028.', stage: 2, gate: 'Partial', target: 'By 2028', ready: { d: '2028-12-31' },
       why: 'A four-phase plan targets full post-quantum signatures no later than 2028, with hybrid signatures on a developer network in the second half of 2026. Nothing is live on a public network yet.',
       m: [{ t: 'tgt', d: '2026-12', l: 'Hybrid signatures on devnet (second half of 2026)' }], src: 'xrp' },
-    { s: 'mon', fam: 'Not chosen yet', short: 'Roadmap and draft designs, no dates.', stage: 1, gate: 'Partial', target: 'Unknown',
-      why: 'A post-quantum roadmap (September 2026), a draft for upgradeable account authentication, and consensus research. No dates and nothing on a network.',
-      m: [], src: null },
+    { s: 'mon', fam: 'Hash-based + lattice', short: 'Dated roadmap, nothing live yet: accounts targeted for Q1 2027, consensus for H1 2027.', stage: 2, gate: 'Partial', target: 'Q1–H1 2027', ready: { d: '2027-03-31', e: '2027-06-30' },
+      why: 'The Monad Foundation published dated targets on December 9, 2026. January 2027: precompiles that let smart contracts check post-quantum signatures (SLH-DSA and ML-DSA), so smart wallets can add protection early. Q1 2027: Flexible Account Authentication, which lets an account add an ML-DSA-65 key and retire its old one while keeping the same address, balances and positions. H1 2027: post-quantum consensus, still in research. All three are proposals or in development; nothing post-quantum runs on Monad today.',
+      m: [{ t: 'tgt', d: '2027-01', l: 'Post-quantum signature precompiles (SLH-DSA, ML-DSA)' }, { t: 'tgt', d: '2027-03', l: 'Flexible Account Authentication (same address, new key)' },
+          { t: 'tgt', d: '2027-06', l: 'Post-quantum consensus (H1 2027)' }], src: 'mon' },
     { s: 'ada', fam: 'Not chosen yet', short: 'Migration approach outlined, no dates.', stage: 1, gate: 'Partial', target: 'Unknown',
       why: 'Research and draft proposals; Charles Hoskinson outlined a migration approach on December 3, 2026 without a cutoff or activation date.',
       m: [], src: null },
@@ -404,6 +405,7 @@
     eth: ['Ethereum Foundation, "PQAI #0" (Nov 23, 2026)', 'https://blog.ethereum.org/2026/11/23/pqai-0'],
     cc: ['Digital Asset position on post-quantum cryptography, Canton forum (update Aug 26, 2026)', 'https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877'],
     xrp: ['Ripple, "Post-Quantum Readiness on the XRP Ledger" (Apr 20, 2026)', 'https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/'],
+    mon: ['Monad Foundation, "Monad targets PQAI readiness by Q1 2027" (Dec 9, 2026); Monad post-quantum roadmap page', 'https://monad.xyz/blog/pqai-readiness-q1-2027', 'https://monad.xyz/post-quantum'],
     xmr: ['No expected date. Three-stage post-quantum plan, monero-project/research-lab issue #167 (Dec 5, 2026)', 'https://github.com/monero-project/research-lab/issues/167'],
     btc: ['No expected date. Draft proposals: BIP 360 (Pay-to-Merkle-Root) and BIP 361 (Post Quantum Migration and Legacy Signature Sunset), bitcoin/bips', 'https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki', 'https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki']
   };
