@@ -318,7 +318,7 @@
 </footer>
 <script>
 (function () {
-  var AS_OF = '2026-12-09';
+  var AS_OF = '2026-12-11';
   var START = 2026.75, END = 2031; // axis: Oct 2026 to end of 2030; the threat window (2030-2035) starts inside it
   var BAND = [2030, 2035];
   var STAGES = ['No public plan', 'Research and proposals', 'Dated roadmap', 'Prototype or test network', 'Partly live on mainnet', 'Protected by default'];
@@ -384,6 +384,9 @@
     { s: 'night', fam: 'Not chosen yet', short: 'Research prototype only.', stage: 1, gate: 'Partial', target: 'Unknown',
       why: 'All live cryptography is classical. Nightstream, a post-quantum proving system, is a research prototype.',
       m: [], src: null },
+    { s: 'xmr', fam: 'Not chosen yet', short: 'Three-stage plan published, no dates.', stage: 1, gate: 'Partial', target: 'Unknown',
+      why: 'A three-stage post-quantum plan was published in December 2026: a classical upgrade (FCMP++) first, then post-quantum privacy for addresses, then a fully post-quantum protocol with a checked migration. No stage has a date, and nothing post-quantum runs on any network.',
+      m: [], src: 'xmr' },
     { s: 'hype', fam: 'Not chosen yet', short: 'No public position on quantum risk.', stage: 0, gate: 'Fail', target: 'Unknown',
       why: 'The team has not stated a position on quantum risk. A third-party opt-in vault exists on HyperEVM but does not change Hyperliquid itself.',
       m: [], src: null },
@@ -401,6 +404,7 @@
     eth: ['Ethereum Foundation, "PQAI #0" (Nov 23, 2026)', 'https://blog.ethereum.org/2026/11/23/pqai-0'],
     cc: ['Digital Asset position on post-quantum cryptography, Canton forum (update Aug 26, 2026)', 'https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877'],
     xrp: ['Ripple, "Post-Quantum Readiness on the XRP Ledger" (Apr 20, 2026)', 'https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/'],
+    xmr: ['No expected date. Three-stage post-quantum plan, monero-project/research-lab issue #167 (Dec 5, 2026)', 'https://github.com/monero-project/research-lab/issues/167'],
     btc: ['No expected date. Draft proposals: BIP 360 (Pay-to-Merkle-Root) and BIP 361 (Post Quantum Migration and Legacy Signature Sunset), bitcoin/bips', 'https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki', 'https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki']
   };
 

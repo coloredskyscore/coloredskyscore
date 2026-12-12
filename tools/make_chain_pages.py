@@ -7,6 +7,12 @@ the summary, key findings and watch items, read from data/board.json and
 data/chains/<slug>.json. A button opens the interactive chain view inside
 index.html (/#chain=<slug>). Category weights are never written.
 
+Share links (the chain view's Copy link and Share on X) point at
+/<slug>/#open. Crawlers never send the fragment, so X and search engines
+read this static page and its Open Graph tags; a browser that arrives with
+#open is sent straight on to the interactive view. Without #open (search
+results, typed URLs) the page stays put, so indexing is unchanged.
+
 Because the pages now carry scores, re-run this after ANY rating change,
 together with make_seo_files.py:
 
@@ -148,6 +154,7 @@ def page(board, row, d):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>if(location.hash==='#open')location.replace('/#chain={e(slug)}');</script>
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
