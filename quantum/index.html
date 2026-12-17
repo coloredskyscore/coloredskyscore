@@ -318,7 +318,7 @@
 </footer>
 <script>
 (function () {
-  var AS_OF = '2026-12-12';
+  var AS_OF = '2026-12-17';
   var START = 2026.75, END = 2031; // axis: Oct 2026 to end of 2030; the threat window (2030-2035) starts inside it
   var BAND = [2030, 2035];
   var STAGES = ['No public plan', 'Research and proposals', 'Dated roadmap', 'Prototype or test network', 'Partly live on mainnet', 'Protected by default'];
@@ -326,8 +326,8 @@
   // m: milestones. t: 'live' (mainnet), 'test' (test network / prototype), 'tgt' (team target). d: 'YYYY-MM' or 'YYYY-MM-DD'. e: range end for targets.
   var CHAINS = [
     { s: 'sol', fam: 'Hash-based + lattice', short: 'Opt-in vault live today; protection for all holders targeted for March 31, 2027.', stage: 4, gate: 'Partial', target: 'Mar 31, 2027', ready: { d: '2027-03-31' },
-      why: 'Winterwallet, a hash-based vault, is live but opt-in and upgradeable by an ordinary key. The expected date is March 31, 2027, when every holder can register a quantum-safe recovery key on mainnet. A later step, post-quantum signatures for validators, is targeted for the end of 2027.',
-      m: [{ t: 'test', d: '2026-10-11', l: 'Post-quantum signatures running in a test cluster' }, { t: 'live', d: '2026-12-03', l: 'Winterwallet hash-based vault live (opt-in)' },
+      why: 'Winterwallet, a hash-based vault, is live but opt-in and upgradeable by an ordinary key. The expected date is March 31, 2027, when every holder can register a quantum-safe recovery key on mainnet. A later step, post-quantum signatures for validators, is targeted for the end of 2027. On a private prototype cluster, Anza ran simple transfers signed with Falcon-512 at about 18,400 TPS (December 1, 2026), then ML-DSA-44 at 21,000 TPS and SLH-DSA-128s at 11,000 TPS (December 16, 2026), and says either would handle today\'s mainnet traffic. A typical mainnet transaction signed with ML-DSA-44 fits under the proposed 8,192-byte size limit; one signed with SLH-DSA-128s does not yet. Neither scheme is usable by mainnet accounts until the typed-signers proposal (SIMD-0759, still open) ships.',
+      m: [{ t: 'test', d: '2026-10-11', l: 'Post-quantum signatures running in a test cluster' }, { t: 'live', d: '2026-12-03', l: 'Winterwallet hash-based vault live (opt-in)' }, { t: 'test', d: '2026-12-16', l: 'ML-DSA-44 and SLH-DSA-128s run on a prototype cluster' },
           { t: 'tgt', d: '2027-03-31', l: 'Post-quantum asset security on mainnet' }, { t: 'tgt', d: '2027-12', l: 'Post-quantum consensus on mainnet' }], src: 'sol' },
     { s: 'near', fam: 'Lattice', short: 'Any named account can switch to a post-quantum key today; post-quantum consensus targeted for end of 2027.', stage: 4, gate: 'Pass', target: 'End of 2027', ready: { d: '2027-12-31' },
       why: 'Since July 2026 (protocol version 86), any named account can add an ML-DSA-65 key and delete its classical keys in one transaction, without changing address. It is opt-in: new accounts still start with classical keys, and older implicit accounts cannot fully switch. Validator and consensus signatures are still classical; Near One targets post-quantum consensus by the end of 2027.',
@@ -398,7 +398,7 @@
 
   var SOURCES = {
     near: ['NEAR, "Quantum-Safe NEAR: The Roadmap to Post-Quantum Security" (Aug 24, 2026)', 'https://www.near.org/blog/near-quantum-safe-roadmap'],
-    sol: ['Solana Foundation, "Solana Is Going Post-Quantum" (Dec 3, 2026)', 'https://solana.com/news/solana-is-going-post-quantum'],
+    sol: ['Solana Foundation, "Solana Is Going Post-Quantum" (Dec 3, 2026); Anza, "Solana\'s Post-Quantum Path in the AI Era" (Dec 3, 2026); Anza prototype-cluster results on X (Dec 16, 2026)', 'https://solana.com/news/solana-is-going-post-quantum', 'https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era', 'https://x.com/anza_xyz/status/2133215587967086714'],
     xlm: ['Stellar Development Foundation, "Stellar\'s Quantum Preparedness Update" (Dec 2026); Quantum Preparedness Plan (Jun 9, 2026)', 'https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update', 'https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan'],
     zec: ['Josh Swihart (Zcash Open Development Lab), Consensus 2026 remarks, reported by CoinDesk (May 8, 2026)', 'https://www.coindesk.com/tech/2026/05/08/zcash-to-roll-out-quantum-recoverable-wallets-within-a-month-go-quantum-proof-by-2027'],
     sui: ['Sui, "Post-Quantum Signatures Live on Sui Mainnet" (Dec 9, 2026); "Making Sui Quantum Ready" (updated Dec 3, 2026)', 'https://www.sui.io/blog/post-quantum-signatures-mainnet', 'https://www.sui.io/blog/making-sui-quantum-ready'],
